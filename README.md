@@ -25,8 +25,12 @@ This project is used by the game Tango Down for generating guns, but its open so
 
 ## Structure
 
-Every folder holds one model: its `build.py`, its part modules, its `textures/` and a
-`screenshot.png` rendered from what the code built.
+If you wish to add more weapons to this repo please follow the structure. 
+
+If the weapon you are adding doesn't fit a subcategory, then add a new weapon category e.g. "lmg"
+
+Each folder should have a `build.py` and any references modules it uses for components.  
+Textures should live inside that folder and ideally a screenshot of a recent render should be added.
 
 ```
 lib/
