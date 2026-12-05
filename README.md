@@ -1,0 +1,122 @@
+# The Armoury
+
+Tooling, skills and blueprints to generate 3D models of iconic guns in Blender.
+
+This project is used by the game Tango Down for generating guns, but its open sourced and easily adaptable for other games.
+
+![M4 Carbine render](weapons/rifles/m16_family/screenshot.png)
+![AKM Screenshot render](weapons/rifles/ak_family/screenshot.png)
+![Grenade render](weapons/grenades/frag_nato/screenshot.png)
+
+## Quick info
+
+- Works with Blender version 5.3, not tested on anything less
+- Recommend you install the [Blender MCP plugin](https://www.blender.org/lab/mcp-server/) as well.
+- Weapon models are on average 6-7mb and are medium to high detail.
+- Weapons and components are expressed as Python code, no actual models (.glbs, .fbx are committed in this repo)
+
+## Easy setup prompt 🤖
+
+> This is a repo that contains skills, blueprints and other tools for making guns and other military equipment in Blender.  
+> Clone the repository here https://github.com/tangodowngame/the-armoury  
+> Install the skills for your harness so I can use them  
+> Setup and generate the weapons using the tooling provided in the repo  
+> Show me the AKM generated model in a Blender live preview
+
+## Structure
+
+Every folder holds one model: its `build.py`, its part modules, its `textures/` and a
+`screenshot.png` rendered from what the code built.
+
+```
+lib/
+  weapon_kit/          shared by every gun: master frame, primitives, scene, finishes,
+                       UV packing, baking, review renders
+  kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
+  gadget_primitives.py the plain gadgets (no bake)
+weapons/
+  magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options)
+  pistols/             glock_17, hk_usp, makarov_pm
+  smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
+  rifles/              colt_m4a1, ak_family (AKM, AK-74, AKS-74U), fn_fal
+  marksman/            hk_psg1
+  shotguns/            remington_870
+equipment/
+  grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
+  optics/              binoculars, goggles
+  devices/             heartbeat_sensor, breaching_charge, door_camera
+  pouches/             pouch_medkit, pouch_electronics
+tools/
+  build_all.sh         builds everything into out/ and renders every screenshot
+  screenshot.py        the product still of one built model
+```
+
+## Setup
+
+As mentioned before make sure you have:
+
+- Blender 5.3 + installed
+- Git LFS configured
+
+## Running
+
+```bash
+git clone https://github.com/tangodowngame/the-armoury/
+cd the-armoury/
+```
+
+```bash
+tools/build_all.sh                   # everything (an hour or so: most of it is baking)
+tools/build_all.sh hk_mp5 flashbang  # just these
+
+blender -b --factory-startup --python weapons/smgs/hk_mp5/build.py -- --bake --out out/masters/mp5_master.blend
+blender -b --factory-startup --python equipment/grenades/frag_nato/build.py -- --tag v1 --bake
+```
+
+Each `build.py` reads its options on its `main()` function.
+
+Build output goes under `out/` (git-ignored): weapon masters in `out/masters/`, equipment `.blend` and `.glb`
+files in `out/equipment/`, logs in `out/logs/`.
+
+## Weapons
+
+A weapon's master frame is metres, muzzle along -Y, top +Z, the left side +X, the origin on
+the trigger hand's grip point. Each option (stock, sight, suppressor, magazine) has its own
+collection, hidden on the master; moving parts are their own objects with their origins on
+their pivots.
+
+Textures are 2K sets per weapon (`<set>_bc.png` base colour, `_orm.png` occlusion, roughness
+and metallic, `_n.png` normal). `--bake` bakes them again from the procedural finishes and
+writes them into the weapon's `textures/`; a build without it loads what is there. Only a
+baking build should write a master, since UV packing can differ from run to run.
+
+The shared magazines are models of their own: only `weapons/magazines/build.py` bakes their
+sets (and saves each one's UV layout beside it), and a gun loads them without baking.
+
+## Equipment
+
+Built in the game's axes through `kit_common.game()` (up +Y, forward -Z; Blender is Z up). A
+high-detail source is baked onto a mid-poly mesh at 1024 (2048 for the heartbeat sensor's
+legends); `--bake` bakes, exports the `.glb` and writes the baked images to the item's
+`textures/`. Sockets (`socket.hand`, `socket.pin`, `socket.spoon`, `socket.attach`,
+`socket.face`, `socket.eye`, `socket.head`) are empties exported as glTF nodes. Grenades keep
+their spoon and pin as child meshes pivoted where they turn.
+
+The breaching charge and the door camera, and the first flashbang and frag
+(`build_primitive.py`), are plain primitives with flat materials: no textures.
+
+The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
+`BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
+
+## Skills
+
+How to research, build and check a model is written up as skills: start at
+[`skills/README.md`](skills/README.md).
+
+## License 
+
+Code is MIT
+
+Trademarks are their own respective owners.
+
+
