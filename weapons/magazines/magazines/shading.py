@@ -1,0 +1,176 @@
+from weapon_kit import shading as kit
+
+from . import ak545, ak762, ak_marks, ak_options
+
+PREFIX = "MAG"
+
+FINISHES = {
+    "MagAlu": dict(base=(0.036, 0.040, 0.036), rough=(0.58, 0.74), metal=0.0,
+                   wear_col=(0.40, 0.40, 0.41), wear_rough=0.32, wear=0.15,
+                   grime=0.5, peel=0.15, micro="fine"),
+    "Follower": dict(base=(0.12, 0.10, 0.06), rough=(0.55, 0.70), metal=0.0,
+                     wear_col=(0.15, 0.13, 0.08), wear_rough=0.45, wear=0.3,
+                     grime=0.6, peel=0.2, micro="fine"),
+    "Brass": dict(base=(0.55, 0.38, 0.12), rough=(0.26, 0.40), metal=1.0,
+                  wear_col=(0.66, 0.48, 0.20), wear_rough=0.2, wear=0.3, grime=0.5,
+                  peel=0.1),
+    "Copper": dict(base=(0.50, 0.24, 0.12), rough=(0.28, 0.42), metal=1.0,
+                   wear_col=(0.60, 0.32, 0.18), wear_rough=0.22, wear=0.3, grime=0.5,
+                   peel=0.1),
+    "MagSteel": kit.FINISHES["MagSteel"],
+    "AKSteel": dict(kit.FINISHES["MagSteel"]),
+    "AKEnamel": dict(base=(0.037, 0.036, 0.033), rough=(0.42, 0.58), metal=0.0,
+                     wear_col=(0.24, 0.24, 0.235), wear_rough=0.32, wear=1.0,
+                     grime=0.7, peel=0.5, micro="peel"),
+    "AKPlum": dict(base=(0.040, 0.011, 0.015), rough=(0.42, 0.58), metal=0.0,
+                   wear_col=(0.075, 0.030, 0.034), wear_rough=0.40, wear=0.5,
+                   grime=0.5, peel=0.1, micro="fine"),
+    "Bakelite": dict(base=(0.13, 0.028, 0.006), rough=(0.25, 0.40), metal=0.0,
+                     wear_col=(0.20, 0.06, 0.015), wear_rough=0.35, wear=0.4,
+                     grime=0.5, peel=0.1, micro="fine"),
+    "AG4": dict(base=(0.227, 0.040, 0.0075), rough=(0.30, 0.46), metal=0.0,
+                wear_col=(0.32, 0.10, 0.03), wear_rough=0.36, wear=0.4,
+                grime=0.6, peel=0.1, micro="fine"),
+    "AKNylon": dict(base=(0.007, 0.007, 0.007), rough=(0.58, 0.72), metal=0.0,
+                    wear_col=(0.03, 0.03, 0.03), wear_rough=0.5, wear=0.5,
+                    grime=0.5, peel=0.2, micro="stipple"),
+    "AKBlued": dict(base=(0.045, 0.048, 0.056), rough=(0.34, 0.56), metal=0.35,
+                    wear_col=(0.30, 0.30, 0.31), wear_rough=0.26, wear=1.0,
+                    grime=0.6, peel=0.3, micro="mottle"),
+    "AKWaffle": dict(base=(0.018, 0.018, 0.019), rough=(0.24, 0.38), metal=0.0,
+                     wear_col=(0.45, 0.45, 0.47), wear_rough=0.30, wear=0.5,
+                     grime=0.6, peel=0.4, micro="peel"),
+    "AG4S": dict(base=(0.43, 0.11, 0.013), rough=(0.30, 0.46), metal=0.0,
+                 wear_col=(0.70, 0.30, 0.05), wear_rough=0.36, wear=0.4,
+                 grime=0.6, peel=0.1, micro="fine"),
+    "SteelCase": dict(base=(0.16, 0.11, 0.045), rough=(0.25, 0.38), metal=0.6,
+                      wear_col=(0.30, 0.26, 0.20), wear_rough=0.25, wear=0.2, grime=0.4,
+                      peel=0.1),
+    "CMagPolymer": dict(base=(0.03, 0.03, 0.032), rough=(0.50, 0.66), metal=0.0,
+                        wear_col=(0.055, 0.055, 0.056), wear_rough=0.42, wear=0.5,
+                        grime=0.6, peel=0.3, micro="stipple"),
+    "P90Smoke": dict(base=(0.055, 0.042, 0.030), rough=(0.22, 0.36), metal=0.0,
+                     wear_col=(0.10, 0.08, 0.06), wear_rough=0.45, wear=0.3,
+                     grime=0.3, peel=0.1, micro="fine"),
+}
+
+LIPS = (0.020, 0.026)
+FLOOR = (-0.138, -0.130)
+IN_WELL = (-0.034, -0.028)
+G3_LIPS = (0.041, 0.047)
+G3_FLOOR = (-0.092, -0.084)
+G3_IN_WELL = (-0.004, 0.002)
+
+
+def _rubbed(lips_at, floor_at, well_at):
+    def extra(g, co, m, col, rough, wear):
+        z = g.node("ShaderNodeSeparateXYZ", {"Vector": co}).outputs["Z"]
+        lips = g.ramp(z, *lips_at)
+        floor = g.math("SUBTRACT", 1.0, g.ramp(z, *floor_at))
+        well = g.math("MULTIPLY", g.ramp(z, *well_at), 0.55)
+        zone = g.math("MAXIMUM", kit.handled(g, 0.1),
+                      g.math("MAXIMUM", g.math("MAXIMUM", lips, floor), well))
+        wear = kit.zone_wear(g, co, m, wear, zone, 0.9)
+        rough = g.mixf(g.math("MULTIPLY", lips, 0.5), rough, 0.34)
+        return col, rough, wear, None
+    return extra
+
+
+def _enamel(g, co, m, col, rough, wear):
+    col, rough, wear = ak_marks.zoned(col, rough, wear, g, co, m, ak762.MAGAZINE, crown=0.8)
+    col, rough, wear = ak_marks.stamped(g, co, ak762.MAGAZINE, col, rough, wear)
+    return col, rough, wear, None
+
+
+def _pressed(magazine, crown=0.8):
+    def extra(g, co, m, col, rough, wear):
+        col, rough, wear = ak_marks.zoned(col, rough, wear, g, co, m, magazine, crown=crown)
+        col, rough, wear = ak_marks.stamped(g, co, magazine, col, rough, wear)
+        return col, rough, wear, None
+    return extra
+
+
+def _plum(g, co, m, col, rough, wear):
+    colour, his = ak_marks.plum(g, co)
+    col = g.mixc(0.85, col, colour)
+    rough = g.mixf(0.7, rough, his)
+    col, rough, wear = ak_marks.stamped(g, co, ak545.MAGAZINE, col, rough, wear)
+    return col, rough, wear, None
+
+
+def _ag4(g, co, m, col, rough, wear):
+    colour, his = ak_marks.bakelite(g, co)
+    col = g.mixc(0.85, col, colour)
+    rough = g.mixf(0.6, rough, his)
+    return col, rough, wear, None
+
+
+INK = (0.30, 0.29, 0.26)
+
+
+def _nylon(g, co, m, col, rough, wear):
+    colour = ak_marks.tinted(g, ak_marks.polymer(g, co), (1.6, 1.6, 1.6))
+    col = g.mixc(0.85, col, colour)
+    col, rough, wear = ak_marks.stamped(g, co, ak545.BLACK_MAGAZINE, col, rough, wear)
+    four = g.math("MULTIPLY", ak_marks.ink(g, co, "four", ak545.CALIBRE.half), 0.8)
+    col = g.mixc(four, col, INK)
+    return col, rough, wear, None
+
+
+YELLOWER = (1.9, 2.75, 1.75)
+
+
+def _ag4s(g, co, m, col, rough, wear):
+    colour, his = ak_marks.bakelite(g, co)
+    col = g.mixc(0.85, col, ak_marks.tinted(g, colour, YELLOWER))
+    rough = g.mixf(0.6, rough, his)
+    return col, rough, wear, None
+
+
+def _ak_steel(g, co, m, col, rough, wear):
+    col, rough, wear = ak_marks.zoned(col, rough, wear, g, co, m)
+    return col, rough, wear, None
+
+
+EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
+          "MagSteel": _rubbed(G3_LIPS, G3_FLOOR, G3_IN_WELL),
+          "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
+          "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
+          "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
+HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
+           "AKPlum": lambda g, co: ak_marks.stamped_height(g, co, ak545.MAGAZINE),
+           "AKBlued": lambda g, co: ak_marks.stamped_height(g, co, ak762.SLAB_MAGAZINE),
+           "AKWaffle": lambda g, co: ak_marks.stamped_height(g, co, ak762.WAFFLE_MAGAZINE)}
+
+PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
+              "CMAG_Mag100": {"rub": 0.7}, "G3_Mag20": {"rub": 0.6},
+              "P90MAG_Mag50": {"rub": 0.4}, "FAL20_Mag20": {"rub": 0.6},
+              "AK762_Mag30": {"rub": 0.8}, "AK545_Mag30": {"rub": 0.6},
+              "AK762AG4_Mag30": {"rub": 0.6}, "AK545BLK_Mag30": {"rub": 0.6},
+              "AK762SLAB_Mag30": {"rub": 0.8}, "AK762WAF_Mag30": {"rub": 0.8},
+              "AK545BAK_Mag30": {"rub": 0.6}}
+
+
+def sources():
+    return kit.sources(PREFIX, FINISHES, EXTRAS, HEIGHTS)
+
+
+def names():
+    return kit.names(PREFIX, FINISHES)
+
+
+def images():
+    return ak_marks.images()
+
+
+def material(finish):
+    return PREFIX + "_" + finish
+
+
+def set_properties():
+    import bpy
+    for name, props in PROPERTIES.items():
+        ob = bpy.data.objects.get(name)
+        if ob is not None:
+            for k, v in props.items():
+                ob[k] = v
