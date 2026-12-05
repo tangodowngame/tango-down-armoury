@@ -14,6 +14,7 @@ This project is used by the game Tango Down for generating guns, but its open so
 - Recommend you install the [Blender MCP plugin](https://www.blender.org/lab/mcp-server/) as well.
 - Weapon models are on average 6-7mb and are medium to high detail.
 - Weapons and components are expressed as Python code, no actual models (.glbs, .fbx are committed in this repo)
+- No animations for the models exist in this repo, I haven't figured that part out yet 🏃💃🦾
 
 ## Easy setup prompt 🤖
 
