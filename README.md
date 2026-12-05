@@ -42,17 +42,18 @@ weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options)
   pistols/             glock_17, hk_usp, makarov_pm
   smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              colt_m4a1, ak_family (AKM, AK-74, AKS-74U), fn_fal
+  rifles/              m16_family, ak_family (AKM, AK-74, AKS-74U), fn_fal
   marksman/            hk_psg1
   shotguns/            remington_870
-equipment/
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
+equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
   pouches/             pouch_medkit, pouch_electronics
 tools/
   build_all.sh         builds everything into out/ and renders every screenshot
   screenshot.py        the product still of one built model
+tests/                 checks for the build tools
 ```
 
 ## Setup
@@ -74,7 +75,7 @@ tools/build_all.sh                   # everything (an hour or so: most of it is 
 tools/build_all.sh hk_mp5 flashbang  # just these
 
 blender -b --factory-startup --python weapons/smgs/hk_mp5/build.py -- --bake --out out/masters/mp5_master.blend
-blender -b --factory-startup --python equipment/grenades/frag_nato/build.py -- --tag v1 --bake
+blender -b --factory-startup --python weapons/grenades/frag_nato/build.py -- --tag v1 --bake
 ```
 
 Each `build.py` reads its options on its `main()` function.

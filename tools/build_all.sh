@@ -8,7 +8,7 @@ mkdir -p "$OUT/masters" "$OUT/logs" "$OUT/equipment"
 
 WEAPONS=$(cat <<'EOF'
 magazines|weapons/magazines|--preview OUT/masters/magazines.blend|magazines.blend|row
-colt_m4a1|weapons/rifles/colt_m4a1|--bake --out OUT/masters/m4_master.blend|m4_master.blend|weapon
+colt_m4a1|weapons/rifles/m16_family|--bake --out OUT/masters/m4_master.blend|m4_master.blend|weapon
 ak_family|weapons/rifles/ak_family|--texture --out OUT/masters/akm_master.blend|akm_master.blend|weapon
 fn_fal|weapons/rifles/fn_fal|--bake|fal_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out OUT/masters/glock_master.blend|glock_master.blend|weapon
@@ -23,10 +23,10 @@ remington_870|weapons/shotguns/remington_870|--bake --out OUT/masters/remington_
 EOF
 )
 EQUIPMENT=$(cat <<'EOF'
-frag_nato|equipment/grenades/frag_nato|frag_nato.glb|build.py
-frag_warsaw|equipment/grenades/frag_warsaw|frag_warsaw.glb|build.py
-flashbang|equipment/grenades/flashbang|flashbang.glb|build.py
-smoke_nato|equipment/grenades/smoke_nato|smoke_nato.glb|build.py
+frag_nato|weapons/grenades/frag_nato|frag_nato.glb|build.py
+frag_warsaw|weapons/grenades/frag_warsaw|frag_warsaw.glb|build.py
+flashbang|weapons/grenades/flashbang|flashbang.glb|build.py
+smoke_nato|weapons/grenades/smoke_nato|smoke_nato.glb|build.py
 binoculars|equipment/optics/binoculars|binoculars.glb|build.py
 goggles|equipment/optics/goggles|goggles.glb|build.py
 heartbeat_sensor|equipment/devices/heartbeat_sensor|heartbeat_sensor.glb|build.py

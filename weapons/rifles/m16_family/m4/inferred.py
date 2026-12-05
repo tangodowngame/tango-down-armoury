@@ -45,7 +45,7 @@ INFERRED = [
 
 def markdown():
     lines = ["# M4A1 blockout: inferred values", "",
-             "Written by weapons/rifles/colt_m4a1/build.py --review. Values no published figure or "
+             "Written by weapons/rifles/m16_family/build.py --review. Values no published figure or "
              "reference picture covers; strike out or correct any that are wrong.", "",
              "| Value | Inferred from | How sure |", "|---|---|---|"]
     lines += ["| %s | %s | %s |" % row for row in INFERRED]

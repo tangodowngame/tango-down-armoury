@@ -1,12 +1,12 @@
 ---
 name: kit-authoring
-description: Model a small piece of equipment (grenade, gadget, pouch, goggles, binoculars, handheld device) headlessly in Blender by Python code, from a high-detail source baked onto a mid-poly mesh, with sockets, QA, glb export and iteration stills. Use when adding or reworking a throwable, a pouch, eyewear or any hand-sized gadget in equipment/.
+description: Model a small piece of equipment (grenade, gadget, pouch, goggles, binoculars, handheld device) headlessly in Blender by Python code, from a high-detail source baked onto a mid-poly mesh, with sockets, QA, glb export and iteration stills. Use when adding or reworking a grenade in weapons/grenades/ or a pouch, eyewear or hand-sized gadget in equipment/.
 ---
 
 # Kit authoring
 
-The items under `equipment/` are the worked examples: `equipment/<class>/<item>/build.py`
-(`grenades`, `optics`, `devices`, `pouches`), each on the shared helpers in
+The worked examples live in `weapons/grenades/<item>/build.py` for grenades and
+`equipment/<class>/<item>/build.py` for optics, devices and pouches, each on the shared helpers in
 `lib/kit_common.py`: primitives in game axes (`game`, `cylinder`, `lathe`, ...), materials
 (`pbr`, `hex_colour`, `variation`, `bump`, `edge_wear`), `socket`, `bake_high_to_low`,
 `export_glb`, `render_iteration` and `qa`. Output is `out/equipment/<name>.blend` and
@@ -19,7 +19,7 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
 
 ## The loop
 
-- `blender -b --factory-startup --python equipment/grenades/frag_nato/build.py -- --tag v3 [--bake]`.
+- `blender -b --factory-startup --python weapons/grenades/frag_nato/build.py -- --tag v3 [--bake]`.
   Always pass `--factory-startup`, or your own add-ons load.
 - Without `--bake` it renders the high source; with it, it bakes, runs QA on every low mesh,
   exports, saves and renders a `baked` still.
@@ -67,13 +67,13 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
   as one straight strip, so lettering gets 5 px/mm. Text under about 4 mm tall is not
   legible at 1024.
 - **Lettering.** macOS has no stencil font: build stencil glyphs from boxes with bridges, as
-  `stencil_text` in `equipment/grenades/smoke_nato/build.py` does. Check text from the side
+  `stencil_text` in `weapons/grenades/smoke_nato/build.py` does. Check text from the side
   it is read on: the Warsaw frag's glyphs on its curved wall came out mirrored and in the
   wrong order.
 - **Sockets need rotations, not just positions.** Give each a meaningful axis (pull
   direction for the pin, lever tangent for the spoon, +Z out of a screen or pouch front)
   and read the written glb back to assert names, hierarchy and axes, as `verify_glb` in
-  `equipment/grenades/frag_nato/build.py` does. Every `socket.*` empty in the scene is
+  `weapons/grenades/frag_nato/build.py` does. Every `socket.*` empty in the scene is
   exported, and the magenta balls in stills are markers only, not geometry.
 - **Socket axes** (the owner's ruling, 1 December 2026). A socket that places the item on
   something has +Z out of the surface: `socket.face` (a gadget on a door) and
@@ -83,9 +83,9 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
 - **Moving parts.** Every grenade has its spoon and its pin as child meshes, pivoted where
   they turn, so a throw can fling the spoon and the pull take the pin (the owner's ruling,
   1 December 2026). Bake on the joined mesh and split it after by a per-face attribute, so
-  the parts share one texture set; `equipment/grenades/frag_nato/build.py` is the pattern.
+  the parts share one texture set; `weapons/grenades/frag_nato/build.py` is the pattern.
   Bake each piece apart from the others (move it away, or bake in two passes and merge by
-  UV mask, as `equipment/grenades/flashbang/build.py` does): baked in place, the body's
+  UV mask, as `weapons/grenades/flashbang/build.py` does): baked in place, the body's
   cage catches the lever and leaves a steel stripe on the paint, which shows once the spoon
   has flown. Pivot the spoon on its hinge, where it actually turns.
 - **Fabric.** Softness comes from the high source, not the low silhouette: bowed sides, a
