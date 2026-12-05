@@ -4,6 +4,8 @@ from collections import namedtuple
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from refmeasure import image as rm_image
+from refmeasure import overlay as rm_overlay
 
 GREY = (0.42, 0.43, 0.45)
 CAMERA = "ReviewCamera"
@@ -88,11 +90,6 @@ def save(path, rgb):
     bpy.data.images.remove(img)
 
 
-def _shrink(a, k):
-    h, w = a.shape[0] // k * k, a.shape[1] // k * k
-    return a[:h, :w].reshape(h // k, k, w // k, k, -1).mean(axis=(1, 3))
-
-
 def cleanup():
     ob = bpy.data.objects.get(CAMERA)
     if ob:
@@ -141,23 +138,17 @@ class Review:
         return render(scene, path, w, h)
 
     def compare(self, rendered, path):
-        ref = _shrink(load(self.frame.reference), int(round(1 / self.scale)))
-        ren = load(rendered)
-        h, w = min(ref.shape[0], ren.shape[0]), min(ref.shape[1], ren.shape[1])
-        ref, ren = ref[:h, :w], ren[:h, :w]
-        ref_mask = self.reference_mask(ref[..., :3])
-        ren_mask = ren[..., 3] > 0.5
-        inter = (ref_mask & ren_mask).sum()
-        union = (ref_mask | ren_mask).sum()
-        over = np.ones((h, w, 3), np.float32)
-        over[ref_mask & ren_mask] = (0.45, 0.45, 0.45)
-        over[ref_mask & ~ren_mask] = (0.2, 0.4, 0.95)
-        over[~ref_mask & ren_mask] = (0.95, 0.25, 0.2)
-        shown = ren[..., :3] * ren[..., 3:4] + 1.0 * (1 - ren[..., 3:4])
-        save(path, np.concatenate([ref[..., :3], shown, over], axis=0))
-        return {"iou": round(float(inter / union), 4),
-                "picture_only": int((ref_mask & ~ren_mask).sum()),
-                "render_only": int((~ref_mask & ren_mask).sum())}
+        k = int(round(1 / self.scale))
+        report, canvas = rm_overlay.compare(
+            rm_image.load(self.frame.reference), rm_image.load(rendered),
+            lambda ref: self.reference_mask(ref[..., :3]), lambda ren: ren[..., 3] > 0.5, k,
+            getattr(self.frame, "mm_per_px", None))
+        rm_image.save(path, canvas)
+        rm_overlay.write_json(path, dict(
+            reference=self.frame.reference, render=rendered, out=os.path.abspath(path),
+            reference_mask=getattr(self.reference_mask, "__name__", repr(self.reference_mask)),
+            render_mask={"kind": "alpha", "threshold": 0.5}, **report))
+        return {key: report[key] for key in ("iou", "picture_only", "render_only")}
 
     def beside(self, scene, out):
         b = self.beside_

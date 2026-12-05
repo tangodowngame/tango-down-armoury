@@ -45,7 +45,7 @@ this repository's root.
   bullets, each value tagged [W] or [I] with the article title and revision id stated above
   the table. "absent" means that source has no such field.
 - **Comparison** compares the first figure of each source only. `DISAGREE` rows are listed
-  again under "Disagreements". Inside the margin (weapon-authoring, "Close enough": 25 mm or
+  again under "Disagreements". Inside the margin (reference-measuring, "Close enough": 25 mm or
   5% for lengths, 5% for weights and other figures) take Wikipedia's figure and note the
   other; beyond it neither value is picked, so ask the owner which wins. A variant's own
   figure is a choice of variant, not a disagreement (the MP5's SD5 790 mm against SD6
@@ -75,7 +75,8 @@ Views are `left`, `right`, `top`, `underside`, `front`, `rear`; left means the w
 side faces the camera. Count a view only when the image is square enough to trace from: a
 three-quarter or in-use photo goes in `note`, not `views`. Never infer a view from a file
 name or caption. The brief then states whether both sides and a top or underside exist, and
-lists every view not covered: ask the owner for those before the blockout.
+lists every view not covered: ask the owner for those before the blockout. Measuring the
+pictures (scale, outline, `frame.py` numbers) is `reference-measuring`.
 
 ## Attribution
 

@@ -29,6 +29,7 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
 - Have someone with fresh eyes review the stills against the real object before the final
   bake: an independent review found real defects on every item (mirrored lettering, sockets
   without rotation, a lanyard that was a line).
+- Measuring a reference photo, or a still's outline against it: `weapons/reference-measuring`.
 - Budget: 1,500 to 3,000 triangles for a throwable, 2,000 to 4,000 for a pouch, gadget or
   goggles, up to 5,000 for binoculars. Textures are 1024; the heartbeat sensor went to 2048
   for its legends and its glb is 5.9 MB against about 2 MB for the rest; the owner accepted

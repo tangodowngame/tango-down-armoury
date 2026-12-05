@@ -22,18 +22,11 @@ lacks is added to the kit. Read `weapon-research` first for the references.
    M4 nothing free gave a top, underside or rear. Ask the owner for the missing views as
    soon as research names them: his left side was a Tokyo Marui product shot, good for
    outline and where parts sit, not for depths.
-3. Published dimensions, and the reference scaled to the overall length. Cross-check the
-   scale at two more landmarks: a blockout traced from one photograph put the M4's takedown
-   pin 21 mm out and scored well because it traced the photo's blur and shadow (IoU 0.80,
-   against 0.74 for the far better CC0 geometry). No research source gives a magazine's
-   body dimensions; callipers or a model do. What no picture settles goes in the gun's
-   `inferred.py` with its source and confidence (`weapons/rifles/ak_family/akm/inferred.py`).
-   **Close enough** (the owner's ruling, 4 December 2026): a length within 25 mm or 5% of
-   the published figure, whichever is larger, and a weight or any other figure within 5%,
-   is not a question for the owner and not provisional. Build to what the pictures show and
-   what works (a stock that still folds beats an exact overall length), and give both
-   figures in one line of the report. The Skorpion's open stock at 531 against 517 mm and
-   the FAL's 4.45 against 4.25 kg are both inside it. Beyond the margin, report it and ask.
+3. Published dimensions, and the reference scaled to the overall length and checked at more
+   landmarks (`reference-measuring`, which also holds the owner's close-enough ruling). No
+   research source gives a magazine's body dimensions; callipers or a model do. What no
+   picture settles goes in the gun's `inferred.py` with its source and confidence
+   (`weapons/rifles/ak_family/akm/inferred.py`).
 4. Budgets: triangles (up to 25k with the magazine, ruled 3 December 2026; each accessory
    under 3k; the MP5A4 is 17,850, the M4A1 with its STANAG 19,963), 2K texture sets, and
    **draw calls**: the gun must be able to go out as one mesh per texture set plus its
@@ -63,15 +56,13 @@ lacks is added to the kit. Read `weapon-research` first for the references.
   at 50); a cutter's Boolean removes everything of its own mesh inside it (a screw in a slot
   goes on another object); a detail standing 1 mm or less off the wall it sits on counts as
   z-fighting. Asset QA takes `--no-uv` until the texturing pass makes UVs.
-- A walnut or other colour a picture shows can be read off it by colour (each row's first
-  and last matching pixel) more surely than by eye on a gridded crop: the PSG1's grip was
-  30 px out at its back from the crop.
+- Reading a picture's numbers (grids, profiles, colour edges) is `reference-measuring`.
 
 ## Reference models
 
 Never import or load another model in a build, and never commit an original model file.
 A model is either studied and measured, or fitted once and the result stored as Python data:
-`weapons/rifles/colt_m4a1/m4/fitted_parts.py`, `weapons/rifles/ak_family/akm/fitted_parts.py`
+`../../../weapons/rifles/m16_family`, `weapons/rifles/ak_family/akm/fitted_parts.py`
 and `weapons/magazines/magazines/stanag30_mesh.py` are the examples, and
 `weapons/rifles/ak_family/akm/studied.py` holds sections measured off a model as numbers.
 Keep the model and the one-off fitting script under git-ignored `refs/<slug>/` or `out/`.
@@ -94,9 +85,7 @@ A model of a sister gun covers the parts they share. The owner's G3 (no licence,
 only) was fitted into the PSG1's frame with one uniform scale, both guns' sections drawn at
 the same stations and their silhouettes from five sides. What it took:
 
-- A game model is rarely to scale (the G3 was 18% large). Scale from the published length,
-  then check at a landmark the photo trace also gives (receiver rear to magazine catch:
-  214.6 mm against 214.2) before trusting a single width.
+- A game model is rarely to scale: check it as `reference-measuring` checks a picture.
 - Its props are not measurements: its cartridges were 7% large, and its magazine was too
   thin to hold the rounds. Take what the guns share and the physics allows.
 - Its shells are open, so a cut does not fill: draw sections as outlines.
@@ -109,11 +98,7 @@ the same stations and their silhouettes from five sides. What it took:
 
 ## Judge it
 
-- The silhouette overlay is necessary, not sufficient. Render, beside the references: the
-  cross-section from front and rear, the underside, and every join (housing to stock,
-  handguard to receiver, magazine in the well). `weapon_kit.review.Review` does this once
-  the gun gives it its joins and pictures (`weapons/rifles/colt_m4a1/m4/review.py`); the
-  builds take `--review <dir>`.
+- The silhouette overlay is necessary, not sufficient: see `reference-measuring`.
 - **Measure claims, do not read them.** A part said to be turned is checked by face area
   per normal axis, dimensions, or a rendered view.
 - Colour from a photo: sample flats, divide out the cast the black parts show.
@@ -127,7 +112,7 @@ the same stations and their silhouettes from five sides. What it took:
 - **The preview hides nothing.** Options that share a place (three magazines in one well,
   the A2 hider under a can) cannot all be fitted, so one is fitted and the rest are laid
   out in a spare row 0.30 m below the gun, beside where they fit; a part with no spare
-  position stops the preview build (`preview_layout` in `weapons/rifles/colt_m4a1/build.py`).
+  position stops the preview build (`preview_layout` in `../../../weapons/rifles/m16_family`).
   The owner looked for the STANAG for a pass because its collection was hidden and the
   C-Mag filled the well. When a part cannot be seen, check the collection's
   `hide_viewport`, not only the object's.
@@ -158,7 +143,7 @@ ride in sits at the same height on both sides).
   on with a smoothstep), not a deeper whole part.
 - Options are not exclusive unless he says so: every pair of options must fit together.
   Prove clearance with a world-space BVH overlap of the evaluated meshes and the nearest
-  distance, not by eye (the torch under the can: 0.7 mm; `weapons/rifles/colt_m4a1/m4/clearance.py`,
+  distance, not by eye (the torch under the can: 0.7 mm; `../../../weapons/rifles/m16_family`,
   run by the M4's `--clearance`).
 - Variants differ in the details he knows: trigger group pictograms per model (PDW safe,
   semi, full), the real stock per variant (the PDW's triangular folder), and HK's naming
