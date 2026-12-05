@@ -1,0 +1,16 @@
+# Skills
+
+How the models here are made and checked, written for an agent or a person picking up the
+work. Read `weapons/weapon-authoring` (or `equipment/kit-authoring`) first; it sends you on
+to the others.
+
+- `weapons/weapon-research/`: references and published dimensions for a gun, with the views
+  still missing (Node fetcher in `scripts/`).
+- `weapons/weapon-authoring/`: building a gun as code on `lib/weapon_kit`, from references to
+  a baked master, and what the owner has corrected.
+- `equipment/kit-authoring/`: building a grenade, gadget, pouch or optic on
+  `lib/kit_common.py`, high source baked onto a mid-poly mesh.
+- `qa/blender-asset-qa/`: the mesh QA the baked equipment builds run (`scripts/qa_check.py`)
+  and the review sheets.
+
+Exporting to the game (variants, rigs, clips, shipping) lives in the game repository.
