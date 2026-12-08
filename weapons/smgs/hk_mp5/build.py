@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from weapon_kit import build as kit
 from weapon_kit import scene
 
@@ -17,7 +18,7 @@ from mp5 import (barrel, cmag, dot_sight, frame, handguard, handguard_light,
                  mag_window, magazine, markings, receiver, review, shading, sights, stocks,
                  studio, suppressor, texsets, trigger_group, variant_review, variants)
 
-MASTER = os.path.join(REPO, "out", "masters", "mp5_master.blend")
+MASTER = outdir.master("mp5_master.blend")
 REFERENCE = frame.FRAME.reference
 PARTS = (receiver, barrel, sights, handguard, trigger_group, stocks, magazine, cmag, dot_sight,
          suppressor, handguard_light, mag_window) + variants.MODULES

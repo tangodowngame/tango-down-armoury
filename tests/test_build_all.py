@@ -17,7 +17,7 @@ class BuildAllPathsTest(unittest.TestCase):
             (repo / "tools").mkdir()
             shutil.copy(ROOT / "tools/build_all.sh", repo / "tools/build_all.sh")
             (repo / "tools/screenshot.py").symlink_to(ROOT / "tools/screenshot.py")
-            for directory in ("weapons", "equipment"):
+            for directory in ("weapons", "equipment", "lib"):
                 (repo / directory).symlink_to(ROOT / directory, target_is_directory=True)
 
             calls = repo / "calls.jsonl"
@@ -67,6 +67,16 @@ class BuildAllPathsTest(unittest.TestCase):
             ["weapons/rifles/m16_family/build.py", "weapons/grenades/frag_nato/build.py"],
         )
         self.assertTrue(all("--bake" in command for command in builds))
+
+    def test_out_dir_and_layout_send_masters_and_equipment_to_the_asset_repository(self):
+        with tempfile.TemporaryDirectory() as assets:
+            result, logs, commands = self.run_build(
+                "--out-dir", assets, "--layout", "tango-down-assets", "colt_m4a1", "frag_nato")
+            self.assertEqual(result.returncode, 0, result.stdout + logs)
+            weapon = commands[0]
+            self.assertEqual(weapon[weapon.index("--out") + 1], f"{assets}/weapons/m4_master.blend")
+            self.assertEqual(commands[1][1], f"{assets}/weapons/m4_master.blend")
+            self.assertIn(f"{assets}/equipment/kit/frag_nato.glb", commands[3])
 
 
 if __name__ == "__main__":

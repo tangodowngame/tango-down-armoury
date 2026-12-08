@@ -1,11 +1,13 @@
 import os
 
+import outdir
+
 from magazines import texture as magazines
 from weapon_kit.texsets import TextureSets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
-TEXTURES = os.path.normpath(os.path.join(HERE, "..", "textures"))
+TEXTURES = outdir.textures(os.path.normpath(os.path.join(HERE, "..", "textures")), "p90")
 
 SHELL = ("P90_Lower", "P90_Tray", "P90_Stock", "P90_Butt", "P90_Trigger", "P90_Selector",
          "P90_MagRelease")

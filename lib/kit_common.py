@@ -9,9 +9,11 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix, Vector
 
+import outdir
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-KIT_DIR = os.path.join(ROOT, "out", "equipment")
+KIT_DIR = outdir.equipment_dir()
 ITEM_DIR = None
 OUT_DIR = os.path.join(ROOT, "out", "equipment")
 QA_SCRIPTS = (os.environ.get("BLENDER_ASSET_QA")
@@ -604,7 +606,9 @@ def save_blend(name):
 
 
 def _write_textures():
-    if not ITEM_DIR:
+    # The asset repository's kit has no loose images: they are packed in the .blend and
+    # embedded in the .glb, so only the armoury layout keeps copies beside the source.
+    if not ITEM_DIR or outdir.settings()[1] == "tango-down-assets":
         return
     folder = os.path.join(ITEM_DIR, "textures")
     os.makedirs(folder, exist_ok=True)

@@ -1,12 +1,14 @@
 import os
 
+import outdir
+
 from magazines import ak_options
 from magazines import texture as magazines
 from weapon_kit.texsets import TextureSets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
-TEXTURES = os.path.normpath(os.path.join(HERE, "..", "textures"))
+TEXTURES = outdir.textures(os.path.normpath(os.path.join(HERE, "..", "textures")), "akm")
 
 RECEIVER = ("AKM_Receiver", "AKM_ReceiverDetail", "AKM_TriggerGuard", "AKM_Trigger",
             "AKM_MagCatch", "AKM_Selector", "AKM_BoltCarrier", "AKM_TopCover",

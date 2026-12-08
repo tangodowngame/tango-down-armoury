@@ -5,8 +5,10 @@ import sys
 import bpy
 from mathutils import Euler, Matrix, Vector
 
+import outdir
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-BLENDS = GLBS = os.path.join(ROOT, "out", "equipment")
+BLENDS = GLBS = outdir.equipment_dir()
 
 THROWABLE = ("socket.hand", "socket.pin", "socket.spoon")
 PLACED = ("socket.hand", "socket.face")

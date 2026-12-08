@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from weapon_kit import build as kit
 from weapon_kit import live, scene
 
@@ -31,7 +32,7 @@ MODULES = {
 }
 
 
-MASTER = os.path.join(REPO, "out", "masters", "vz61_master.blend")
+MASTER = outdir.master("vz61_master.blend")
 
 
 def sane(reach=0.6):

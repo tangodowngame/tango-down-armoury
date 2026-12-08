@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from weapon_kit import build as kit
 from weapon_kit import live, scene, uv
 
@@ -18,7 +19,7 @@ from uzi import (barrel, frame, handguard, lower, magazine, receiver, shading,
                  stock)
 from uzi.review import REVIEW
 
-MASTER = os.path.join(REPO, "out", "masters", "uzi_master.blend")
+MASTER = outdir.master("uzi_master.blend")
 STOCKS = {"folded": "Stock_Folded", "extended": "Stock_Extended"}
 
 MODULES = {

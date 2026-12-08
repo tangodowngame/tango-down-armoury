@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from weapon_kit import build as kit
 from weapon_kit import live, scene, studio
 
@@ -18,7 +19,7 @@ from psg1 import (barrel, frame, lower, markings, receiver, review, scope, shadi
                   stock, texsets)
 
 BLOCKOUT = live.out(frame.WEAPON, "blockout", "psg1_blockout.blend")
-MASTER = os.path.join(REPO, "out", "masters", "psg1_master.blend")
+MASTER = outdir.master("psg1_master.blend")
 PARTS = (receiver, barrel, lower, stock, scope)
 REVIEW = review.REVIEW
 

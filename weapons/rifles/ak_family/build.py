@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from magazines import ak545, ak762, ak_options, stanag
 from magazines import shading as magazine_shading
 from weapon_kit import build as kit
@@ -19,7 +20,7 @@ from akm import ak74, aks74u, barrel, frame, furniture, inferred, receiver, shad
 from akm import studio, texsets
 from akm.review import REVIEW, REVIEW74, REVIEWU
 
-MASTER = os.path.join(REPO, "out", "masters", "akm_master.blend")
+MASTER = outdir.master("akm_master.blend")
 REVIEWS = {"AKM": REVIEW, "AK74": REVIEW74, "AKS74U": REVIEWU}
 PUBLISHED_MM = {"AKM": 880.0, "AK74": 943.0, "AKS74U": 735.0}
 BARREL = {"AKM": "AKM_Barrel", "AK74": "AK74_Barrel", "AKS74U": "AKSU_Barrel"}

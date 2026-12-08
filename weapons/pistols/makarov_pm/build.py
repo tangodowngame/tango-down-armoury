@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from weapon_kit import build as kit
 from weapon_kit import live, scene
 
@@ -17,7 +18,7 @@ from makarov import (barrel, frame, grip, magazine, receiver, shading, slide,
                      studio, texsets, trigger_group)
 from makarov.review import REVIEW
 
-MASTER = os.path.join(REPO, "out", "masters", "makarov_master.blend")
+MASTER = outdir.master("makarov_master.blend")
 
 MODULES = {
     "slide": ("MAK_Slide", "MAK_RearSight"),

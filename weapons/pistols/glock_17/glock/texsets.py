@@ -1,10 +1,12 @@
 import os
 
+import outdir
+
 from weapon_kit.texsets import TextureSets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
-TEXTURES = os.path.normpath(os.path.join(HERE, "..", "textures"))
+TEXTURES = outdir.textures(os.path.normpath(os.path.join(HERE, "..", "textures")), "glock")
 
 STEEL = ("G17_Slide", "G17_Extractor", "G17_Barrel", "G17_Guide", "G17_SlideStop",
          "G17_SlideLock")

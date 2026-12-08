@@ -1,11 +1,12 @@
 import os
 
 import numpy as np
+import outdir
 
 from . import ak_options
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = os.path.normpath(os.path.join(HERE, "..", "textures"))
+FOLDER = outdir.textures(os.path.normpath(os.path.join(HERE, "..", "textures")), "magazines")
 PREFIX = "MAG"
 
 SETS = {

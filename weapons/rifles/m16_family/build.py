@@ -10,6 +10,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from magazines import cmag556, stanag, stanag_window
 from magazines import shading as magazine_shading
 from weapon_kit import build as kit
@@ -20,7 +21,7 @@ from m4 import (barrel, carry_handle, clearance, fitted, frame, grip, handguard,
                 torch, trigger_group, upper)
 from m4.review import REVIEW, WINDOW_SHOTS, closeups
 
-MASTER = os.path.join(REPO, "out", "masters", "m4_master.blend")
+MASTER = outdir.master("m4_master.blend")
 VARIANTS = {"M4A1": {"barrel": "14.5in", "handguard": "carbine"}}
 
 MODULES = {

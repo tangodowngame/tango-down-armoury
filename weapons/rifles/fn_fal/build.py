@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
 
+import outdir
 from magazines import fal20
 from magazines import shading as magazine_shading
 from weapon_kit import build as kit
@@ -22,7 +23,7 @@ from weapon_kit import review as kr
 
 Y, Z = frame.Y, frame.Z
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
-MASTER = os.path.join(REPO, "out", "masters", "fal_master.blend")
+MASTER = outdir.master("fal_master.blend")
 
 MODULES = {
     "receiver": ("FAL_Receiver", "FAL_ReceiverFittings", "FAL_TriggerFrame",

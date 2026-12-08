@@ -1,11 +1,13 @@
 import os
 
+import outdir
+
 from weapon_kit import bake
 from weapon_kit.texsets import TextureSets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
-TEXTURES = os.path.normpath(os.path.join(HERE, "..", "textures"))
+TEXTURES = outdir.textures(os.path.normpath(os.path.join(HERE, "..", "textures")), "mp5")
 
 SETS = {
     "Steel": ("MP5_Receiver", "MP5_CockingTube", "MP5_Bolt", "MP5_CockingHandle", "MP5_Barrel",
