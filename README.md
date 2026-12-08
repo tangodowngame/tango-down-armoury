@@ -84,6 +84,18 @@ Each `build.py` reads its options on its `main()` function.
 Build output goes under `out/` (git-ignored): weapon masters in `out/masters/`, equipment `.blend` and `.glb`
 files in `out/equipment/`, logs in `out/logs/`.
 
+To send masters, equipment and baked textures somewhere else (a game's asset repository, say), set the
+output root in one of three ways, strongest first: `--out-dir DIR` on `tools/build_all.sh` (or after the `--` of
+a Blender command), the environment variable `ARMOURY_OUT`, or a git-ignored `armoury.local.toml` in the repository
+root. With none of them, builds go to `out/` as before. `layout = "tango-down-assets"` (or `ARMOURY_LAYOUT`,
+`--layout`) writes masters to `<root>/weapons/`, equipment to `<root>/equipment/kit/` and textures to
+`<root>/weapons/textures/<weapon>/`. Logs and review renders stay in `out/`. `armoury.example.toml` shows the keys:
+
+```toml
+out = "/path/to/your/output/root"
+layout = "tango-down-assets"
+```
+
 ## Weapons
 
 A weapon's master frame is metres, muzzle along -Y, top +Z, the left side +X, the origin on
