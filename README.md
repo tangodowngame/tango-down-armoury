@@ -141,6 +141,14 @@ call `kc.category("armour")` first so their `.blend`, `.glb` and stills go to th
 licensed reference model (the PASGT helmet is from a CC0 model by miloko73), `tools/modelstudy.py`
 measures the reference and compares each build with it; see `skills/armour/model-study`.
 
+The helmet comes in seven covers, each its own glb from one shared normal and roughness set:
+`od` (`pasgt_helmet.glb`), `woodland`, `desert`, `chocolate_chip`, `urban`, `dpm` and `snow`
+(`pasgt_helmet_<finish>.glb`). The camouflage is the game's own library, sampled by position. It
+has `socket.head` and `socket.goggles`, where the goggles' `socket.mount` goes. Worn with goggles on
+the face, the helmet sits 26 mm higher on the head than without.
+
+Every glb written by `kc.export_glb` embeds its images as JPEG at quality 95.
+
 ## Skills
 
 How to research, build and check a model is written up as skills: start at
