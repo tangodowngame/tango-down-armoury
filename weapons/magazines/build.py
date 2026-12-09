@@ -9,7 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
-from magazines import ak545, ak762, cmag556, fal20, g3_20, p90_50, stanag, stanag_window
+from magazines import (ak545, ak762, aug30, cmag556, fal20, g3_20, p90_50, stanag,
+                       stanag_window)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
@@ -37,7 +38,9 @@ MAGAZINES = {
     "AK545Mag30": ("AK545", ak545.COLLECTION,
                    lambda m: ak545.place(m, mat("AKPlum"), mat("AKSteel"), mat("SteelCase"),
                                          mat("Copper"))),
+    "AUG30": ("AUG30", aug30.COLLECTION, lambda m: aug30.place(m.to_translation())),
 }
+PAINT = {"AUG30": lambda ts, obs: aug30.paint_rounds(ts.image("AUG30", "bc"), obs[0])}
 MAGAZINES.update({o.set_name: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat))
                   for o in ak_options.OPTIONS})
 SPACING = 0.30
@@ -69,6 +72,8 @@ def run(names):
     for name in names:
         texel.update(uv.unwrap_sets({name: sets[name]}, ceiling=CEILING))
         bake.bake_all(ts, {name: sets[name]})
+        if name in PAINT:
+            PAINT[name](ts, sets[name])
         texture.save_uvs(name, sets[name])
     uv.put_back(state)
     return ts, sets, texel
