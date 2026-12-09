@@ -52,6 +52,12 @@ FINISHES = {
     "P90Smoke": dict(base=(0.055, 0.042, 0.030), rough=(0.22, 0.36), metal=0.0,
                      wear_col=(0.10, 0.08, 0.06), wear_rough=0.45, wear=0.3,
                      grime=0.3, peel=0.1, micro="fine"),
+    "AugOlive": dict(base=(0.127, 0.122, 0.085), rough=(0.58, 0.74), metal=0.0,
+                     wear_col=(0.20, 0.19, 0.15), wear_rough=0.48, wear=0.4,
+                     grime=0.5, peel=0.15, micro="stipple"),
+    "AugPolymer": dict(base=(0.028, 0.028, 0.029), rough=(0.50, 0.66), metal=0.0,
+                       wear_col=(0.06, 0.06, 0.06), wear_rough=0.42, wear=0.5,
+                       grime=0.6, peel=0.3, micro="stipple"),
 }
 
 LIPS = (0.020, 0.026)
@@ -146,6 +152,7 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "CMAG_Mag100": {"rub": 0.7}, "G3_Mag20": {"rub": 0.6},
               "P90MAG_Mag50": {"rub": 0.4}, "FAL20_Mag20": {"rub": 0.6},
               "AK762_Mag30": {"rub": 0.8}, "AK545_Mag30": {"rub": 0.6},
+              "AUG30_Body": {"rub": 0.5}, "AUG30_Plate": {"rub": 0.7},
               "AK762AG4_Mag30": {"rub": 0.6}, "AK545BLK_Mag30": {"rub": 0.6},
               "AK762SLAB_Mag30": {"rub": 0.8}, "AK762WAF_Mag30": {"rub": 0.8},
               "AK545BAK_Mag30": {"rub": 0.6}}

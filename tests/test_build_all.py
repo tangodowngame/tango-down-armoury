@@ -89,6 +89,22 @@ class BuildAllPathsTest(unittest.TestCase):
             self.assertIn("--bake", build)
             self.assertIn(f"{out}/armour/pasgt_helmet.glb", shot)
 
+    def test_steyr_aug_and_smoke_pouch_are_baked_and_the_pouch_follows_its_smoke(self):
+        result, logs, commands = self.run_build("pouch_smoke", "smoke_nato", "steyr_aug")
+        self.assertEqual(result.returncode, 0, result.stdout + logs)
+        builds = [
+            command for command in commands
+            if command[command.index("--python") + 1] != "tools/screenshot.py"
+        ]
+        self.assertEqual(
+            [command[command.index("--python") + 1] for command in builds],
+            ["weapons/rifles/steyr_aug/build.py", "weapons/grenades/smoke_nato/build.py",
+             "equipment/pouches/pouch_smoke/build.py"],
+        )
+        self.assertTrue(all("--bake" in command for command in builds))
+        aug = builds[0]
+        self.assertTrue(aug[aug.index("--out") + 1].endswith("/masters/aug_master.blend"))
+
 
 if __name__ == "__main__":
     unittest.main()

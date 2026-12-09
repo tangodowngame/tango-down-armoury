@@ -24,6 +24,7 @@ magazines|weapons/magazines|--preview MASTERS/magazines.blend|magazines.blend|ro
 colt_m4a1|weapons/rifles/m16_family|--bake --out MASTERS/m4_master.blend|m4_master.blend|weapon
 ak_family|weapons/rifles/ak_family|--texture --out MASTERS/akm_master.blend|akm_master.blend|weapon
 fn_fal|weapons/rifles/fn_fal|--bake|fal_master.blend|weapon
+steyr_aug|weapons/rifles/steyr_aug|--bake --out MASTERS/aug_master.blend|aug_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon
@@ -45,6 +46,7 @@ goggles|equipment/optics/goggles|goggles.glb|build.py
 heartbeat_sensor|equipment/devices/heartbeat_sensor|heartbeat_sensor.glb|build.py
 pouch_medkit|equipment/pouches/pouch_medkit|pouch_medkit.glb|build.py
 pouch_electronics|equipment/pouches/pouch_electronics|pouch_electronics.glb|build.py
+pouch_smoke|equipment/pouches/pouch_smoke|pouch_smoke.glb|build.py
 breaching_charge|equipment/devices/breaching_charge|breaching_charge.glb|build.py
 door_camera|equipment/devices/door_camera|camera.glb|build.py
 EOF
