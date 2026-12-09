@@ -766,6 +766,94 @@ def cover_rivets(tree, band, mat):
     return _finish(kc._link("pasgt_cover_rivets_high", bm, mat))
 
 
+# The goggle retainer: a rubber block on the cover on the back meridian, its lower edge just above
+# the goggles band's top edge (study z -48.2 at the outer face, from the goggles build's strap at
+# x 0), so the band cannot ride up. Rounded corners; the lower edge lipped (its face stands LIP
+# lower than its foot, an undercut the band tucks under); two small rivets through it.
+RETAINER_W, RETAINER_H, RETAINER_T, RETAINER_R = 50.0, 22.0, 3.0, 5.0
+RETAINER_Z0 = -46.5          # its lower edge: 1.7 mm above the strap's top edge
+RETAINER_LIP, RETAINER_SINK = 1.0, 0.5
+RETAINER_RIVETS = (-17.0, 17.0)
+
+
+def _rounded_rect(n):
+    """n points round the retainer's outline (x, z), counter-clockwise seen from behind, with how
+    much each belongs to the lower edge (0..1)."""
+    w, h, r = RETAINER_W / 2, RETAINER_H, RETAINER_R
+    corners = [(w - r, h - r, 0), (-(w - r), h - r, 90), (-(w - r), r, 180), (w - r, r, 270)]
+    pts = []
+    per = n // 4
+    for cx, cz, start in corners:
+        for k in range(per):
+            a = math.radians(start + 90.0 * k / per)
+            pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+    # spread the points evenly along the outline (long straight sides otherwise get none)
+    length = [0.0]
+    for i in range(len(pts)):
+        x0, z0 = pts[i]
+        x1, z1 = pts[(i + 1) % len(pts)]
+        length.append(length[-1] + math.hypot(x1 - x0, z1 - z0))
+    out = []
+    for k in range(n):
+        d = length[-1] * k / n
+        i = max(j for j in range(len(pts)) if length[j] <= d)
+        t = (d - length[i]) / max(length[i + 1] - length[i], 1e-9)
+        (x0, z0), (x1, z1) = pts[i], pts[(i + 1) % len(pts)]
+        x, z = x0 + (x1 - x0) * t, z0 + (z1 - z0) * t
+        out.append((x, RETAINER_Z0 + z, smoothstep(r, 0.0, z)))
+    return out
+
+
+def _on_back(tree, x, z):
+    q, qn = project(tree, Vector((x, AXIS_Y, z)), Vector((0, -1, 0)), reach=220.0)
+    return q, (qn if qn.y < 0 else -qn)
+
+
+def retainer(tree, detail, mat=None, metal=None):
+    """The retainer's block (conformed to the cover) and, high only, its two rivet heads."""
+    hi = detail == "high"
+    n, rings = (96, 10) if hi else (24, 2)
+    outline = _rounded_rect(n)
+    zc = RETAINER_Z0 + RETAINER_H / 2
+    bm = bmesh.new()
+    top = []
+    for k in range(rings):
+        s = 1.0 - k / rings
+        row = []
+        for x, z, lower in outline:
+            # the face's outline: the foot's, its lower edge let down by the lip
+            px, pz = x * s, zc + (z - zc) * s
+            q, qn = _on_back(tree, px, pz)
+            row.append(bm.verts.new(P(*(q + qn * RETAINER_T))))
+        top.append(row)
+    q, qn = _on_back(tree, 0.0, zc)
+    centre = bm.verts.new(P(*(q + qn * RETAINER_T)))
+    foot = []
+    for x, z, lower in outline:
+        q, qn = _on_back(tree, x, z + RETAINER_LIP * lower)
+        foot.append(bm.verts.new(P(*(q - qn * RETAINER_SINK))))
+    for a, b in zip(top, top[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((top[-1][i], top[-1][j], centre))
+        bm.faces.new((foot[i], foot[j], top[0][j], top[0][i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # an open shell: make sure the face points away from the cover (-y)
+    if sum(f.normal.y for f in bm.faces) > 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    block = _finish(kc._link("pasgt_retainer_" + detail, bm, mat))
+    if not hi:
+        return [block]
+    bm = bmesh.new()
+    for x in RETAINER_RIVETS:
+        q, qn = _on_back(tree, x, zc)
+        dome(bm, q + qn * (RETAINER_T - 0.3), qn, 2.4, 1.0)
+    return [block, _finish(kc._link("pasgt_retainer_rivets_high", bm, metal))]
+
+
 def chin_points(band):
     """(point, across) along the front strap from the left rivet, under the chin, to the right."""
     right = [(band.point(91.7, CHIN_TOP_AT), Vector(CHIN_ACROSS))] + \
@@ -1029,9 +1117,10 @@ def _panel_coords(nt, vec):
 WEAVE, RIPSTOP = 0.0015, 0.006
 
 
-def cover_cloth(mat, seed=41.0):
+def cover_cloth(mat, base, seed=41.0, scuff_mix=SCUFF_MIX):
     """The cover as cloth (ripstop weave) over the old helmet's shell: its grain and swell show
-    through faintly, and its scuffs (rubbed, lighter, glossier cloth) stay plain to see."""
+    through faintly, and its scuffs (rubbed, lighter, glossier cloth) stay plain to see. base is
+    the print: a linear colour or a colour socket (a camouflage pattern)."""
     nt, shader, m = mat.node_tree, kc._principled(mat), kc._math
     vec = _object_coords(nt)
     u, v = _panel_coords(nt, vec)
@@ -1053,11 +1142,14 @@ def cover_cloth(mat, seed=41.0):
     grey = nt.nodes.new("ShaderNodeCombineColor")
     for channel in ("Red", "Green", "Blue"):
         nt.links.new(tone, grey.inputs[channel])
-    toned, out = kc._mix(nt, "RGBA", 1.0, kc._current(shader, "Base Color"), grey.outputs["Color"])
+    if not isinstance(base, bpy.types.NodeSocket):
+        base = tuple(base)[:3] + (1.0,)
+    toned, out = kc._mix(nt, "RGBA", 1.0, base, grey.outputs["Color"])
     toned.blend_type = "MULTIPLY"
-    base = tuple(shader.inputs["Base Color"].default_value)[:3]
-    worn = tuple(min(1.0, b * t) for b, t in zip(base, OLD_SCUFF)) + (1.0,)
-    _, out = kc._mix(nt, "RGBA", m(nt, "MULTIPLY", scuff, SCUFF_MIX), out, worn)
+    rubbed, worn = kc._mix(nt, "RGBA", 1.0, base, OLD_SCUFF + (1.0,))
+    rubbed.blend_type = "MULTIPLY"
+    rubbed.clamp_result = True
+    _, out = kc._mix(nt, "RGBA", m(nt, "MULTIPLY", scuff, scuff_mix), out, worn)
     nt.links.new(out, shader.inputs["Base Color"])
 
     rough = m(nt, "ADD", m(nt, "MULTIPLY_ADD", grain, 0.04, 0.86 - 0.016),
@@ -1101,11 +1193,40 @@ def old_webbing(mat, seed=2.0):
     return mat
 
 
+def _blotches(nt, vec, size, seed, level, stretch=(1.0, 1.0, 1.0), distortion=0.4, detail=3.0):
+    """A camouflage layer: 1 inside organic blotches about size across (noise above level), with an
+    edge a fraction of a millimetre wide. stretch scales the axes (>1 squeezes the shapes along it)."""
+    scaled = nt.nodes.new("ShaderNodeVectorMath")
+    scaled.operation = "MULTIPLY"
+    scaled.inputs[1].default_value = stretch
+    nt.links.new(vec, scaled.inputs[0])
+    node = nt.nodes.new("ShaderNodeTexNoise")
+    node.noise_dimensions = "4D"
+    node.inputs["W"].default_value = seed
+    node.inputs["Scale"].default_value = 1.0 / size
+    node.inputs["Detail"].default_value = detail
+    node.inputs["Roughness"].default_value = 0.55
+    node.inputs["Distortion"].default_value = distortion
+    nt.links.new(scaled.outputs["Vector"], node.inputs["Vector"])
+    edge = nt.nodes.new("ShaderNodeMapRange")
+    edge.inputs["From Min"].default_value = level
+    edge.inputs["From Max"].default_value = level + 0.006
+    nt.links.new(node.outputs["Fac"], edge.inputs["Value"])
+    return edge.outputs["Result"]
+
+
+def _print(nt, ground, layers):
+    """A camouflage print: the ground colour, then each (mask, colour) laid over it in turn."""
+    out = kc.hex_colour(ground) + (1.0,)
+    for mask, colour in layers:
+        _, out = kc._mix(nt, "RGBA", mask, out, kc.hex_colour(colour) + (1.0,))
+    return out
+
+
 def cover_od(cover, colour="#4a4b36"):
     """Plain olive drab cloth cover (the owner's operative kit) over the old helmet's shell."""
-    shader = kc._principled(cover)
-    shader.inputs["Base Color"].default_value = kc.hex_colour(colour) + (1.0,)
-    return cover_cloth(cover)
+    kc._principled(cover).inputs["Base Color"].default_value = kc.hex_colour(colour) + (1.0,)
+    return cover_cloth(cover, kc.hex_colour(colour))
 
 
 def cover_od_old(cover):
@@ -1113,24 +1234,97 @@ def cover_od_old(cover):
     return cover_od(cover, "#2b2d1b")
 
 
-# --finish picks the cover's print. Only plain OD for now; a camouflage cover is one more entry
-# here: a function painting the cover material's base colour (a pattern in object space).
-FINISHES = {"od": cover_od, "od_old": cover_od_old}
+# Camouflage covers, at real scale in object space (metres), as albedo beside the OD #4a4b36:
+# - woodland, the US M81 BDU print: light green ground, field drab brown and dark green blotches
+#   60 to 150 mm, squeezed a little in height, and black 'branch' strokes over them;
+# - desert, the US three-colour DCU: tan ground, light brown and khaki-olive blotches, larger
+#   and softer-edged in shape;
+# - snow: a white cover with faint grey cloud.
+def cover_woodland(cover):
+    nt = cover.node_tree
+    vec = _object_coords(nt)
+    print_ = _print(nt, "#5b6243", [
+        (_blotches(nt, vec, 0.090, 11.0, 0.50, (1.0, 1.0, 1.5)), "#57452f"),
+        (_blotches(nt, vec, 0.080, 23.0, 0.51, (1.0, 1.0, 1.5)), "#2f3a26"),
+        (_blotches(nt, vec, 0.050, 37.0, 0.58, (1.0, 1.0, 2.2), distortion=0.8), "#1a1a17")])
+    return cover_cloth(cover, print_)
+
+
+def cover_desert(cover):
+    nt = cover.node_tree
+    vec = _object_coords(nt)
+    print_ = _print(nt, "#968566", [
+        (_blotches(nt, vec, 0.120, 13.0, 0.50, (1.0, 1.0, 1.3), distortion=0.3), "#6f5a44"),
+        (_blotches(nt, vec, 0.110, 29.0, 0.52, (1.0, 1.0, 1.3), distortion=0.3), "#76735a")])
+    return cover_cloth(cover, print_, scuff_mix=0.2)
+
+
+def cover_snow(cover):
+    nt = cover.node_tree
+    vec = _object_coords(nt)
+    cloud = _noise(nt, vec, 0.09, 3.0, 17.0)
+    mask = nt.nodes.new("ShaderNodeMapRange")
+    mask.inputs["From Min"].default_value = 0.45
+    mask.inputs["From Max"].default_value = 0.75
+    nt.links.new(cloud, mask.inputs["Value"])
+    _, print_ = kc._mix(nt, "RGBA", kc._math(nt, "MULTIPLY", mask.outputs["Result"], 0.7),
+                        kc.hex_colour("#cbccc8") + (1.0,), kc.hex_colour("#a2a4a1") + (1.0,))
+    return cover_cloth(cover, print_, scuff_mix=0.1)
+
+
+# --finish picks the cover's print for the high-source stills; --bake bakes every BAKED finish:
+# one shared normal, roughness and metallic set and a base-colour map each (od the default).
+# WEBBING is each finish's strap colour: None for the old webbing tint over the OD.
+FINISHES = {"od": cover_od, "od_old": cover_od_old, "woodland": cover_woodland,
+            "desert": cover_desert, "snow": cover_snow}
+BAKED = ("od", "woodland", "desert", "snow")
+WEBBING = {"desert": "#6e5a42", "snow": "#a7a8a4"}
+
+# The goggle retainer's rubber: matt black, a fine stipple.
+RUBBER = "#161616"
+
+
+def finish_materials(finish):
+    cover = kc.pbr("pasgt_cover_" + finish, kc.hex_colour("#4a4b36"), 0.0, 0.88)
+    FINISHES[finish](cover)
+    if finish in WEBBING:
+        colour = kc.hex_colour(WEBBING[finish])
+    else:
+        colour = tuple(c * t for c, t in zip(kc.hex_colour("#2b2d1b" if finish == "od_old" else "#4a4b36"),
+                                              OLD_WEB_TINT))
+    web = kc.pbr("pasgt_webbing_" + finish, colour, 0.0, 0.88)
+    old_webbing(web)
+    # the chin cup a shade under the webbing (OD #3d3e2c with the OD webbing)
+    cup = kc.pbr("pasgt_chin_cup_" + finish, kc.hex_colour("#3d3e2c") if finish not in WEBBING else
+                 tuple(0.7 * c for c in colour), 0.0, 0.8)
+    kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
+    return {"cover": cover, "web": web, "cup": cup}
 
 
 def materials(finish="od"):
-    cover = kc.pbr("pasgt_cover", kc.hex_colour("#4a4b36"), 0.0, 0.88)
-    FINISHES[finish](cover)
-    paint = tuple(kc._principled(cover).inputs["Base Color"].default_value)[:3]
-    web = kc.pbr("pasgt_webbing", tuple(c * t for c, t in zip(paint, OLD_WEB_TINT)), 0.0, 0.88)
-    old_webbing(web)
+    every = {f: finish_materials(f) for f in dict.fromkeys(BAKED + (finish,))}
     band = kc.pbr("pasgt_headband", kc.hex_colour("#33342a"), 0.0, 0.75)
     kc.variation(band, scale=0.02, colour=0.1, roughness=0.08, seed=5.0)
-    cup = kc.pbr("pasgt_chin_cup", kc.hex_colour("#3d3e2c"), 0.0, 0.8)
-    kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
     metal = kc.pbr("pasgt_hardware", kc.hex_colour("#1c1c1a"), 0.0, 0.42)
     kc.variation(metal, scale=0.01, colour=0.08, roughness=0.04, seed=3.0)
-    return {"cover": cover, "web": web, "band": band, "cup": cup, "metal": metal}
+    rubber = kc.pbr("pasgt_rubber", kc.hex_colour(RUBBER), 0.0, 0.7)
+    kc.variation(rubber, scale=0.008, colour=0.1, roughness=0.05, seed=9.0)
+    kc.bump(rubber, kind="noise", pitch=0.0006, depth=0.00012)
+    return {"cover": every[finish]["cover"], "web": every[finish]["web"], "band": band,
+            "cup": every[finish]["cup"],
+            "metal": metal, "rubber": rubber, "finishes": every}
+
+
+def set_finish(objects, m, finish):
+    """Put one finish's cover, webbing and chin cup on the high objects (in place of any other's)."""
+    swap = {}
+    for f, mats in m["finishes"].items():
+        for key in ("cover", "web", "cup"):
+            swap[mats[key].name] = m["finishes"][finish][key]
+    for obj in objects:
+        for slot in obj.material_slots:
+            if slot.material and slot.material.name in swap:
+                slot.material = swap[slot.material.name]
 
 
 # ---------------------------------------------------------------- builds
@@ -1141,7 +1335,8 @@ def build_high(m):
     tree = surface_tree(shell)
     band = Headband(tree)
     cover = [shell, seams("pasgt_cover_seams_high", m["cover"]),
-             cover_rivets(tree, band, m["cover"])]
+             cover_rivets(tree, band, m["cover"])] + retainer(tree, "high", m["rubber"], m["metal"])
+    soften(cover[-2:-1], 0.8)
     susp = suspension(band, tree, "high", m)
     soften([o for o in susp if not o.name.startswith("pasgt_rivet_heads")], 1.2)
     chin = chinstrap(band, "high", m)
@@ -1150,13 +1345,13 @@ def build_high(m):
 
 
 def build_low(tree, band):
-    shell = [skin("pasgt_shell_low", "low")]
+    shell = [skin("pasgt_shell_low", "low")] + retainer(tree, "low")
     return {"shell": shell, "suspension": suspension(band, tree, "low", None),
             "chinstrap": chinstrap(band, "low", None)}
 
 
 # Texel density by part, percent of the outer cover's (the inside of the shell is set in skin()).
-DENSITY = {"pasgt_headband_low": 55,
+DENSITY = {"pasgt_retainer_low": 100, "pasgt_headband_low": 55,
            "pasgt_crown_pad_low": 45, "pasgt_sling_low": 45, "pasgt_rivet_spacers_low": 25,
            "pasgt_chinstrap_low": 80, "pasgt_nape_straps_low": 70, "pasgt_chin_cup_low": 80,
            "pasgt_hardware_low": 70}
@@ -1289,6 +1484,67 @@ def fill_missed(images, floor=0.3, passes=6):
     return first
 
 
+def bake_basecolour(low, high_objs, name):
+    """One more base-colour map from the high objects as they now stand (another finish), on the
+    low mesh's UVs with the main bake's settings. Kept (fake user) so save_blend writes it."""
+    scene = bpy.context.scene
+    engine = scene.render.engine
+    scene.render.engine = "CYCLES"
+    kc._use_gpu(scene)
+    scene.cycles.samples = 16
+    img = bpy.data.images.new(name, TEXTURE, TEXTURE, alpha=False)
+    img.colorspace_settings.name = "sRGB"
+    img.use_fake_user = True
+    kept = list(low.data.materials)
+    target = kc._target_material(name + "_target")
+    low.data.materials.clear()
+    low.data.materials.append(target)
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    for o in high_objs:
+        o.select_set(True)
+    low.select_set(True)
+    bpy.context.view_layer.objects.active = low
+    sampled = list({s.material.name: s.material for o in high_objs for s in o.material_slots if s.material}.values())
+    with kc._Swap(sampled, "Base Color"):
+        nodes = kc._set_target([target], img)
+        bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, margin=4, margin_type="EXTEND",
+                            use_clear=True, target="IMAGE_TEXTURES", uv_layer=low.data.uv_layers.active.name,
+                            cage_extrusion=0.003, max_ray_distance=0.0075)
+    low.data.materials.clear()
+    for mat in kept:
+        low.data.materials.append(mat)
+    bpy.data.materials.remove(target)
+    scene.render.engine = engine
+    print("%s: baked %s" % (NAME, name))
+    return img
+
+
+def swap_basecolour(objects, image):
+    """Point the baked material's base-colour texture at image (one finish); returns the old one."""
+    mats = {s.material.name: s.material for o in objects for s in o.material_slots if s.material}
+    old = None
+    for mat in mats.values():
+        for node in mat.node_tree.nodes:
+            if node.type == "TEX_IMAGE" and node.label == "basecolor":
+                old, node.image = node.image, image
+    return old
+
+
+FINISH_STILLS = os.path.join(kc.ROOT, "out", "armour", NAME, "finishes")
+
+
+def finish_still(finish, objects):
+    """The baked quarter still of one finish, copied to FINISH_STILLS/<finish>_quarter.png."""
+    import glob
+    import shutil
+    kc.render_iteration(NAME, "finish-" + finish, objects)
+    frames = os.path.join(kc.OUT_DIR, NAME, "iterations", "frames")
+    latest = max(glob.glob(os.path.join(frames, "*_finish-%s_quarter.png" % finish)), key=os.path.getmtime)
+    os.makedirs(FINISH_STILLS, exist_ok=True)
+    shutil.copy(latest, os.path.join(FINISH_STILLS, finish + "_quarter.png"))
+
+
 def bake_apart(low, high, sign):
     """Move each group's low faces and high objects BAKE_APART * index along X (sign -1 undoes it)."""
     groups = [0] * len(low.data.polygons)
@@ -1375,14 +1631,14 @@ def make_sockets(band):
     return made, expected
 
 
-def export_glb(objects):
+def export_glb(objects, name=NAME):
     for o in kc._sockets():
         if o.parent is None:
             world = o.matrix_world.copy()
             o.parent = objects[0]
             o.matrix_parent_inverse = Matrix.Identity(4)
             o.matrix_world = world
-    return kc.export_glb(NAME, objects, origin="socket.head")
+    return kc.export_glb(name, objects, origin="socket.head")
 
 
 def verify_glb(path, expected):
@@ -1567,9 +1823,16 @@ def main():
 
     low = prepare_low(lows)
     bake_apart(low, high, +1)
+    set_finish(every_high, m, BAKED[0])
     images = kc.bake_high_to_low(low, every_high, NAME, size=TEXTURE, extrusion=0.003, max_ray_distance=0.0075)
+    prints = {}
+    for finish in BAKED[1:]:
+        set_finish(every_high, m, finish)
+        prints[finish] = bake_basecolour(low, every_high, "%s_basecolor_%s" % (NAME, finish))
+    set_finish(every_high, m, BAKED[0])
     bake_apart(low, high, -1)
-    print("%s: filled %d missed texels" % (NAME, fill_missed(images)))
+    filled = fill_missed(dict(images, **{"basecolor_" + f: img for f, img in prints.items()}))
+    print("%s: filled %d missed texels" % (NAME, filled))
     parts = split_low(low)
     for obj in parts:
         print("%s: %s %d tris" % (NAME, obj.name, kc.tris([obj])))
@@ -1582,9 +1845,16 @@ def main():
         raise SystemExit("%s: QA failed" % NAME)
     path = export_glb(list(parts))
     verify_glb(path, expected)
+    for finish, img in prints.items():
+        od = swap_basecolour(parts, img)
+        verify_glb(export_glb(list(parts), "%s_%s" % (NAME, finish)), expected)
+        if not args.no_render:
+            finish_still(finish, list(parts))
+        swap_basecolour(parts, od)
     kc.save_blend(NAME)
     if not args.no_render:
         stills("baked", list(parts))
+        finish_still(BAKED[0], list(parts))
 
 
 main()
