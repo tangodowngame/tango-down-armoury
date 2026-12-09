@@ -23,6 +23,7 @@ import sys
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
@@ -1193,116 +1194,35 @@ def old_webbing(mat, seed=2.0):
     return mat
 
 
-def _blotches(nt, vec, size, seed, level, stretch=(1.0, 1.0, 1.0), distortion=0.4, detail=3.0):
-    """A camouflage layer: 1 inside organic blotches about size across (noise above level), with an
-    edge a fraction of a millimetre wide. stretch scales the axes (>1 squeezes the shapes along it)."""
-    scaled = nt.nodes.new("ShaderNodeVectorMath")
-    scaled.operation = "MULTIPLY"
-    scaled.inputs[1].default_value = stretch
-    nt.links.new(vec, scaled.inputs[0])
-    node = nt.nodes.new("ShaderNodeTexNoise")
-    node.noise_dimensions = "4D"
-    node.inputs["W"].default_value = seed
-    node.inputs["Scale"].default_value = 1.0 / size
-    node.inputs["Detail"].default_value = detail
-    node.inputs["Roughness"].default_value = 0.55
-    node.inputs["Distortion"].default_value = distortion
-    nt.links.new(scaled.outputs["Vector"], node.inputs["Vector"])
-    edge = nt.nodes.new("ShaderNodeMapRange")
-    edge.inputs["From Min"].default_value = level
-    edge.inputs["From Max"].default_value = level + 0.006
-    nt.links.new(node.outputs["Fac"], edge.inputs["Value"])
-    return edge.outputs["Result"]
-
-
-def _print(nt, ground, layers):
-    """A camouflage print: the ground colour, then each (mask, colour) laid over it in turn."""
-    out = kc.hex_colour(ground) + (1.0,)
-    for mask, colour in layers:
-        _, out = kc._mix(nt, "RGBA", mask, out, kc.hex_colour(colour) + (1.0,))
-    return out
-
-
-def cover_od(cover, colour="#4a4b36"):
+def cover_od(cover, colour=None):
     """Plain olive drab cloth cover (the owner's operative kit) over the old helmet's shell."""
+    colour = colour or OD
     kc._principled(cover).inputs["Base Color"].default_value = kc.hex_colour(colour) + (1.0,)
     return cover_cloth(cover, kc.hex_colour(colour))
 
 
-def cover_od_old(cover):
-    """The same in the old helmet's own olive drab, #2b2d1b (darkened for the game's light)."""
-    return cover_od(cover, "#2b2d1b")
-
-
-# Camouflage covers, at real scale in object space (metres), as albedo beside the OD #4a4b36:
-# - woodland, the US M81 BDU print: light green ground, field drab brown and dark green blotches
-#   60 to 150 mm, squeezed a little in height, and black 'branch' strokes over them;
-# - desert, the US three-colour DCU: tan ground, light brown and khaki-olive blotches, larger
-#   and softer-edged in shape;
-# - snow: a white cover with faint grey cloud.
-def cover_woodland(cover):
-    nt = cover.node_tree
-    vec = _object_coords(nt)
-    print_ = _print(nt, "#5b6243", [
-        (_blotches(nt, vec, 0.090, 11.0, 0.50, (1.0, 1.0, 1.5)), "#57452f"),
-        (_blotches(nt, vec, 0.080, 23.0, 0.51, (1.0, 1.0, 1.5)), "#2f3a26"),
-        (_blotches(nt, vec, 0.050, 37.0, 0.58, (1.0, 1.0, 2.2), distortion=0.8), "#1a1a17")])
-    return cover_cloth(cover, print_)
-
-
-def cover_desert(cover):
-    nt = cover.node_tree
-    vec = _object_coords(nt)
-    print_ = _print(nt, "#968566", [
-        (_blotches(nt, vec, 0.120, 13.0, 0.50, (1.0, 1.0, 1.3), distortion=0.3), "#6f5a44"),
-        (_blotches(nt, vec, 0.110, 29.0, 0.52, (1.0, 1.0, 1.3), distortion=0.3), "#76735a")])
-    return cover_cloth(cover, print_, scuff_mix=0.2)
-
-
-def cover_snow(cover):
-    nt = cover.node_tree
-    vec = _object_coords(nt)
-    cloud = _noise(nt, vec, 0.09, 3.0, 17.0)
-    mask = nt.nodes.new("ShaderNodeMapRange")
-    mask.inputs["From Min"].default_value = 0.45
-    mask.inputs["From Max"].default_value = 0.75
-    nt.links.new(cloud, mask.inputs["Value"])
-    _, print_ = kc._mix(nt, "RGBA", kc._math(nt, "MULTIPLY", mask.outputs["Result"], 0.7),
-                        kc.hex_colour("#cbccc8") + (1.0,), kc.hex_colour("#a2a4a1") + (1.0,))
-    return cover_cloth(cover, print_, scuff_mix=0.1)
-
-
-# --finish picks the cover's print for the high-source stills; --bake bakes every BAKED finish:
-# one shared normal, roughness and metallic set and a base-colour map each (od the default).
-# WEBBING is each finish's strap colour: None for the old webbing tint over the OD.
-FINISHES = {"od": cover_od, "od_old": cover_od_old, "woodland": cover_woodland,
-            "desert": cover_desert, "snow": cover_snow}
-BAKED = ("od", "woodland", "desert", "snow")
-WEBBING = {"desert": "#6e5a42", "snow": "#a7a8a4"}
+# --finish picks the cover colour of the high source (stills, wip). The bake is always OD; every
+# other finish (COVERS) is painted from it afterwards, see paint_finishes().
+# OD is the game's olive drab (owner, 9 Dec): albedo for the game's light, as tango-down-assets'
+# camo.yaml and helmet_pasgt.finishes.yaml give it (the old helmet's colour; od_old, which was
+# this colour, is retired).
+FINISHES = {"od": cover_od}
+OD = "#2b2d1b"
+OD_WEB = tuple(c * t for c, t in zip(kc.hex_colour(OD), OLD_WEB_TINT))
+OD_CUP = "#3d3e2c"
 
 # The goggle retainer's rubber: matt black, a fine stipple.
 RUBBER = "#161616"
 
 
-def finish_materials(finish):
-    cover = kc.pbr("pasgt_cover_" + finish, kc.hex_colour("#4a4b36"), 0.0, 0.88)
-    FINISHES[finish](cover)
-    if finish in WEBBING:
-        colour = kc.hex_colour(WEBBING[finish])
-    else:
-        colour = tuple(c * t for c, t in zip(kc.hex_colour("#2b2d1b" if finish == "od_old" else "#4a4b36"),
-                                              OLD_WEB_TINT))
-    web = kc.pbr("pasgt_webbing_" + finish, colour, 0.0, 0.88)
-    old_webbing(web)
-    # the chin cup a shade under the webbing (OD #3d3e2c with the OD webbing)
-    cup = kc.pbr("pasgt_chin_cup_" + finish, kc.hex_colour("#3d3e2c") if finish not in WEBBING else
-                 tuple(0.7 * c for c in colour), 0.0, 0.8)
-    kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
-    return {"cover": cover, "web": web, "cup": cup}
-
-
 def materials(finish="od"):
-    every = {f: finish_materials(f) for f in dict.fromkeys(BAKED + (finish,))}
+    cover = kc.pbr("pasgt_cover", kc.hex_colour(OD), 0.0, 0.88)
+    FINISHES[finish](cover)
+    paint = tuple(kc._principled(cover).inputs["Base Color"].default_value)[:3]
+    web = kc.pbr("pasgt_webbing", tuple(c * t for c, t in zip(paint, OLD_WEB_TINT)), 0.0, 0.88)
+    old_webbing(web)
+    cup = kc.pbr("pasgt_chin_cup", kc.hex_colour(OD_CUP), 0.0, 0.8)
+    kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
     band = kc.pbr("pasgt_headband", kc.hex_colour("#33342a"), 0.0, 0.75)
     kc.variation(band, scale=0.02, colour=0.1, roughness=0.08, seed=5.0)
     metal = kc.pbr("pasgt_hardware", kc.hex_colour("#1c1c1a"), 0.0, 0.42)
@@ -1310,21 +1230,178 @@ def materials(finish="od"):
     rubber = kc.pbr("pasgt_rubber", kc.hex_colour(RUBBER), 0.0, 0.7)
     kc.variation(rubber, scale=0.008, colour=0.1, roughness=0.05, seed=9.0)
     kc.bump(rubber, kind="noise", pitch=0.0006, depth=0.00012)
-    return {"cover": every[finish]["cover"], "web": every[finish]["web"], "band": band,
-            "cup": every[finish]["cup"],
-            "metal": metal, "rubber": rubber, "finishes": every}
+    return {"cover": cover, "web": web, "band": band, "cup": cup, "metal": metal, "rubber": rubber}
 
 
-def set_finish(objects, m, finish):
-    """Put one finish's cover, webbing and chin cup on the high objects (in place of any other's)."""
-    swap = {}
-    for f, mats in m["finishes"].items():
-        for key in ("cover", "web", "cup"):
-            swap[mats[key].name] = m["finishes"][finish][key]
-    for obj in objects:
-        for slot in obj.material_slots:
-            if slot.material and slot.material.name in swap:
-                slot.material = swap[slot.material.name]
+# ---------------------------------------------------------------- camouflage covers
+#
+# The game's own camouflage, sampled by position on the helmet as the old helmet's covers were
+# (tango-down blender/tools/character/kit/helmet_finishes.py cover() -> camo.sample()), so its
+# shapes run on across texture seams. The pattern code below is tango-down
+# blender/tools/materials/camo.py (noise, fbm, warp, cut, ridge, lay, spots and the four patterns),
+# ported unchanged; the colours, seeds and tile are tango-down-assets/materials/camo.yaml's, as
+# they are (albedo for the game's light). Woodland takes the M81 uniform's own colours and shape
+# (tango-down-assets/materials/uniforms.yaml, entry m81) so the helmet matches the uniform.
+# Covers are the old helmet's (tango-down-assets/characters/kit/helmet_pasgt.finishes.yaml:
+# woodland, desert = dcu, chocolate_chip, urban, dpm) plus snow, which the library lacks: ours, a
+# light grey-white with a faint grey cloud.
+
+def _c_hash(ix, iy, iz, seed):
+    h = (ix * 73856093) ^ (iy * 19349663) ^ (iz * 83492791) ^ (seed * 2654435761)
+    h &= 0xFFFFFFFF
+    h ^= h >> 13
+    h = (h * 1274126177) & 0xFFFFFFFF
+    h ^= h >> 16
+    return h / 4294967295.0
+
+
+def _c_noise(q, period, seed):
+    i = np.floor(q).astype(np.int64)
+    f = q - i
+    f = f * f * (3 - 2 * f)
+    out = np.zeros(len(q))
+    for dx in (0, 1):
+        wx = f[:, 0] if dx else 1 - f[:, 0]
+        for dy in (0, 1):
+            wy = f[:, 1] if dy else 1 - f[:, 1]
+            for dz in (0, 1):
+                wz = f[:, 2] if dz else 1 - f[:, 2]
+                out += wx * wy * wz * _c_hash((i[:, 0] + dx) % period[0], (i[:, 1] + dy) % period[1],
+                                              (i[:, 2] + dz) % period[2], seed)
+    return out
+
+
+def _c_fbm(pos, size, tile, seed, octaves=4):
+    size = np.broadcast_to(np.asarray(size, dtype=float), (3,))
+    out, amp, total = np.zeros(len(pos)), 1.0, 0.0
+    for o in range(octaves):
+        cells = np.maximum(1, np.round(tile * 2 ** o / size)).astype(np.int64)
+        out += amp * _c_noise(pos * cells / tile, cells, seed + 101 * o)
+        total += amp
+        amp *= 0.5
+    return out / total
+
+
+def _c_warp(pos, size, amount, tile, seed):
+    d = np.stack([_c_fbm(pos, size, tile, seed + 7 * k, 3) - 0.5 for k in range(3)], axis=1)
+    return pos + d * 2 * amount
+
+
+def _c_cut(field, level, soft=0.005):
+    return np.clip((field - level) / soft + 0.5, 0, 1)
+
+
+def _c_ridge(field):
+    return 1 - np.abs(2 * field - 1)
+
+
+def _c_lay(colour, mask, over):
+    return colour * (1 - mask[:, None]) + over[None, :] * mask[:, None]
+
+
+def _c_lin(hex_colour):
+    return np.array(kc.hex_colour(hex_colour))
+
+
+def _c_spots(pos, cell, tile, seed, keep, radius):
+    cells = max(1, int(round(tile / cell)))
+    q = pos * cells / tile
+    base = np.floor(q).astype(np.int64)
+    best = np.full(len(pos), 1e9)
+    rad = np.zeros(len(pos))
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                c = base + np.array([dx, dy, dz])
+                w = c % cells
+                there = _c_hash(w[:, 0], w[:, 1], w[:, 2], seed + 9) < keep
+                centre = c + np.stack([_c_hash(w[:, 0], w[:, 1], w[:, 2], seed + k) for k in range(3)], 1)
+                d = np.linalg.norm(q - centre, axis=1) * tile / cells
+                r = radius[0] + (radius[1] - radius[0]) * _c_hash(w[:, 0], w[:, 1], w[:, 2], seed + 5)
+                closer = there & (d - r < best - rad)
+                best = np.where(closer, d, best)
+                rad = np.where(closer, r, rad)
+    return best, rad
+
+
+def camo_woodland(colours, pos, tile, seed, shape=None):
+    s = dict({"scale": 1.0, "rough": 0.0, "branch": 0.93, "keep": 0.50}, **(shape or {}))
+    k = 1.0 / float(s["scale"])
+    q = _c_warp(pos, (0.10 * k, 0.10 * k, 0.07 * k), 0.022 * k, tile, seed)
+    if s["rough"]:
+        q = _c_warp(q, (0.025 * k, 0.025 * k, 0.02 * k), float(s["rough"]) * k, tile, seed + 8)
+    c = np.repeat(_c_lin(colours["base"])[None], len(pos), axis=0)
+    c = _c_lay(c, _c_cut(_c_fbm(q, (0.14 * k, 0.14 * k, 0.10 * k), tile, seed + 1), 0.53), _c_lin(colours["brown"]))
+    if "khaki" in colours:
+        c = _c_lay(c, _c_cut(_c_fbm(q, (0.10 * k, 0.10 * k, 0.07 * k), tile, seed + 2), 0.64), _c_lin(colours["khaki"]))
+    branch = _c_ridge(_c_fbm(_c_warp(q, (0.07 * k, 0.07 * k, 0.05 * k), 0.012 * k, tile, seed + 3),
+                             (0.15 * k, 0.15 * k, 0.11 * k), tile, seed + 4, 3))
+    keep = _c_fbm(q, (0.12 * k, 0.12 * k, 0.09 * k), tile, seed + 5, 2)
+    return _c_lay(c, _c_cut(branch, float(s["branch"]), 0.01) * _c_cut(keep, float(s["keep"]), 0.01),
+                  _c_lin(colours["black"]))
+
+
+def camo_dcu(colours, pos, tile, seed):
+    q = _c_warp(pos, (0.12, 0.12, 0.08), 0.02, tile, seed)
+    c = np.repeat(_c_lin(colours["base"])[None], len(pos), axis=0)
+    c = _c_lay(c, _c_cut(_c_fbm(q, (0.22, 0.22, 0.11), tile, seed + 1), 0.47), _c_lin(colours["light"]))
+    wiggle = _c_warp(q, (0.04, 0.04, 0.03), 0.006, tile, seed + 2)
+    streak = _c_ridge(_c_fbm(wiggle, (0.18, 0.18, 0.06), tile, seed + 3, 3))
+    keep = _c_fbm(q, (0.14, 0.14, 0.09), tile, seed + 4, 2)
+    return _c_lay(c, _c_cut(streak, 0.935, 0.01) * _c_cut(keep, 0.50, 0.01), _c_lin(colours["dark"]))
+
+
+def camo_chocolate_chip(colours, pos, tile, seed):
+    q = _c_warp(pos, (0.10, 0.10, 0.07), 0.02, tile, seed)
+    c = np.repeat(_c_lin(colours["base"])[None], len(pos), axis=0)
+    c = _c_lay(c, _c_cut(_c_fbm(q, (0.18, 0.18, 0.10), tile, seed + 1), 0.55), _c_lin(colours["light"]))
+    brown = _c_fbm(q, (0.15, 0.15, 0.09), tile, seed + 2)
+    c = _c_lay(c, _c_cut(brown, 0.55), _c_lin(colours["brown"]))
+    core = brown + 0.08 * (_c_fbm(q, 0.03, tile, seed + 3, 2) - 0.5)
+    c = _c_lay(c, _c_cut(core, 0.615), _c_lin(colours["dark"]))
+    shadow = pos + np.array([0.0012, 0.0012, -0.0016])
+    d, r = _c_spots(shadow, 0.020, tile, seed + 4, 0.85, (0.0028, 0.0050))
+    c = _c_lay(c, _c_cut(r - d, 0.0, 0.0006), _c_lin(colours["rock_dark"]))
+    d, r = _c_spots(pos, 0.020, tile, seed + 4, 0.85, (0.0028, 0.0050))
+    return _c_lay(c, _c_cut(r * 0.9 - d, 0.0, 0.0006), _c_lin(colours["rock_light"]))
+
+
+def camo_dpm(colours, pos, tile, seed):
+    s = pos + np.stack([pos[:, 2], np.zeros(len(pos)), np.zeros(len(pos))], axis=1)
+    q = _c_warp(s, (0.06, 0.06, 0.05), 0.016, tile, seed)
+    c = np.repeat(_c_lin(colours["base"])[None], len(pos), axis=0)
+    c = _c_lay(c, _c_cut(_c_fbm(q, (0.10, 0.10, 0.06), tile, seed + 1), 0.50), _c_lin(colours["green"]))
+    c = _c_lay(c, _c_cut(_c_fbm(q, (0.11, 0.11, 0.07), tile, seed + 2), 0.47), _c_lin(colours["brown"]))
+    stroke = _c_ridge(_c_fbm(_c_warp(q, (0.04, 0.04, 0.03), 0.008, tile, seed + 3),
+                             (0.10, 0.10, 0.05), tile, seed + 4, 3))
+    keep = _c_fbm(q, (0.09, 0.09, 0.06), tile, seed + 5, 2)
+    return _c_lay(c, _c_cut(stroke, 0.91, 0.01) * _c_cut(keep, 0.47, 0.01), _c_lin(colours["black"]))
+
+
+def camo_snow(colours, pos, tile, seed):
+    """Ours (the library has no snow): light grey-white with a faint grey cloud."""
+    c = np.repeat(_c_lin(colours["base"])[None], len(pos), axis=0)
+    cloud = np.clip((_c_fbm(pos, 0.09, tile, seed, 3) - 0.45) / 0.30, 0, 1) * 0.7
+    return _c_lay(c, cloud, _c_lin(colours["grey"]))
+
+
+# name: (pattern, seed, tile, colours, shape, webbing colour). Webbing (and the chin cup, 0.7 of
+# it): OD for the green covers, coyote for the desert ones, near black for urban, light grey snow.
+COYOTE = "#6e5a42"
+COVERS = {
+    "woodland": (camo_woodland, 11, 0.6, {"base": "#3a3f22", "brown": "#352618", "khaki": "#5d533e",
+                                          "black": "#13110f"},
+                 {"scale": 1.6, "rough": 0.006, "branch": 0.94, "keep": 0.45}, None),
+    "desert": (camo_dcu, 23, 0.6, {"base": "#907f6a", "light": "#746c53", "dark": "#593529"}, None, COYOTE),
+    "chocolate_chip": (camo_chocolate_chip, 31, 0.6, {"base": "#82745e", "light": "#8e8779", "brown": "#623c2e",
+                                                      "dark": "#46281f", "rock_dark": "#0b0808",
+                                                      "rock_light": "#95928f"}, None, COYOTE),
+    "urban": (camo_woodland, 37, 0.6, {"base": "#656562", "brown": "#373739", "black": "#111113"}, None, "#2a2a2b"),
+    "dpm": (camo_dpm, 43, 0.6, {"base": "#5c563d", "green": "#28361d", "brown": "#312118", "black": "#110e0b"},
+            None, None),
+    "snow": (camo_snow, 5, 0.6, {"base": "#cbccc8", "grey": "#a2a4a1"}, None, "#a7a8a4"),
+}
+BAKED = ("od",) + tuple(COVERS)
 
 
 # ---------------------------------------------------------------- builds
@@ -1484,40 +1561,128 @@ def fill_missed(images, floor=0.3, passes=6):
     return first
 
 
-def bake_basecolour(low, high_objs, name):
-    """One more base-colour map from the high objects as they now stand (another finish), on the
-    low mesh's UVs with the main bake's settings. Kept (fake user) so save_blend writes it."""
+def _emitter(name, colour=None, coords=False):
+    """A flat emission material for a data bake: a colour, or the object position + 1 m (kept
+    positive through the bake)."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    if coords:
+        add = nt.nodes.new("ShaderNodeVectorMath")
+        add.operation = "ADD"
+        add.inputs[1].default_value = (1.0, 1.0, 1.0)
+        nt.links.new(nt.nodes.new("ShaderNodeTexCoord").outputs["Object"], add.inputs[0])
+        nt.links.new(add.outputs["Vector"], emit.inputs["Color"])
+    else:
+        emit.inputs["Color"].default_value = tuple(colour) + (1.0,)
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def bake_data(low, high_objs, name, assign, default, float_buffer=False, swap=None):
+    """An EMIT bake of the high objects with their materials swapped for data emitters (assign:
+    material name -> emitter, anything else default), or with swap set, of their own materials'
+    swap input (kc._Swap), on the low mesh's UVs with the main bake's settings. Returns the image
+    (unpacked: it is not a texture of the asset)."""
     scene = bpy.context.scene
     engine = scene.render.engine
     scene.render.engine = "CYCLES"
     kc._use_gpu(scene)
     scene.cycles.samples = 16
-    img = bpy.data.images.new(name, TEXTURE, TEXTURE, alpha=False)
-    img.colorspace_settings.name = "sRGB"
-    img.use_fake_user = True
+    img = bpy.data.images.new(name, TEXTURE, TEXTURE, alpha=False, float_buffer=float_buffer)
+    img.colorspace_settings.name = "Non-Color"
     kept = list(low.data.materials)
     target = kc._target_material(name + "_target")
     low.data.materials.clear()
     low.data.materials.append(target)
+    undo = []
+    for o in high_objs if not swap else []:
+        for slot in o.material_slots:
+            undo.append((slot, slot.material))
+            slot.material = assign.get(slot.material.name if slot.material else "", default)
+    sampled = list({sl.material.name: sl.material for o in high_objs for sl in o.material_slots if sl.material}.values())
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     for o in high_objs:
         o.select_set(True)
     low.select_set(True)
     bpy.context.view_layer.objects.active = low
-    sampled = list({s.material.name: s.material for o in high_objs for s in o.material_slots if s.material}.values())
-    with kc._Swap(sampled, "Base Color"):
-        nodes = kc._set_target([target], img)
+    kc._set_target([target], img)
+    with kc._Swap(sampled if swap else [], swap or "Base Color"):
         bpy.ops.object.bake(type="EMIT", use_selected_to_active=True, margin=4, margin_type="EXTEND",
                             use_clear=True, target="IMAGE_TEXTURES", uv_layer=low.data.uv_layers.active.name,
                             cage_extrusion=0.003, max_ray_distance=0.0075)
+    for slot, mat in undo:
+        slot.material = mat
     low.data.materials.clear()
     for mat in kept:
         low.data.materials.append(mat)
     bpy.data.materials.remove(target)
     scene.render.engine = engine
-    print("%s: baked %s" % (NAME, name))
     return img
+
+
+def bake_finish_data(low, high_objs, m):
+    """Where each texel lies on the helmet (cover position, metres), which part it is (R cover,
+    G webbing, B chin cup) and the OD base colour again in floating point (linear): what
+    paint_finishes() needs. The dark OD in an 8-bit picture keeps too few levels of the cloth's
+    shading to divide by."""
+    black = _emitter("pasgt_data_black", (0.0, 0.0, 0.0))
+    pos = bake_data(low, high_objs, NAME + "_data_position", {m["cover"].name: _emitter("pasgt_data_pos", coords=True)},
+                    black, float_buffer=True)
+    mask = bake_data(low, high_objs, NAME + "_data_mask", {
+        m["cover"].name: _emitter("pasgt_data_r", (1.0, 0.0, 0.0)),
+        m["web"].name: _emitter("pasgt_data_g", (0.0, 1.0, 0.0)),
+        m["cup"].name: _emitter("pasgt_data_b", (0.0, 0.0, 1.0))}, black)
+    shade = bake_data(low, high_objs, NAME + "_data_shade", {}, None, float_buffer=True, swap="Base Color")
+    return pos, mask, shade
+
+
+def _to_srgb(c):
+    c = np.clip(c, 0, 1)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def paint_finishes(shade_img, pos_img, mask_img):
+    """Every camouflage cover's base-colour map from the OD bake: the cover material is linear in
+    its print (cloth tone, weave, grain and scuffs all multiply it), so a texel's finish colour is
+    the print there times the OD bake over the OD colour; the webbing and chin cup likewise with
+    the finish's webbing colour. Returns {finish: image}."""
+    import time
+    w, h = shade_img.size
+    od = np.array(shade_img.pixels[:], dtype=np.float64).reshape(-1, 4)[:, :3]
+    pos = np.array(pos_img.pixels[:], dtype=np.float64).reshape(-1, 4)[:, :3] - 1.0
+    mask = np.array(mask_img.pixels[:], dtype=np.float64).reshape(-1, 4)[:, :3]
+    cover, web, cup = mask[:, 0], mask[:, 1], mask[:, 2]
+    tone = od / np.array(kc.hex_colour(OD))[None]
+    web_tone = od / np.array(OD_WEB)[None]
+    cup_tone = od / np.array(kc.hex_colour(OD_CUP))[None]
+    at = np.flatnonzero(cover > 0.01)
+    out = {}
+    for finish, (pattern, seed, tile, colours, shape, webbing) in COVERS.items():
+        began = time.time()
+        extra = {"shape": shape} if shape else {}
+        lin = od.copy()
+        printed = pattern(colours, pos[at], tile, seed, **extra)
+        lin[at] = od[at] + (printed * tone[at] - od[at]) * cover[at, None]
+        if webbing:
+            wc = np.array(kc.hex_colour(webbing))
+            lin = lin + (wc[None] * web_tone - lin) * web[:, None]
+            lin = lin + (0.7 * wc[None] * cup_tone - lin) * cup[:, None]
+        img = bpy.data.images.new("%s_basecolor_%s" % (NAME, finish), w, h, alpha=False)
+        img.colorspace_settings.name = "sRGB"
+        rgba = np.ones((w * h, 4))
+        rgba[:, :3] = _to_srgb(lin)
+        img.pixels.foreach_set(rgba.ravel().astype(np.float32))
+        img.update()
+        img.pack()
+        img.use_fake_user = True
+        out[finish] = img
+        print("%s: painted %s (%d cover texels) in %.1f s" % (NAME, finish, len(at), time.time() - began))
+    return out
 
 
 def swap_basecolour(objects, image):
@@ -1823,16 +1988,16 @@ def main():
 
     low = prepare_low(lows)
     bake_apart(low, high, +1)
-    set_finish(every_high, m, BAKED[0])
+    if args.finish != "od":
+        raise SystemExit("%s: --bake bakes the od cover (the camouflage covers are painted from it)" % NAME)
     images = kc.bake_high_to_low(low, every_high, NAME, size=TEXTURE, extrusion=0.003, max_ray_distance=0.0075)
-    prints = {}
-    for finish in BAKED[1:]:
-        set_finish(every_high, m, finish)
-        prints[finish] = bake_basecolour(low, every_high, "%s_basecolor_%s" % (NAME, finish))
-    set_finish(every_high, m, BAKED[0])
+    pos_img, mask_img, shade_img = bake_finish_data(low, every_high, m)
     bake_apart(low, high, -1)
-    filled = fill_missed(dict(images, **{"basecolor_" + f: img for f, img in prints.items()}))
+    filled = fill_missed(dict(images, position=pos_img, mask=mask_img, shade=shade_img))
     print("%s: filled %d missed texels" % (NAME, filled))
+    prints = paint_finishes(shade_img, pos_img, mask_img)
+    for img in (pos_img, mask_img, shade_img):
+        bpy.data.images.remove(img)
     parts = split_low(low)
     for obj in parts:
         print("%s: %s %d tris" % (NAME, obj.name, kc.tris([obj])))
