@@ -31,6 +31,7 @@ class OutputDirectoryTest(unittest.TestCase):
         out = os.path.join(self.root, "out")
         self.assertEqual(outdir.masters_dir(**kw), os.path.join(out, "masters"))
         self.assertEqual(outdir.equipment_dir(**kw), os.path.join(out, "equipment"))
+        self.assertEqual(outdir.armour_dir(**kw), os.path.join(out, "armour"))
         self.assertEqual(outdir.textures("/own/textures", "akm", **kw), "/own/textures")
 
     def test_local_config_replaces_the_default(self):
@@ -58,6 +59,7 @@ class OutputDirectoryTest(unittest.TestCase):
                   root=self.root)
         self.assertEqual(outdir.master("akm_master.blend", **kw), "/a/weapons/akm_master.blend")
         self.assertEqual(outdir.equipment_dir(**kw), "/a/equipment/kit")
+        self.assertEqual(outdir.armour_dir(**kw), "/a/equipment/armour")
         self.assertEqual(outdir.textures("/own", "akm", **kw), "/a/weapons/textures/akm")
 
     def test_unknown_layout_is_refused(self):

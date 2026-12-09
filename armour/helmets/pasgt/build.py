@@ -1,0 +1,1516 @@
+"""PASGT-pattern combat helmet (Polish wz.2005, the US PASGT shape) with its cloth cover.
+
+Stage 1: the high source of the shell under its cover, as one solid skin, matched to a
+reference model with tools/modelstudy.py. Stage 2 (suspension, chinstrap, band, low mesh, bake,
+QA, export) builds on skin("low") and the same surface functions.
+
+Reference (measured, never copied): "PASGT helmet" (helm_wz2005.fbx) by miloko73, CC0,
+part Sphere.001:0 (cover and shell are one solid skin there). Study in
+out/armour/study/helm_wz2005_shell/ (report.md, sections.json). Shapes here are numbers taken
+from it: MERIDIANS below are its outer profile in vertical half-planes through the crown axis.
+
+Frame used in this file: millimetres, X to the wearer's right, Y forward, Z up (the modelstudy
+frame). P() turns that into game axes (up +Y, forward -Z), so in Blender the front is +Y.
+
+    blender -b --factory-startup --python-exit-code 1 --python armour/helmets/pasgt/build.py -- --out-dir out --tag v1
+"""
+import argparse
+import json
+import math
+import os
+import struct
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'lib')))
+import kit_common as kc
+
+kc.ITEM_DIR = os.path.dirname(os.path.abspath(__file__))
+kc.category("armour")
+
+NAME = "pasgt_helmet"
+MM = 0.001
+WIP = os.path.join(kc.ROOT, "out", "armour", NAME + "_wip.blend")
+
+# Crown axis: the vertical line through the apex, x 0, y +11.4 (sagittal outer_profile centre).
+AXIS_Y = 11.4
+
+# Outer profile of the reference skin in the half-plane at azimuth PHI (degrees from the front,
+# +Y, towards the right, +X; the helmet is mirror-symmetric), as (r from the crown axis, z) in mm
+# at these fractions of the arc length from the apex to the outer rim corner. Measured from
+# helm_wz2005.fbx Sphere.001:0 (meridian half-plane sections, out/armour/scratch/meridians.py).
+# Rim height along the length (y slices): flat at z -90.7 from the back to y +10, then the ear
+# cut and brow: z -87.5 at y 22, -74 at 45, -45 at 67, -27 at 89, -16 at 111, -5 at 134.
+ARC = [0, .1, .2, .3, .4, .5, .6, .7, .78, .85, .9, .94, .97, 1]
+MERIDIANS = {
+    0: [(0.0, 100.0), (19.1, 99.1), (37.7, 96.5), (55.8, 91.5), (72.5, 82.6), (87.1, 70.7), (99.9, 56.8), (111.2, 41.7), (120.0, 29.4), (127.3, 18.4), (131.7, 10.0), (132.2, 3.1), (128.8, -1.0), (124.1, -4.2)],
+    10: [(0.0, 100.0), (18.7, 99.1), (37.4, 96.5), (55.6, 91.3), (72.3, 82.5), (87.0, 70.5), (99.7, 56.5), (110.8, 41.0), (119.3, 28.5), (126.1, 17.2), (130.3, 8.7), (130.7, 1.6), (127.3, -2.6), (122.6, -5.8)],
+    20: [(0.0, 100.0), (18.6, 99.0), (37.3, 96.2), (55.4, 90.5), (72.0, 81.3), (86.4, 69.0), (99.0, 54.6), (109.7, 38.9), (117.8, 26.0), (123.8, 14.2), (127.6, 5.4), (128.1, -1.7), (124.8, -6.0), (120.1, -9.2)],
+    30: [(0.0, 100.0), (18.7, 99.0), (37.6, 95.6), (55.7, 89.1), (72.1, 79.0), (86.2, 65.8), (98.2, 50.7), (108.7, 34.5), (116.8, 21.3), (122.7, 9.2), (126.3, 0.2), (125.5, -7.1), (122.1, -11.4), (117.3, -14.8)],
+    40: [(0.0, 100.0), (18.9, 98.9), (38.2, 94.8), (56.4, 87.3), (72.5, 76.0), (86.1, 61.7), (97.4, 45.6), (107.2, 28.4), (114.9, 14.6), (121.9, 2.6), (124.5, -6.8), (123.1, -14.3), (119.5, -18.7), (114.7, -22.1)],
+    50: [(0.0, 100.0), (19.6, 98.7), (39.2, 93.9), (57.3, 85.3), (72.9, 72.7), (86.0, 57.4), (96.6, 40.3), (105.4, 22.1), (112.8, 7.9), (118.5, -5.0), (122.6, -14.2), (122.7, -21.9), (119.3, -26.5), (114.3, -29.9)],
+    60: [(0.0, 100.0), (20.6, 98.4), (41.0, 92.5), (59.5, 81.9), (75.0, 67.3), (87.4, 50.1), (96.7, 31.0), (103.1, 10.7), (109.5, -5.0), (115.6, -18.7), (119.0, -28.7), (118.4, -36.9), (114.9, -41.8), (109.9, -45.8)],
+    70: [(0.0, 100.0), (22.5, 97.5), (44.5, 89.6), (63.8, 76.4), (79.7, 59.1), (91.5, 38.8), (98.8, 16.5), (105.3, -6.0), (112.8, -23.2), (117.0, -39.2), (119.7, -50.6), (117.9, -59.7), (113.9, -65.1), (108.5, -69.6)],
+    80: [(0.0, 100.0), (23.2, 97.0), (45.5, 88.3), (64.9, 74.2), (80.6, 56.1), (91.3, 34.6), (97.9, 11.5), (105.4, -11.2), (112.4, -29.1), (115.9, -45.6), (118.2, -57.4), (119.4, -66.9), (120.3, -74.0), (117.1, -80.4)],
+    90: [(0.0, 100.0), (23.6, 96.6), (46.4, 87.3), (66.2, 72.6), (81.8, 53.5), (92.1, 31.2), (98.6, 7.3), (107.6, -15.6), (113.6, -34.4), (116.9, -51.3), (118.7, -63.6), (119.9, -73.4), (119.9, -80.8), (116.9, -87.3)],
+    100: [(0.0, 100.0), (24.6, 96.3), (47.5, 86.8), (67.6, 72.2), (83.2, 53.0), (93.7, 30.4), (100.3, 6.4), (109.7, -16.6), (115.2, -35.6), (117.9, -52.8), (119.1, -65.3), (120.0, -75.2), (120.1, -82.7), (116.2, -88.7)],
+    110: [(0.0, 100.0), (24.7, 96.3), (47.8, 87.0), (68.3, 72.6), (84.3, 53.5), (95.1, 30.9), (101.9, 6.8), (111.3, -16.4), (116.9, -35.4), (119.6, -52.8), (120.6, -65.3), (121.1, -75.3), (120.9, -82.8), (116.6, -88.7)],
+    120: [(0.0, 100.0), (24.9, 96.4), (48.4, 87.4), (69.4, 73.4), (86.2, 54.8), (97.5, 32.2), (104.8, 8.0), (113.8, -15.6), (119.1, -34.8), (121.3, -52.4), (121.9, -65.0), (122.4, -75.2), (122.2, -82.7), (118.0, -88.7)],
+    130: [(0.0, 100.0), (25.3, 96.6), (49.3, 88.1), (70.9, 74.5), (88.8, 56.3), (100.9, 33.9), (108.7, 9.5), (117.2, -14.6), (122.2, -34.2), (123.7, -52.1), (123.8, -64.9), (123.9, -75.1), (123.6, -82.8), (119.1, -88.7)],
+    140: [(0.0, 100.0), (25.6, 96.8), (50.3, 88.7), (72.7, 75.8), (91.5, 58.0), (104.9, 35.9), (113.2, 11.3), (121.1, -13.5), (125.6, -33.5), (126.6, -51.7), (126.3, -64.7), (126.0, -75.1), (125.6, -82.9), (120.8, -88.7)],
+    150: [(0.0, 100.0), (26.0, 97.0), (51.2, 89.4), (74.3, 76.9), (94.0, 59.6), (108.6, 37.8), (117.3, 12.9), (124.9, -12.3), (128.8, -32.9), (129.4, -51.3), (128.9, -64.5), (128.3, -75.0), (127.9, -82.9), (122.9, -88.7)],
+    160: [(0.0, 100.0), (26.4, 97.2), (52.0, 90.0), (75.8, 78.0), (96.3, 61.0), (112.0, 39.6), (121.4, 14.6), (128.1, -11.2), (131.2, -32.2), (131.7, -50.9), (131.1, -64.3), (130.4, -74.9), (129.9, -82.9), (124.8, -88.7)],
+    170: [(0.0, 100.0), (26.6, 97.3), (52.7, 90.4), (76.9, 78.7), (98.0, 62.1), (114.4, 40.9), (124.5, 16.0), (130.3, -10.3), (132.7, -31.7), (132.9, -50.6), (132.4, -64.1), (131.8, -74.9), (131.5, -82.9), (126.2, -88.7)],
+    180: [(0.0, 100.0), (26.8, 97.4), (52.9, 90.6), (77.3, 79.0), (98.6, 62.5), (115.3, 41.4), (125.7, 16.5), (130.9, -10.0), (133.1, -31.5), (133.4, -50.5), (133.0, -64.0), (132.5, -74.8), (132.2, -82.9), (126.9, -88.7)],
+}
+
+# Wall, outer face of the cover to the inner face of the shell. The cover wraps the rim and
+# tucks TUCK mm up the inside, so the wall is a cloth layer thicker there, with a hem at its edge.
+WALL = 8.8
+WALL_TUCK = 10.0
+TUCK = 16.0
+HEM = 0.6
+# The outer face stops at ARC 0.97, before the reference's own rim chamfer (the last 6 mm, where
+# the outline turns in to the flat underside); a rolled bead ROLL mm deep and the wall wide
+# replaces that chamfer and comes down to the reference's rim height.
+RIM_T = 0.97
+ROLL = 8.6
+
+# Cover seams (Sphere.001:1, :2): a welt each side where the centre panel is sewn on, near the
+# plane x = +-62 (57.5 at the brow and nape), over the crown from rim to rim and tucked inside.
+# A cord 2.4 mm across, standing about 2 mm proud.
+SEAM_X, SEAM_PINCH = 62.4, 5.0
+SEAM_R, SEAM_OUT = 1.2, 0.85
+SEAM_TUCK = 12.0   # how far up the inside the seam runs, mm
+
+# Side bands (Sphere.001:3, :4): a cloth band sewn along each side, rising to the front, its
+# centre line z = 7 + 0.383 y - 0.0008 y^2 (y slices: z 7 at y 0, 28.6 at 60, -17.4 at -60),
+# from y -88 to +83, 29 wide; bar-tacked into five loops, so it bows out between the tacks.
+BAND_Y = (-88.0, 83.0)
+BAND_W, BAND_T, BAND_BOW, BAND_LOOPS = 29.0, 1.8, 1.4, 5
+
+# Front and rear tabs (Sphere.001:5, :6): cloth loops 82 wide sewn on at top and bottom, bar-tacked
+# at x +-17 into three. Front: y 101..130, z 30.5..60; rear: y -125..-112, z -58..-28.
+TAB_W, TAB_T, TAB_BOW, TAB_TACKS = 82.0, 1.4, 2.4, (-17.0, 17.0)
+TABS = {"front": (+1, 32.0, 58.0), "rear": (-1, -57.0, -29.0)}
+
+# Cloth (high source only, all well inside a 3 mm bake cage): the cover gathers into radial
+# puckers where it wraps the rim, wrinkles fan out from the seams, and it is not quite taut.
+GATHER, GATHER_WAVES, GATHER_REACH = 0.45, 44, 9.0
+FAN, FAN_PITCH, FAN_REACH = 0.35, 16.0, 7.0
+SLACK = 0.25
+
+DETAIL = {
+    # around, outer rows (apex excluded), roll rows, inner tuck rows (arc mm from the rim),
+    # inner rows above the tuck
+    "high": dict(around=288, outer=[k / 96 for k in range(1, 97)], roll=12,
+                 tuck=[0, 1, 2.5, 4.5, 7, 10, 13, 14.5, 15.5, 16.5, 17.5, 19, 21, 24], inner=36),
+    "low": dict(around=64, outer=[.12, .24, .36, .48, .6, .7, .78, .85, .9, .94, .97, 1], roll=4,
+                tuck=[0, 13, 16, 18, 22], inner=6),
+}
+
+
+def P(x, y, z):
+    """Study frame (mm, X right, Y forward, Z up) to Blender, in game axes."""
+    return kc.game(x * MM, z * MM, -y * MM)
+
+
+def _hermite(xs, ys, x, start=None):
+    """Piecewise cubic through (xs, ys), finite-difference tangents, clamped at the ends; start
+    overrides the first tangent."""
+    n = len(xs)
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    i = max(k for k in range(n - 1) if xs[k] <= x)
+
+    def slope(k):
+        if k == 0 and start is not None:
+            return start
+        a, b = max(k - 1, 0), min(k + 1, n - 1)
+        return (ys[b] - ys[a]) / (xs[b] - xs[a])
+
+    h = xs[i + 1] - xs[i]
+    s = (x - xs[i]) / h
+    h00, h10 = 2 * s ** 3 - 3 * s ** 2 + 1, s ** 3 - 2 * s ** 2 + s
+    h01, h11 = -2 * s ** 3 + 3 * s ** 2, s ** 3 - s ** 2
+    return h00 * ys[i] + h10 * h * slope(i) + h01 * ys[i + 1] + h11 * h * slope(i + 1)
+
+
+_PHIS = sorted(MERIDIANS)
+_KNOTS = [-_PHIS[1]] + _PHIS + [360 - _PHIS[-2]]      # mirrored either side of 0 and 180
+
+
+def meridian(phi):
+    """The outer profile knots, (r, z) at ARC, at any azimuth (degrees)."""
+    a = phi % 360.0
+    a = 360.0 - a if a > 180.0 else a
+    rows = [MERIDIANS[abs(k) if k <= 180 else 360 - k] for k in _KNOTS]
+    return [(_hermite(_KNOTS, [row[i][0] for row in rows], a),
+             _hermite(_KNOTS, [row[i][1] for row in rows], a)) for i in range(len(ARC))]
+
+
+class Meridian:
+    """One azimuth: the outer surface point at arc fraction t, its normal and arc length."""
+
+    def __init__(self, phi):
+        self.phi = phi
+        self.knots = meridian(phi)
+        self.sin, self.cos = math.sin(math.radians(phi)), math.cos(math.radians(phi))
+        pts = [self.rz(RIM_T * k / 200) for k in range(201)]
+        self.length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+
+    def rz(self, t):
+        # z leaves the apex level (the crown axis is the top of the dome): with the one-sided
+        # difference there it left as a shallow cone, a kink that lit up as a V ahead of the apex.
+        r = _hermite(ARC, [k[0] for k in self.knots], t)
+        z = _hermite(ARC, [k[1] for k in self.knots], t, start=0.0)
+        return r, z
+
+    def point(self, t):
+        r, z = self.rz(t)
+        return Vector((r * self.sin, AXIS_Y + r * self.cos, z))
+
+
+_CACHE = {}
+
+
+def column(phi):
+    if phi not in _CACHE:
+        _CACHE[phi] = Meridian(phi)
+    return _CACHE[phi]
+
+
+def outer(phi, t):
+    return column(phi).point(t)
+
+
+def normal(phi, t):
+    """Outward normal of the outer surface (numerical)."""
+    if t <= 1e-6:
+        return Vector((0, 0, 1))
+    e, d = 0.002, 0.25
+    ta, tb = max(t - e, 0.0), min(t + e, 1.0)
+    dt = outer(phi, tb) - outer(phi, ta)
+    dp = outer(phi + d, t) - outer(phi - d, t)
+    n = dp.cross(dt)
+    n.normalize()
+    return n
+
+
+def tangent(phi, t):
+    """Unit tangent down the meridian (towards the rim)."""
+    ta, tb = max(t - 0.002, 0.0), min(t + 0.002, 1.0)
+    v = outer(phi, tb) - outer(phi, ta)
+    v.normalize()
+    return v
+
+
+def smoothstep(a, b, x):
+    s = max(0.0, min(1.0, (x - a) / (b - a)))
+    return s * s * (3 - 2 * s)
+
+
+def wall(s):
+    """Wall thickness at arc distance s (mm) from the rim, on the inside: the tuck, its hem."""
+    hem = HEM * math.exp(-((s - TUCK + 0.8) / 0.9) ** 2)
+    return WALL + (WALL_TUCK - WALL) * (1 - smoothstep(TUCK - 0.5, TUCK + 0.8, s)) + hem
+
+
+def pucker(phi, u, p):
+    """Cloth displacement (mm, along the skin normal) at (phi, u), skin point p."""
+    length = column(phi).length
+    s = (1.0 - u) * length if u <= 1.0 else (0.0 if u <= 2.0 else (u - 2.0) * length)
+    a = math.radians(phi)
+    d = GATHER * math.exp(-s / GATHER_REACH) * (0.6 + 0.4 * math.sin(5 * a + 1.0)) * \
+        math.sin(GATHER_WAVES * a + 1.3 * math.sin(7 * a))
+    if u <= 1.0:
+        off = abs(abs(p.x) - seam_x(p.y))
+        along = math.atan2(p.z + 40.0, p.y - AXIS_Y) * 130.0
+        phase = 0.0 if p.x > 0 else 1.7
+        d += FAN * math.exp(-off / FAN_REACH) * (1 - math.exp(-off / 1.5)) * \
+            math.sin(2 * math.pi * (along + 0.5 * off) / FAN_PITCH + phase)
+        d += SLACK * math.sin(p.x / 23 + 0.7) * math.sin(p.y / 29) * math.sin(p.z / 19 + 1.1) * u
+    return d
+
+
+def skin_frame(phi, u, cloth=False):
+    """Point and outward normal (study mm) anywhere on the closed skin, by one parameter u down
+    the meridian at azimuth phi: 0..1 the outer face (arc fraction from the apex), 1..2 round the
+    rolled rim, 2..3 back up the inside (arc fraction from the rim). cloth adds the puckers."""
+    if cloth:
+        p, n = skin_frame(phi, u)
+        return p + n * pucker(phi, u, p), n
+    if u <= 1.0:
+        return outer(phi, u * RIM_T), normal(phi, u * RIM_T)
+    if u <= 2.0:
+        a = math.pi * (u - 1.0)
+        A, N, T = outer(phi, RIM_T), normal(phi, RIM_T), tangent(phi, RIM_T)
+        half = WALL_TUCK / 2
+        p = A - N * half + N * half * math.cos(a) + T * ROLL * math.sin(a)
+        n = N * ROLL * math.cos(a) + T * half * math.sin(a)
+        n.normalize()
+        return p, n
+    length = column(phi).length
+    s = (u - 2.0) * length
+    t = max(1.0 - s / length, 0.0) * RIM_T
+    n = normal(phi, t)
+    return outer(phi, t) - n * wall(s), -n
+
+
+def skin_rows(detail, phi):
+    """The u of every row of the skin grid at azimuth phi (same count at every azimuth)."""
+    cfg = DETAIL[detail]
+    length = column(phi).length
+    rows = list(cfg["outer"])
+    rows += [1.0 + k / cfg["roll"] for k in range(1, cfg["roll"])]
+    rows += [2.0 + s / length for s in cfg["tuck"]]
+    top = cfg["tuck"][-1] + 4.0
+    rows += [2.0 + (top + (length - top) * (1 - k / (cfg["inner"] + 1))) / length
+             for k in range(cfg["inner"], 0, -1)]
+    return rows
+
+
+def skin_columns(detail):
+    """Rings of points (study mm) for the closed skin: outer apex, outer rows, rolled rim,
+    inner rows, inner apex. Returns (apex_out, rings, apex_in); rings[row][col]. The high
+    skin has the cloth puckers; the low one is the plain surface."""
+    n = DETAIL[detail]["around"]
+    phis = [360.0 * j / n for j in range(n)]
+    cloth = detail == "high"
+    cols = [[skin_frame(p, u, cloth)[0] for u in skin_rows(detail, p)] for p in phis]
+    rings = [list(r) for r in zip(*cols)]
+    apex = outer(0.0, 0.0)
+    return apex, rings, apex - Vector((0, 0, WALL))
+
+
+def seam_x(y):
+    return SEAM_X - SEAM_PINCH * ((y - AXIS_Y) / 115.0) ** 4
+
+
+def _seam_gap(phi, t):
+    q = outer(phi, t)
+    return q.x - seam_x(q.y)
+
+
+def _bisect(f, a, b, steps=40):
+    fa = f(a)
+    for _ in range(steps):
+        m = (a + b) / 2
+        if (f(m) > 0) == (fa > 0):
+            a, fa = m, f(m)
+        else:
+            b = m
+    return (a + b) / 2
+
+
+def seam_path(step=2.0):
+    """(phi, u) along the right-hand seam, from inside the brow tuck, over the crown, to inside
+    the nape tuck. The left seam is its mirror (phi -> 360 - phi)."""
+    front = _bisect(lambda p: _seam_gap(p, RIM_T), 10.0, 60.0)
+    back = _bisect(lambda p: _seam_gap(p, RIM_T), 175.0, 120.0)
+    crown = []
+    n = 160
+    for k in range(n + 1):
+        phi = front + (back - front) * k / n
+        t = RIM_T
+        for j in range(1, 98):
+            if _seam_gap(phi, j / 100) > 0:
+                t = _bisect(lambda tt: _seam_gap(phi, tt), (j - 1) / 100, j / 100)
+                break
+        crown.append((phi, min(t / RIM_T, 1.0)))
+    tuck = lambda phi: [2.0 + SEAM_TUCK / column(phi).length * (1 - k / 8) for k in range(8)] + \
+        [1.0 + k / 8 for k in range(8, 0, -1)]
+    path = [(front, u) for u in tuck(front)] + crown + [(back, u) for u in reversed(tuck(back))]
+    # resample evenly along the length
+    pts = [skin_frame(p, u)[0] for p, u in path]
+    acc = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        acc.append(acc[-1] + (b - a).length)
+    out, i = [], 0
+    for k in range(int(acc[-1] / step) + 1):
+        d = acc[-1] * k / int(acc[-1] / step)
+        while i < len(acc) - 2 and acc[i + 1] < d:
+            i += 1
+        f = (d - acc[i]) / max(acc[i + 1] - acc[i], 1e-9)
+        (p0, u0), (p1, u1) = path[i], path[i + 1]
+        out.append((p0 + (p1 - p0) * f, u0 + (u1 - u0) * f))
+    return out
+
+
+def tube(bm, frames, radius, sides=8, mirror=False):
+    """A capped tube through study-frame (point, surface normal) pairs."""
+    sign = -1.0 if mirror else 1.0
+    pts = [Vector((sign * p.x, p.y, p.z)) for p, _ in frames]
+    nrm = [Vector((sign * n.x, n.y, n.z)) for _, n in frames]
+    rings = []
+    for i, (p, n) in enumerate(zip(pts, nrm)):
+        t = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+        t.normalize()
+        b = t.cross(n)
+        b.normalize()
+        n2 = b.cross(t)
+        rings.append([bm.verts.new(P(*(p + (n2 * math.cos(a) + b * math.sin(a)) * radius)))
+                      for a in (2 * math.pi * k / sides for k in range(sides))])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new((a[k], a[j], b[j], b[k]))
+    bm.faces.new(rings[0])
+    bm.faces.new(list(reversed(rings[-1])))
+
+
+def seams(name, mat=None):
+    bm = bmesh.new()
+    frames = []
+    for phi, u in seam_path():
+        p, n = skin_frame(phi, u)
+        frames.append((p + n * SEAM_OUT, n))
+    for mirror in (False, True):
+        tube(bm, frames, SEAM_R, mirror=mirror)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj = kc._link(name, bm, mat)
+    for poly in obj.data.polygons:
+        poly.use_smooth = True
+    return obj
+
+
+def surface_tree(obj):
+    """BVH of a skin object in the study frame (Blender metres are study mm * MM)."""
+    mesh = obj.data
+    return BVHTree.FromPolygons([v.co / MM for v in mesh.vertices], [p.vertices for p in mesh.polygons])
+
+
+def project(tree, p, n, reach=40.0):
+    """The outer skin under p, looking back along -n from outside: (point, normal)."""
+    hit, normal_, _, _ = tree.ray_cast(p + n * reach, -n, reach * 3)
+    if hit is None:
+        raise ValueError("project: missed the skin at %s" % tuple(round(c, 1) for c in p))
+    return hit, normal_
+
+
+def slab(bm, tops, bottoms, mirror=False, closed=True):
+    """A cloth slab from a grid of top and bottom points (study mm), rows x columns. closed=False
+    (the low strips) leaves the bottom off: the sides dip into the shell and hide the edge."""
+    sign = -1.0 if mirror else 1.0
+    conv = lambda q: P(sign * q.x, q.y, q.z)
+    top = [[bm.verts.new(conv(q)) for q in row] for row in tops]
+    bot = [[bm.verts.new(conv(q)) for q in row] for row in bottoms]
+    ni, nj = len(tops), len(tops[0])
+    made = []
+    for i in range(ni - 1):
+        for j in range(nj - 1):
+            made.append(bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1])))
+            if closed:
+                made.append(bm.faces.new((bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j])))
+    ring = [(i, 0) for i in range(ni)] + [(ni - 1, j) for j in range(1, nj)] + \
+        [(i, nj - 1) for i in range(ni - 2, -1, -1)] + [(0, j) for j in range(nj - 2, 0, -1)]
+    for (i0, j0), (i1, j1) in zip(ring, ring[1:] + ring[:1]):
+        made.append(bm.faces.new((top[i0][j0], bot[i0][j0], bot[i1][j1], top[i1][j1])))
+    if not closed:
+        # an open strip has no inside to orient by: turn it so the top faces out of the shell
+        out = Vector(conv(tops[0][0] * 2 - bottoms[0][0])) - Vector(conv(bottoms[0][0]))
+        bm.normal_update()
+        if made[0].normal.dot(out) < 0:
+            bmesh.ops.reverse_faces(bm, faces=made)
+
+
+def _edge(d, soft):
+    """0 at a sewn or folded edge, rising to 1 over `soft` mm."""
+    x = max(0.0, min(1.0, d / soft))
+    return math.sqrt(1 - (1 - x) ** 2)
+
+
+# The band ends are cut leaning back, the top corner END_LEAN mm behind the bottom one at both
+# ends (reference Sphere.001:3/4: back end y -94 top, -84 bottom; front end 76 top, 86 bottom).
+END_LEAN = 10.0
+
+
+def band_grid(tree, step=2.0, across=14, low=False):
+    """Top and bottom points of the right-hand side band. low: flat-topped at the band's base
+    height, square-edged (no higher than the high band's thin ends, or the bake misses there)."""
+    centre = []
+    y = BAND_Y[0] - 14
+    while y <= BAND_Y[1] + 14:
+        z = 7.0 + 0.383 * y - 0.0008 * y * y
+        centre.append(project(tree, Vector((60.0, y, z)), Vector((1, 0, 0)), reach=120.0))
+        y += 0.5
+    acc = [0.0]
+    for (a, _), (b, _) in zip(centre, centre[1:]):
+        acc.append(acc[-1] + (b - a).length)
+
+    def at(d):
+        k = max(0, min(len(acc) - 2, next((i for i in range(len(acc) - 1) if acc[i + 1] >= d), len(acc) - 2)))
+        f = (d - acc[k]) / max(acc[k + 1] - acc[k], 1e-9)
+        c = centre[k][0].lerp(centre[k + 1][0], f)
+        n = centre[k][1].lerp(centre[k + 1][1], f).normalized()
+        t = (centre[k + 1][0] - centre[k][0]).normalized()
+        return c, n, n.cross(t).normalized()
+
+    def end(target, w):
+        lo, hi = acc[0], acc[-1]
+        for _ in range(36):
+            mid = (lo + hi) / 2
+            c, _, a = at(mid)
+            lo, hi = (mid, hi) if (c + a * w).y < target else (lo, mid)
+        return (lo + hi) / 2
+
+    ws = [BAND_W * (j / across - 0.5) for j in range(across + 1)]
+    ends = [(end(BAND_Y[0] - END_LEAN * w / BAND_W, w), end(BAND_Y[1] - END_LEAN * w / BAND_W, w)) for w in ws]
+    count = max(2, int((ends[across // 2][1] - ends[across // 2][0]) / step))
+    tops, bottoms = [], []
+    for i in range(count + 1):
+        along = i / count
+        loop = 0.0 if low else math.sin(math.pi * (along * BAND_LOOPS % 1.0)) ** 0.7
+        top_row, bot_row = [], []
+        for w, (lo, hi) in zip(ws, ends):
+            d = lo + (hi - lo) * along
+            c, n, a = at(d)
+            q, qn = project(tree, c + a * w, n)
+            edge = 1.0 if low else _edge(min(BAND_W / 2 - abs(w), d - lo, hi - d), 1.6)
+            h = (BAND_T + BAND_BOW * loop * (1 - (2 * w / BAND_W) ** 4)) * edge
+            top_row.append(q + qn * (h if low else max(h, 0.25)))
+            bot_row.append(q - qn * (1.2 if low else 0.3))
+        tops.append(top_row)
+        bottoms.append(bot_row)
+    return tops, bottoms
+
+
+def tab_grid(tree, side, z0, z1, step=1.5, low=False):
+    """Top and bottom points of the front (side +1) or rear (-1) tab. Its ends are cut at
+    constant x, as the reference's are (x +-40.9 top and bottom)."""
+    nx, nz = int(TAB_W / step), max(1, int((z1 - z0) / step))
+    tops, bottoms = [], []
+    look = Vector((0, side, 0))
+    for i in range(nz + 1):
+        z = z0 + (z1 - z0) * i / nz
+        top_row, bot_row = [], []
+        for j in range(nx + 1):
+            x = TAB_W * (j / nx - 0.5)
+            q, qn = project(tree, Vector((x, AXIS_Y + side * 60.0, z)), look, reach=150.0)
+            if low:
+                top_row.append(q + qn * TAB_T)
+                bot_row.append(q - qn * 1.2)
+                continue
+            v = min(z - z0, z1 - z) / ((z1 - z0) / 2)
+            bays = [-TAB_W / 2] + list(TAB_TACKS) + [TAB_W / 2]
+            bay = max(b for b in bays[:-1] if b <= x + 1e-6)
+            nxt = bays[bays.index(bay) + 1]
+            u = (x - bay) / (nxt - bay)
+            bow = TAB_BOW * math.sin(math.pi * min(max(v, 0), 1) / 2) * math.sin(math.pi * u) ** 0.5
+            edge = _edge(min(TAB_W / 2 - abs(x), z - z0, z1 - z), 1.4)
+            top_row.append(q + qn * max((TAB_T + bow) * edge, 0.25))
+            bot_row.append(q - qn * 0.3)
+        tops.append(top_row)
+        bottoms.append(bot_row)
+    return tops, bottoms
+
+
+def _finish(obj, smooth=True):
+    """Smooth shading; closed parts get their normals turned out, open strips lose stray verts."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    loose = [v for v in bm.verts if not v.link_edges]
+    if loose:
+        bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    if all(len(e.link_faces) == 2 for e in bm.edges):
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+    for poly in obj.data.polygons:
+        poly.use_smooth = smooth
+    return obj
+
+
+def bands(name, tree, mat=None, low=False):
+    bm = bmesh.new()
+    tops, bottoms = band_grid(tree, step=13.0, across=2, low=True) if low else band_grid(tree)
+    for mirror in (False, True):
+        slab(bm, tops, bottoms, mirror=mirror, closed=not low)
+    if not low:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _finish(kc._link(name, bm, mat))
+
+
+def tabs(name, tree, mat=None, low=False):
+    bm = bmesh.new()
+    for side, z0, z1 in TABS.values():
+        tops, bottoms = tab_grid(tree, side, z0, z1, step=10.0, low=True) if low else tab_grid(tree, side, z0, z1)
+        slab(bm, tops, bottoms, closed=not low)
+    if not low:
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _finish(kc._link(name, bm, mat))
+
+
+# Low skin UV: the outer face is cut into four petals along the meridians at 45, 135, 225 and
+# 315 degrees and off the rolled rim; the inside (rim, tuck, wall) likewise.
+PETALS = (45.0, 135.0, 225.0, 315.0)
+INSIDE_DENSITY = 45   # percent of the outer face's texel density for the inside of the shell
+
+
+def skin(name, detail, mat=None):
+    apex_out, rings, apex_in = skin_columns(detail)
+    bm = bmesh.new()
+    weight = bm.faces.layers.int.new("uvw")
+    n = len(rings[0])
+    rim = len(DETAIL[detail]["outer"]) - 1          # ring index of the outer face's last row (u = 1)
+    vr = [[bm.verts.new(P(*q)) for q in ring] for ring in rings]
+    top, bottom = bm.verts.new(P(*apex_out)), bm.verts.new(P(*apex_in))
+    for j in range(n):
+        k = (j + 1) % n
+        bm.faces.new((top, vr[0][j], vr[0][k]))[weight] = 100
+        bm.faces.new((bottom, vr[-1][k], vr[-1][j]))[weight] = INSIDE_DENSITY
+        for row, (a, b) in enumerate(zip(vr, vr[1:])):
+            bm.faces.new((a[j], b[j], b[k], a[k]))[weight] = INSIDE_DENSITY if row >= rim else 100
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if detail == "low":
+        cuts = {round(p * n / 360.0) % n for p in PETALS}
+        for j in cuts:
+            bm.edges.get((top, vr[0][j])).seam = True
+            bm.edges.get((bottom, vr[-1][j])).seam = True
+            for a, b in zip(vr, vr[1:]):
+                bm.edges.get((a[j], b[j])).seam = True
+        for j in range(n):
+            bm.edges.get((vr[rim][j], vr[rim][(j + 1) % n])).seam = True
+    else:
+        bm.faces.layers.int.remove(weight)
+    return _finish(kc._link(name, bm, mat))
+
+
+# ---------------------------------------------------------------- stage 2: suspension, chinstrap
+
+# Suspension, measured from helm_wz2005.fbx (study out/armour/study/helm_wz2005/): headband
+# Sphere:1, crown pad Sphere:9. The headband's outer face at stations round the crown axis, right
+# half (mirrored): (azimuth, r and z of its lower edge, r and z of its upper edge). Tilted as the
+# reference's is: high at the brow (z 0.6 to 29), low at the nape (z -85 to -57).
+HEADBAND = [(0.0, 105.1, 0.6, 93.1, 29.1), (18.6, 104.9, -1.5, 93.7, 27.0), (37.1, 104.5, -7.5, 95.0, 20.9),
+            (55.5, 103.8, -17.0, 97.0, 11.4), (73.7, 102.9, -29.0, 99.5, -0.5), (91.7, 102.0, -42.2, 102.3, -13.8),
+            (109.5, 100.9, -55.4, 104.9, -27.0), (127.3, 100.1, -67.4, 107.3, -39.0),
+            (144.9, 99.4, -76.9, 109.2, -48.4), (162.4, 98.9, -83.0, 110.3, -54.5), (180.0, 98.8, -85.1, 110.7, -56.6)]
+HEADBAND_T = 6.0      # band and padding (the reference's is 6 to 8)
+GAP_MIN = 2.0         # mm: no suspension face nearer the inner wall (QA's back-to-back rule wants 1.2)
+# Crown pad: an oval ring of padding under the crown, (azimuth, r from the crown axis) of its
+# middle line; the reference's sits 3 mm off the shell.
+CROWN = [(0.0, 19.7), (52.6, 24.3), (88.6, 34.8), (114.0, 47.6), (134.0, 60.3), (150.7, 71.2), (165.8, 78.4),
+         (180.0, 81.0)]
+CROWN_W, CROWN_T, CROWN_GAP = 10.0, 5.0, 2.0
+# Sling: four webbing straps from the crown pad down into the top of the headband. They run inside
+# the pad's thickness (a face nearer than 1 mm to a face of the pad would z-fight).
+SLING_PHI, SLING_W, SLING_T, SLING_GAP = (52.6, 134.0), 18.0, 2.0, 3.5
+# Rivets (the reference has none): the suspension hangs from bolts through the shell, in pairs at
+# the front, the sides (which carry the chinstrap too) and the rear. Each is a spacer block from
+# the headband to the shell, a black head on the band inside and a small bump in the cover outside.
+RIVET_PHI, RIVET_AT = (30.0, 91.7, 144.9), 0.5
+
+# Chinstrap (Sphere:2 strap, :6 chin cup, :7/:8 nape straps, :16-:19 buckles and D-rings, :12/:13
+# with :20/:21 adjusters) in the worn shape the reference hangs in. Right side, mirrored.
+WEB_W, WEB_T = 18.6, 2.4
+# Front strap: from the side rivet, down past the ear and under the chin. Middle line; its width
+# runs along CHIN_ACROSS (forward and up) the whole way, as the reference's does.
+CHIN = [(85.3, 27.2, -107.2), (78.2, 32.2, -126.9), (69.6, 44.0, -142.3), (58.0, 56.7, -156.6),
+        (43.9, 66.4, -169.6), (29.2, 70.9, -180.8), (11.7, 73.2, -185.5)]
+CHIN_ACROSS = (0.0, 0.936, 0.352)
+CHIN_TOP_AT = 0.3     # it starts inside the headband at the side rivet, this far up the band
+# Nape straps: from the D-ring back under the rim into the back of the headband. (middle point,
+# width vector) along it; the last point is moved into the band.
+NAPE = [((84.7, 3.8, -115.0), (6.4, 2.9, 17.3)), ((85.6, -5.4, -112.7), (6.4, 2.9, 17.3)),
+        ((85.7, -14.6, -110.3), (6.4, 2.9, 17.3)), ((81.5, -23.0, -105.8), (6.2, 3.3, 17.3)),
+        ((80.5, -31.7, -102.4), (5.9, 3.7, 17.2)), ((75.5, -38.4, -98.4), (5.7, 4.0, 17.2)),
+        ((67.1, -55.3, -92.0), (6.7, 2.5, 17.2)), ((55.5, -71.6, -85.2), (8.1, -0.2, 16.8)),
+        ((41.3, -84.3, -78.9), (6.8, -3.2, 16.6)), ((15.5, -90.9, -72.5), (3.9, -5.8, 17.3))]
+# Chin cup: (top, bottom) of its outer face from the middle out to where it meets the strap.
+CUP = [((0.0, 116.6, -152.7), (0.0, 112.7, -170.8)), ((10.6, 116.5, -152.7), (10.7, 112.6, -170.8)),
+       ((22.0, 111.0, -152.7), (22.0, 107.0, -170.8)), ((35.4, 99.2, -151.0), (35.5, 92.8, -168.4)),
+       ((51.2, 83.8, -149.5), (43.1, 76.4, -166.1)), ((62.4, 58.4, -148.0), (51.7, 50.9, -162.9))]
+CUP_T = 2.5
+# Hardware, matte black wire WIRE across (a diamond in the low mesh, so no face lies parallel to
+# the webbing through it): a D-ring where the nape strap ends (centre, along half, across half),
+# a buckle on the front strap halfway from CHIN[0] to CHIN[1], an adjuster on the nape strap at NAPE[4].
+WIRE = 3.0
+D_RING = ((85.5, 7.4, -116.1), 9.0, 12.5)
+BUCKLE = (0.5, 10.0, 12.6)
+ADJUSTER = (4, 11.0, 12.6)
+
+# Sockets. socket.head is the wearer's head point: the middle of the headband ring at headband
+# height, -Z forward, +Y up; the glb's origin. socket.goggles is where goggles ride pushed up on
+# the cover above the brow (goggles study, reference frame): their own socket.head (head centre,
+# -Z forward) goes there, pitched back GOGGLES_PITCH so the lens looks forward and up; lens centre
+# about (0, 126, 50), frame bottom 37 mm above the rim at the nose. To mount them, parent the
+# goggles' root to socket.goggles with an identity local transform: the goggles' origin is their
+# socket.head, so their head point and axes then coincide with the socket's.
+GOGGLES_HEAD, GOGGLES_PITCH = (0.0, 8.0, -15.0), 28.6
+
+# Bake: each group is baked apart from the others (moved BAKE_APART along X meanwhile) so a
+# strap's cage cannot catch the shell or the headband and leave a stripe on it.
+GROUPS = ("shell", "suspension", "chinstrap")
+BAKE_APART = 0.6
+LOW_TRIS = (4000, 6000)
+TEXTURE = 2048
+
+
+def periodic(table, phi):
+    """Mirror-symmetric interpolation round the crown axis of a right-half table of rows
+    (azimuth 0..180, values...)."""
+    a = phi % 360.0
+    a = 360.0 - a if a > 180.0 else a
+    rows = [table[1]] + list(table) + [table[-2]]
+    knots = [-table[1][0]] + [row[0] for row in table] + [360.0 - table[-2][0]]
+    return [_hermite(knots, [row[i] for row in rows], a) for i in range(1, len(table[0]))]
+
+
+def at_azimuth(phi, r, z):
+    a = math.radians(phi)
+    return Vector((r * math.sin(a), AXIS_Y + r * math.cos(a), z))
+
+
+def inner_wall(phi, t):
+    """Inner face of the shell above the tuck, at arc fraction t: point and inward normal."""
+    n = normal(phi, t)
+    return outer(phi, t) - n * WALL, -n
+
+
+def wall_at_radius(phi, r):
+    """Arc fraction t where the inner wall is r from the crown axis (the crown, t < 0.6)."""
+    def radius(t):
+        p, _ = inner_wall(phi, t)
+        return math.hypot(p.x, p.y - AXIS_Y)
+    lo, hi = 0.002, 0.6
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if radius(mid) < r else (lo, mid)
+    return (lo + hi) / 2
+
+
+class Headband:
+    """The headband's frame at any azimuth, kept GAP_MIN off the shell's inner wall."""
+
+    def __init__(self, tree):
+        self.tree = tree
+        self.cache = {}
+
+    def wall(self, q, n):
+        hit = self.tree.ray_cast(q + n * 20.0, -n, 200.0)
+        return hit[3] - 20.0 if hit[0] is not None else 99.0
+
+    def frame(self, phi):
+        """(lower outer corner, upper outer corner, inward normal)."""
+        key = round(phi % 360.0, 6)
+        if key not in self.cache:
+            edges = lambda p: [at_azimuth(p, r, z) for r, z in zip(*[iter(periodic(HEADBAND, p))] * 2)]
+            low, up = edges(phi)
+            ahead, behind = edges(phi + 0.5), edges(phi - 0.5)
+            t = (ahead[0] + ahead[1] - behind[0] - behind[1]).normalized()
+            n = (up - low).normalized().cross(t).normalized()
+            mid = (low + up) / 2
+            if n.dot(Vector((0, AXIS_Y, mid.z)) - mid) < 0:
+                n = -n
+            d = min(self.wall(q, n) for q in (low, mid, up))
+            if d < GAP_MIN:
+                low, up = low + n * (GAP_MIN - d), up + n * (GAP_MIN - d)
+            self.cache[key] = (low, up, n)
+        return self.cache[key]
+
+    def point(self, phi, f, depth=0.5):
+        """f up the band from its lower edge, depth through it from the outer face."""
+        low, up, n = self.frame(phi)
+        return low.lerp(up, f) + n * HEADBAND_T * depth
+
+    def frames(self, count):
+        out = []
+        for k in range(count):
+            low, up, n = self.frame(360.0 * k / count)
+            out.append(((low + up) / 2 + n * HEADBAND_T / 2, (up - low).normalized(), n,
+                        (up - low).length, HEADBAND_T))
+        return out
+
+
+def section(c, a, n, w, t, shape):
+    """Cross-section corners round a path point: "rect" (w across a, t along n) or a k-gon."""
+    if shape == "rect":
+        return [c - a * w / 2 - n * t / 2, c + a * w / 2 - n * t / 2, c + a * w / 2 + n * t / 2,
+                c - a * w / 2 + n * t / 2]
+    return [c + a * (w / 2) * math.cos(2 * math.pi * k / shape) + n * (t / 2) * math.sin(2 * math.pi * k / shape)
+            for k in range(shape)]
+
+
+def sweep(bm, frames, shape="rect", closed=False, mirror=False):
+    """A tube through frames (centre, across, normal, width, thickness), study mm; capped
+    unless closed."""
+    sign = -1.0 if mirror else 1.0
+    rings = [[bm.verts.new(P(sign * q.x, q.y, q.z)) for q in section(*f, shape)] for f in frames]
+    k = len(rings[0])
+    pairs = list(zip(rings, rings[1:])) + ([(rings[-1], rings[0])] if closed else [])
+    made = []
+    for r0, r1 in pairs:
+        for i in range(k):
+            j = (i + 1) % k
+            made.append(bm.faces.new((r0[i], r0[j], r1[j], r1[i])))
+    if not closed:
+        made.append(bm.faces.new(list(reversed(rings[0]))))
+        made.append(bm.faces.new(rings[-1]))
+    return made
+
+
+def spline(points, step):
+    """Catmull-Rom through points (Vectors of any size), about every step mm of the first three
+    components; step None keeps only the points."""
+    if step is None:
+        return list(points)
+    pts = [points[0]] + list(points) + [points[-1]]
+    out = []
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1:i + 3]
+        n = max(1, int(math.ceil(Vector((p2 - p1)[:3]).length / step)))
+        for k in range(n):
+            s = k / n
+            out.append(0.5 * (2 * p1 + (p2 - p0) * s + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s * s +
+                              (3 * p1 - p0 - 3 * p2 + p3) * s ** 3))
+    out.append(points[-1])
+    return out
+
+
+def path_frames(points, across, w, t, closed=False):
+    """Frames along points with the width laid along across (per point, made square to the path)."""
+    n = len(points)
+    out = []
+    for i, p in enumerate(points):
+        if closed:
+            tan = points[(i + 1) % n] - points[i - 1]
+        else:
+            tan = points[min(i + 1, n - 1)] - points[max(i - 1, 0)]
+        tan.normalize()
+        a = across[i] - tan * across[i].dot(tan)
+        a.normalize()
+        out.append((p, a, tan.cross(a).normalized(), w, t))
+    return out
+
+
+def webbing(points_across, step, w, t):
+    """Frames for a strap through (point, across) pairs, splined for the high mesh."""
+    rows = spline([Vector((*p, *a)) for p, a in points_across], step)
+    return path_frames([Vector(r[:3]) for r in rows], [Vector(r[3:]) for r in rows], w, t)
+
+
+def headband_obj(name, band, detail, mat):
+    bm = bmesh.new()
+    sweep(bm, band.frames(96 if detail == "high" else 24), closed=True)
+    return _finish(kc._link(name, bm, mat))
+
+
+def crown_frames(count):
+    pts = []
+    for k in range(count):
+        phi = 360.0 * k / count
+        p, nin = inner_wall(phi, wall_at_radius(phi, periodic(CROWN, phi)[0]))
+        pts.append((p + nin * (CROWN_GAP + CROWN_T / 2), nin))
+    out = []
+    for i, (p, nin) in enumerate(pts):
+        tan = (pts[(i + 1) % count][0] - pts[i - 1][0]).normalized()
+        out.append((p, nin.cross(tan).normalized(), nin, CROWN_W, CROWN_T))
+    return out
+
+
+def crown_obj(name, detail, mat):
+    bm = bmesh.new()
+    sweep(bm, crown_frames(72 if detail == "high" else 16), closed=True)
+    return _finish(kc._link(name, bm, mat))
+
+
+def sling_frames(band, phi, detail):
+    """From the crown pad down the inside of the shell into the top of the headband."""
+    t0 = wall_at_radius(phi, periodic(CROWN, phi)[0])
+    top = band.frame(phi)[1]
+    # the last arc fraction whose inner wall is still above the headband's top edge
+    t1 = t0
+    while inner_wall(phi, t1 + 0.005)[0].z > top.z + 3.0:
+        t1 += 0.005
+    count = 24 if detail == "high" else 4
+    pts = []
+    for k in range(count + 1):
+        p, nin = inner_wall(phi, t0 + (t1 - t0) * k / count)
+        pts.append((p + nin * (SLING_GAP + SLING_T / 2), nin))
+    pts.append((band.point(phi, 0.78), band.frame(phi)[2]))
+    out = []
+    for i, (p, nin) in enumerate(pts):
+        tan = (pts[min(i + 1, len(pts) - 1)][0] - pts[max(i - 1, 0)][0]).normalized()
+        a = nin.cross(tan).normalized()
+        out.append((p, a, tan.cross(a).normalized(), SLING_W, SLING_T))
+    return out
+
+
+def rivet_points(band):
+    """(azimuth, point on the band's outer face, inward normal, across) of each rivet."""
+    out = []
+    for phi in RIVET_PHI:
+        for p in (phi, 360.0 - phi):
+            low, up, n = band.frame(p)
+            out.append((p, low.lerp(up, RIVET_AT), n, (up - low).normalized()))
+    return out
+
+
+def spacers(bm, band, tree):
+    """A block from the middle of the band to 3 mm inside the shell wall at each rivet."""
+    for _, q, n, a in rivet_points(band):
+        reach = band.wall(q, n) + 3.0
+        start = q + n * HEADBAND_T / 2
+        frames = [(start - n * d, a, a.cross(n).normalized(), 12.0, 12.0) for d in (0.0, HEADBAND_T / 2 + reach)]
+        sweep(bm, frames)
+
+
+def dome(bm, centre, n, radius, height, segments=12, rings=6):
+    """A flattened half-buried sphere (a rivet head), study mm."""
+    e1 = n.orthogonal().normalized()
+    e2 = n.cross(e1)
+    basis = Matrix((e1 * radius, e2 * radius, n * height)).transposed().to_4x4()
+    basis.translation = centre
+    bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=rings, radius=1.0,
+                              matrix=Matrix.Diagonal((MM, MM, MM, 1.0)) @ basis)
+
+
+def suspension(band, tree, detail, m):
+    hi = detail == "high"
+    parts = [headband_obj("pasgt_headband_" + detail, band, detail, m and m["band"]),
+             crown_obj("pasgt_crown_pad_" + detail, detail, m and m["web"])]
+    bm = bmesh.new()
+    for phi in SLING_PHI:
+        for p in (phi, 360.0 - phi):
+            sweep(bm, sling_frames(band, p, detail))
+    parts.append(_finish(kc._link("pasgt_sling_" + detail, bm, m and m["web"])))
+    bm = bmesh.new()
+    spacers(bm, band, tree)
+    parts.append(_finish(kc._link("pasgt_rivet_spacers_" + detail, bm, m and m["band"]), smooth=False))
+    if hi:
+        bm = bmesh.new()
+        for _, q, n, a in rivet_points(band):
+            dome(bm, q + n * (HEADBAND_T - 0.4), n, 4.5, 1.6)
+        parts.append(_finish(kc._link("pasgt_rivet_heads_high", bm, m["metal"])))
+    return parts
+
+
+def cover_rivets(tree, band, mat):
+    """The bolt heads under the cover, outside: small soft bumps (high source only)."""
+    bm = bmesh.new()
+    for _, q, n, _ in rivet_points(band):
+        hit, hn = project(tree, q, -n, reach=60.0)
+        dome(bm, hit - hn * 0.3, hn, 5.5, 1.3)
+    return _finish(kc._link("pasgt_cover_rivets_high", bm, mat))
+
+
+def chin_points(band):
+    """(point, across) along the front strap from the left rivet, under the chin, to the right."""
+    right = [(band.point(91.7, CHIN_TOP_AT), Vector(CHIN_ACROSS))] + \
+        [(Vector(p), Vector(CHIN_ACROSS)) for p in CHIN]
+    left = [(Vector((-p.x, p.y, p.z)), a) for p, a in right]
+    middle = (Vector((0.0, 73.3, -187.1)), Vector(CHIN_ACROSS))
+    return left + [middle] + list(reversed(right))
+
+
+def nape_points(band, mirror=False):
+    pts = [(Vector(p), Vector(a)) for p, a in NAPE]
+    last = pts[-1][0]
+    phi = math.degrees(math.atan2(last.x, last.y - AXIS_Y)) % 360.0
+    pts[-1] = (band.point(phi, 0.45), pts[-1][1])
+    if mirror:
+        pts = [(Vector((-p.x, p.y, p.z)), Vector((-a.x, a.y, a.z))) for p, a in pts]
+    return pts
+
+
+def cup_frames(detail):
+    tops = [Vector(t) for t, _ in CUP]
+    bots = [Vector(b) for _, b in CUP]
+    tops = [Vector((-p.x, p.y, p.z)) for p in reversed(tops[1:])] + tops
+    bots = [Vector((-p.x, p.y, p.z)) for p in reversed(bots[1:])] + bots
+    rows = spline([Vector((*t, *b)) for t, b in zip(tops, bots)], 3.0 if detail == "high" else None)
+    chin = Vector((0.0, 75.0, -160.0))
+    out = []
+    for i, r in enumerate(rows):
+        t, b = Vector(r[:3]), Vector(r[3:])
+        a = (t - b).normalized()
+        nxt, prv = rows[min(i + 1, len(rows) - 1)], rows[max(i - 1, 0)]
+        tan = (Vector(nxt[:3]) + Vector(nxt[3:]) - Vector(prv[:3]) - Vector(prv[3:])).normalized()
+        n = a.cross(tan).normalized()
+        c = (t + b) / 2
+        if n.dot(chin - c) < 0:
+            n = -n
+        out.append((c + n * CUP_T / 2, a, n, (t - b).length, CUP_T))
+    return out
+
+
+def rounded_rect(a, b, r, k):
+    """Closed path (u, v) round a rectangle of half sizes a, b with corners of radius r, k points each."""
+    pts = []
+    for cu, cv, start in ((a - r, b - r, 0), (-(a - r), b - r, 90), (-(a - r), -(b - r), 180), (a - r, -(b - r), 270)):
+        for i in range(k):
+            ang = math.radians(start + 90.0 * i / max(k - 1, 1))
+            pts.append((cu + r * math.cos(ang), cv + r * math.sin(ang)))
+    return pts
+
+
+def d_path(a, b, k):
+    """A D: a straight bar at u = -a, the bow out to u = +a, k points on the bow."""
+    return [(-a + 2 * a * math.cos(math.radians(th)), b * math.sin(math.radians(th)))
+            for th in (90.0 - 180.0 * i / (k - 1) for i in range(k))]
+
+
+def frame_ring(bm, centre, along, across, path, shape, mirror=False, bar=None):
+    """A wire loop in the plane (along, across) through path points (u, v), mm; bar adds a
+    centre bar across at u = 0, v from -bar to +bar."""
+    plane = along.cross(across).normalized()
+    pts = [centre + along * u + across * v for u, v in path]
+    frames = []
+    for i, p in enumerate(pts):
+        tan = (pts[(i + 1) % len(pts)] - pts[i - 1]).normalized()
+        frames.append((p, plane, tan.cross(plane).normalized(), WIRE, WIRE))
+    sweep(bm, frames, shape, closed=True, mirror=mirror)
+    if bar:
+        frames = [(centre + across * v, plane, along, WIRE, WIRE) for v in (-bar, bar)]
+        sweep(bm, frames, shape, mirror=mirror)
+
+
+def strap_axes(p0, p1, across):
+    along = (Vector(p1) - Vector(p0)).normalized()
+    a = Vector(across) - along * Vector(across).dot(along)
+    return along, a.normalized()
+
+
+def hardware(bm, detail):
+    hi = detail == "high"
+    shape = 8 if hi else 4
+    corner = 5 if hi else 2
+    for mirror in (False, True):
+        centre, a, b = D_RING
+        across = Vector(NAPE[0][1]).normalized()
+        along = Vector((0, 1, 0)) - across * across.y
+        frame_ring(bm, Vector(centre), along.normalized(), across, d_path(a, b, 13 if hi else 5), shape, mirror)
+        f, a, b = BUCKLE
+        along, across = strap_axes(CHIN[0], CHIN[1], CHIN_ACROSS)
+        centre = Vector(CHIN[0]).lerp(Vector(CHIN[1]), f)
+        frame_ring(bm, centre, along, across, rounded_rect(a, b, 3.0, corner), shape, mirror, bar=b)
+        i, a, b = ADJUSTER
+        along, across = strap_axes(NAPE[i - 1][0], NAPE[i + 1][0], NAPE[i][1])
+        frame_ring(bm, Vector(NAPE[i][0]), along, across, rounded_rect(a, b, 3.0, corner), shape, mirror, bar=b)
+
+
+def chinstrap(band, detail, m):
+    hi = detail == "high"
+    step = 2.0 if hi else None
+    bm = bmesh.new()
+    sweep(bm, webbing(chin_points(band), step, WEB_W, WEB_T))
+    parts = [_finish(kc._link("pasgt_chinstrap_" + detail, bm, m and m["web"]))]
+    bm = bmesh.new()
+    for mirror in (False, True):
+        sweep(bm, webbing(nape_points(band, mirror), step, WEB_W, WEB_T))
+    parts.append(_finish(kc._link("pasgt_nape_straps_" + detail, bm, m and m["web"])))
+    bm = bmesh.new()
+    sweep(bm, cup_frames(detail))
+    parts.append(_finish(kc._link("pasgt_chin_cup_" + detail, bm, m and m["cup"])))
+    bm = bmesh.new()
+    hardware(bm, detail)
+    parts.append(_finish(kc._link("pasgt_hardware_" + detail, bm, m and m["metal"]), smooth=hi))
+    return parts
+
+
+def soften(objects, width, segments=2):
+    """Round the box edges of high straps (bevel, applied)."""
+    for obj in objects:
+        kc.bevel(obj, width, segments=segments, angle=40.0)
+        obj.modifiers[-1].harden_normals = False
+        kc.apply_modifiers(obj)
+        kc.smooth_by_angle(obj, 35.0)
+
+
+# ---------------------------------------------------------------- materials, finishes
+
+def cover_od(cover):
+    """Plain olive drab cover (the owner's operative kit)."""
+    shader = kc._principled(cover)
+    shader.inputs["Base Color"].default_value = kc.hex_colour("#4a4b36") + (1.0,)
+    kc.variation(cover, scale=0.03, colour=0.18, roughness=0.06)
+    return cover
+
+
+# --finish picks the cover's print. Only plain OD for now; a camouflage cover is one more entry
+# here: a function painting the cover material's base colour (a pattern in object space).
+FINISHES = {"od": cover_od}
+
+
+def materials(finish="od"):
+    cover = kc.pbr("pasgt_cover", kc.hex_colour("#4a4b36"), 0.0, 0.88)
+    FINISHES[finish](cover)
+    # The weave (about 0.5 mm) is below a still's pixel and rings as moire; it goes in the bake.
+    kc.bump(cover, kind="noise", pitch=0.004, depth=0.0003)
+    web = kc.pbr("pasgt_webbing", kc.hex_colour("#464731"), 0.0, 0.85)
+    kc.variation(web, scale=0.015, colour=0.12, roughness=0.05, seed=2.0)
+    kc.bump(web, kind="noise", pitch=0.0015, depth=0.0002)
+    band = kc.pbr("pasgt_headband", kc.hex_colour("#33342a"), 0.0, 0.75)
+    kc.variation(band, scale=0.02, colour=0.1, roughness=0.08, seed=5.0)
+    cup = kc.pbr("pasgt_chin_cup", kc.hex_colour("#3d3e2c"), 0.0, 0.8)
+    kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
+    metal = kc.pbr("pasgt_hardware", kc.hex_colour("#1c1c1a"), 0.0, 0.62)
+    kc.variation(metal, scale=0.01, colour=0.08, roughness=0.06, seed=3.0)
+    return {"cover": cover, "web": web, "band": band, "cup": cup, "metal": metal}
+
+
+# ---------------------------------------------------------------- builds
+
+def build_high(m):
+    """The high source by group (see GROUPS)."""
+    shell = skin("pasgt_shell_high", "high", m["cover"])
+    tree = surface_tree(shell)
+    band = Headband(tree)
+    cover = [shell, seams("pasgt_cover_seams_high", m["cover"]),
+             bands("pasgt_cover_bands_high", tree, m["cover"]),
+             tabs("pasgt_cover_tabs_high", tree, m["cover"]),
+             cover_rivets(tree, band, m["cover"])]
+    susp = suspension(band, tree, "high", m)
+    soften([o for o in susp if not o.name.startswith("pasgt_rivet_heads")], 1.2)
+    chin = chinstrap(band, "high", m)
+    soften(chin[:3], 0.7)
+    return {"shell": cover, "suspension": susp, "chinstrap": chin}, tree, band
+
+
+def build_low(tree, band):
+    shell = [skin("pasgt_shell_low", "low"), bands("pasgt_cover_bands_low", tree, low=True),
+             tabs("pasgt_cover_tabs_low", tree, low=True)]
+    return {"shell": shell, "suspension": suspension(band, tree, "low", None),
+            "chinstrap": chinstrap(band, "low", None)}
+
+
+# Texel density by part, percent of the outer cover's (the inside of the shell is set in skin()).
+DENSITY = {"pasgt_cover_bands_low": 100, "pasgt_cover_tabs_low": 100, "pasgt_headband_low": 55,
+           "pasgt_crown_pad_low": 45, "pasgt_sling_low": 45, "pasgt_rivet_spacers_low": 25,
+           "pasgt_chinstrap_low": 80, "pasgt_nape_straps_low": 70, "pasgt_chin_cup_low": 80,
+           "pasgt_hardware_low": 70}
+
+
+def prepare_low(lows):
+    """UV each low part, tag its faces with its group and density, join them for the bake."""
+    parts = []
+    for gi, group in enumerate(GROUPS):
+        for obj in lows[group]:
+            mesh = obj.data
+            if obj.name.startswith("pasgt_shell"):
+                bpy.ops.object.select_all(action="DESELECT")
+                obj.select_set(True)
+                bpy.context.view_layer.objects.active = obj
+                bpy.ops.object.mode_set(mode="EDIT")
+                bpy.ops.mesh.select_all(action="SELECT")
+                bpy.ops.uv.unwrap(method="ANGLE_BASED", margin=0.0)
+                bpy.ops.object.mode_set(mode="OBJECT")
+            else:
+                kc._ensure_uv(obj, TEXTURE, 4)
+                layer = mesh.attributes.new("uvw", "INT", "FACE")
+                layer.data.foreach_set("value", [DENSITY[obj.name]] * len(mesh.polygons))
+            layer = mesh.attributes.new("group", "INT", "FACE")
+            layer.data.foreach_set("value", [gi] * len(mesh.polygons))
+            parts.append(obj)
+    low = kc.join(parts, NAME + "_bake")
+    kc.smooth_by_angle(low, 50.0)
+    pack_uvs(low)
+    return low
+
+
+def pack_uvs(low, size=TEXTURE, margin_px=6):
+    """Scale every UV island to its texel density (face attribute uvw, percent), then let
+    Blender pack them (concave shapes, any rotation) as large as they fit."""
+    bm = bmesh.new()
+    bm.from_mesh(low.data)
+    bm.faces.ensure_lookup_table()
+    uv = bm.loops.layers.uv.active
+    weight = bm.faces.layers.int["uvw"]
+    parent = list(range(len(bm.faces)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for e in bm.edges:
+        if len(e.link_loops) != 2:
+            continue
+        l1, l2 = e.link_loops
+        if (l1[uv].uv - l2.link_loop_next[uv].uv).length < 1e-6 and \
+                (l1.link_loop_next[uv].uv - l2[uv].uv).length < 1e-6:
+            parent[find(l1.face.index)] = find(l2.face.index)
+    islands = {}
+    for f in bm.faces:
+        islands.setdefault(find(f.index), []).append(f)
+
+    def uv_area(face):
+        pts = [l[uv].uv for l in face.loops]
+        return abs(sum(pts[i].x * pts[i - 1].y - pts[i - 1].x * pts[i].y for i in range(len(pts)))) / 2
+
+    for faces in islands.values():
+        a3 = sum(f.calc_area() for f in faces)
+        a2 = sum(uv_area(f) for f in faces)
+        if a2 <= 1e-14 or a3 <= 1e-14:
+            continue
+        scale = min(f[weight] for f in faces) / 100.0 * math.sqrt(a3 / a2)
+        for f in faces:
+            for l in f.loops:
+                l[uv].uv = l[uv].uv * scale
+    bm.to_mesh(low.data)
+    bm.free()
+    bpy.ops.object.select_all(action="DESELECT")
+    low.select_set(True)
+    bpy.context.view_layer.objects.active = low
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.pack_islands(rotate=True, rotate_method="ANY", scale=True, margin_method="FRACTION",
+                            margin=margin_px / size, shape_method="CONCAVE")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    mesh = low.data
+    weights = [0] * len(mesh.polygons)
+    mesh.attributes["uvw"].data.foreach_get("value", weights)
+    data = mesh.uv_layers.active.data
+    area3 = area2 = used = 0.0
+    for poly, w in zip(mesh.polygons, weights):
+        pts = [data[i].uv for i in poly.loop_indices]
+        a2 = abs(sum(pts[i].x * pts[i - 1].y - pts[i - 1].x * pts[i].y for i in range(len(pts)))) / 2
+        used += a2
+        if w == 100:
+            area3 += poly.area
+            area2 += a2
+    density = math.sqrt(area2 / area3) * size / 1000.0
+    print("%s: UV %d islands, sheet use %.0f%%, cover %.2f px/mm (%.2f mm a texel)" % (
+        NAME, len(islands), 100 * used, density, 1.0 / density))
+    return density
+
+
+def fill_missed(images, floor=0.3, passes=6):
+    """Texels a bake ray missed are left at roughness 0 and black (a glint at a strap's leaning
+    end wall). Nothing on this helmet is smoother than 0.5, so fill every texel under floor
+    from its baked neighbours, in all four maps. Returns how many were filled inside the
+    islands' first pass (the rest only widens the margin)."""
+    import numpy as np
+    size = images["roughness"].size
+    maps = {k: np.array(img.pixels[:], dtype=np.float32).reshape(size[1], size[0], 4) for k, img in images.items()}
+    good = maps["roughness"][:, :, 0] >= floor
+    first = 0
+    for step in range(passes):
+        weight = np.zeros(good.shape, np.float32)
+        sums = {k: np.zeros_like(m) for k, m in maps.items()}
+        for axis, shift in ((0, 1), (0, -1), (1, 1), (1, -1)):
+            g = np.roll(good, shift, axis).astype(np.float32)
+            weight += g
+            for k, m in maps.items():
+                sums[k] += np.roll(m, shift, axis) * g[:, :, None]
+        grow = (~good) & (weight > 0)
+        if step == 0:
+            first = int(grow.sum())
+        for k, m in maps.items():
+            m[grow] = sums[k][grow] / weight[grow][:, None]
+        good = good | grow
+    for k, img in images.items():
+        img.pixels.foreach_set(maps[k].ravel())
+        img.update()
+        img.pack()
+    return first
+
+
+def bake_apart(low, high, sign):
+    """Move each group's low faces and high objects BAKE_APART * index along X (sign -1 undoes it)."""
+    groups = [0] * len(low.data.polygons)
+    low.data.attributes["group"].data.foreach_get("value", groups)
+    shift = {}
+    for poly, gi in zip(low.data.polygons, groups):
+        for v in poly.vertices:
+            shift[v] = gi
+    for v in low.data.vertices:
+        v.co.x += sign * BAKE_APART * shift.get(v.index, 0)
+    for gi, group in enumerate(GROUPS):
+        for obj in high[group]:
+            obj.location.x += sign * BAKE_APART * gi
+    bpy.context.view_layer.update()
+
+
+def split_low(low):
+    """The baked mesh into the helmet (shell and cover) and its suspension and chinstrap children."""
+    made = {}
+    for gi, suffix in ((1, ".suspension"), (2, ".chinstrap")):
+        bpy.ops.object.select_all(action="DESELECT")
+        low.select_set(True)
+        bpy.context.view_layer.objects.active = low
+        before = set(bpy.data.objects.keys())
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type="FACE")
+        bpy.ops.mesh.select_all(action="DESELECT")
+        bm = bmesh.from_edit_mesh(low.data)
+        layer = bm.faces.layers.int["group"]
+        for face in bm.faces:
+            face.select_set(face[layer] == gi)
+        bmesh.update_edit_mesh(low.data)
+        bpy.ops.mesh.separate(type="SELECTED")
+        bpy.ops.object.mode_set(mode="OBJECT")
+        new = bpy.data.objects[next(iter(set(bpy.data.objects.keys()) - before))]
+        new.name = new.data.name = NAME + suffix
+        made[gi] = new
+    low.name = low.data.name = NAME
+    for child in made.values():
+        child.parent = low
+        child.matrix_parent_inverse = Matrix.Identity(4)
+    for obj in [low] + list(made.values()):
+        for name in ("group", "uvw"):
+            if name in obj.data.attributes:
+                obj.data.attributes.remove(obj.data.attributes[name])
+    return low, made[1], made[2]
+
+
+def head_point(band):
+    pts = [band.point(360.0 * k / 360, 0.5) for k in range(360)]
+    c = sum(pts, Vector()) / len(pts)
+    return Vector((0.0, round(c.y, 1), round(c.z, 1)))
+
+
+def orientation(name, study_mm, up, back):
+    """An empty at a study-frame point with game axes +Y = up, +Z = back (study-frame vectors)."""
+    y, z = Vector(up).normalized(), Vector(back).normalized()
+    x = y.cross(z)
+    g = lambda v: Vector(P(*v)).normalized()
+    empty = bpy.data.objects.new(name, None)
+    empty.empty_display_type = "ARROWS"
+    empty.empty_display_size = 0.03
+    bpy.context.scene.collection.objects.link(empty)
+    # Blender's columns: game X, game -Z (Blender +Y), game Y (Blender +Z)
+    empty.matrix_world = Matrix.Translation(P(*study_mm)) @ Matrix((g(x), g(-z), g(y))).transposed().to_4x4()
+    game = lambda v: (v.x, v.z, -v.y)
+    return empty, (game(x), game(y), game(z))
+
+
+def make_sockets(band):
+    """socket.head and socket.goggles; expected glb positions (m, relative to socket.head) and axes."""
+    head = head_point(band)
+    a = math.radians(GOGGLES_PITCH)
+    made, expected = {}, {}
+    for name, where, up, back in (
+            ("socket.head", head, (0, 0, 1), (0, -1, 0)),
+            ("socket.goggles", Vector(GOGGLES_HEAD), (0, -math.sin(a), math.cos(a)), (0, -math.cos(a), -math.sin(a)))):
+        empty, axes = orientation(name, where, up, back)
+        d = (Vector(where) - head) * MM
+        made[name] = empty
+        expected[name] = ((d.x, d.z, -d.y), axes)
+        print("%s: %s at %s mm (study frame), axes x %s y %s z %s (game)" % (
+            NAME, name, tuple(round(c, 1) for c in where), *[tuple(round(c, 3) for c in v) for v in axes]))
+    return made, expected
+
+
+def export_glb(objects):
+    for o in kc._sockets():
+        if o.parent is None:
+            world = o.matrix_world.copy()
+            o.parent = objects[0]
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.matrix_world = world
+    return kc.export_glb(NAME, objects, origin="socket.head")
+
+
+def verify_glb(path, expected):
+    with open(path, "rb") as handle:
+        data = handle.read()
+    length, _ = struct.unpack("<II", data[12:20])
+    doc = json.loads(data[20:20 + length])
+    nodes = doc["nodes"]
+    parent = {c: i for i, n in enumerate(nodes) for c in n.get("children", [])}
+
+    def local(node):
+        if "matrix" in node:
+            m = node["matrix"]
+            return Matrix([[m[c * 4 + r] for c in range(4)] for r in range(4)])
+        t = node.get("translation", [0, 0, 0])
+        x, y, z, w = node.get("rotation", [0, 0, 0, 1])
+        s = node.get("scale", [1, 1, 1])
+        return (Matrix.Translation(t) @ Quaternion((w, x, y, z)).to_matrix().to_4x4()
+                @ Matrix.Diagonal((s[0], s[1], s[2], 1.0)))
+
+    def world(i):
+        m = local(nodes[i])
+        while i in parent:
+            i = parent[i]
+            m = local(nodes[i]) @ m
+        return m
+
+    meshes = (NAME, NAME + ".suspension", NAME + ".chinstrap")
+    by_name = {n.get("name"): i for i, n in enumerate(nodes)}
+    problems = ["node %s is missing" % n for n in meshes + tuple(expected) if n not in by_name]
+    if problems:
+        raise SystemExit("%s: GLB check failed: %s" % (NAME, "; ".join(problems)))
+    for name in meshes[1:] + tuple(expected):
+        if parent.get(by_name[name]) != by_name[NAME]:
+            problems.append("%s is not a child of %s" % (name, NAME))
+    counts = {}
+    for name in meshes:
+        if "mesh" not in nodes[by_name[name]]:
+            problems.append("%s has no mesh" % name)
+            continue
+        mesh = doc["meshes"][nodes[by_name[name]]["mesh"]]
+        counts[name] = sum(doc["accessors"][p["indices"]]["count"] // 3 for p in mesh["primitives"])
+    total = sum(counts.values())
+    if not LOW_TRIS[0] <= total <= LOW_TRIS[1]:
+        problems.append("%d triangles outside %s" % (total, LOW_TRIS))
+    if (world(by_name[NAME]).translation).length > 1e-6:
+        problems.append("%s is not at the origin" % NAME)
+    for name, (position, axes) in expected.items():
+        m = world(by_name[name])
+        if (m.translation - Vector(position)).length > 2e-5:
+            problems.append("%s at %s, expected %s" % (name, tuple(round(c, 5) for c in m.translation), position))
+        rot = m.to_3x3()
+        for label, column, want in zip("XYZ", range(3), axes):
+            got = rot.col[column].normalized()
+            if (got - Vector(want).normalized()).length > 1e-3:
+                problems.append("%s %s axis is %s, expected %s" % (
+                    name, label, tuple(round(c, 3) for c in got), tuple(round(c, 3) for c in want)))
+    if problems:
+        raise SystemExit("%s: GLB check failed: %s" % (NAME, "; ".join(problems)))
+    print("%s: GLB check passed: %s tris (%d), sockets %s" % (NAME, counts, total, {
+        n: (tuple(round(c * 1000, 2) for c in world(by_name[n]).translation),
+            tuple(tuple(round(c, 3) for c in world(by_name[n]).to_3x3().col[k]) for k in range(3)))
+        for n in expected}))
+
+
+# ---------------------------------------------------------------- stills
+
+UNDER_CAMERA = (120.0, -230.0, -560.0)   # study mm: behind, right and below, looking up inside
+
+
+def render_under(tag, objects):
+    """An underside still beside the iteration's (render_iteration's floor would hide it)."""
+    frames = os.path.join(kc.OUT_DIR, NAME, "iterations", "frames")
+    index = max(kc._next_index(frames) - 1, 1)
+    scene = bpy.data.scenes.new("pasgt_under")
+    made = []
+    try:
+        scene.render.engine = "BLENDER_EEVEE"
+        scene.render.resolution_x, scene.render.resolution_y = 960, 720
+        scene.view_settings.view_transform = "Standard"
+        scene.eevee.taa_render_samples = 48
+        world = bpy.data.worlds.new("pasgt_under")
+        world.use_nodes = True
+        world.node_tree.nodes["Background"].inputs[0].default_value = (0.45, 0.45, 0.45, 1)
+        scene.world = world
+        made.append(world)
+        for obj in objects:
+            chain = obj
+            while chain is not None:
+                if chain.name not in scene.collection.objects:
+                    scene.collection.objects.link(chain)
+                chain = chain.parent
+        cam = bpy.data.objects.new("pasgt_under_cam", bpy.data.cameras.new("pasgt_under_cam"))
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        cam.data.lens = 58
+        cam.location = P(*UNDER_CAMERA)
+        cam.rotation_euler = (Vector(P(0, 15, -25)) - cam.location).to_track_quat("-Z", "Z").to_euler()
+        made += [cam, cam.data]
+        for direction, energy in (((0.3, -0.5, -0.6), 3.0), ((-0.4, 0.2, 0.5), 2.0), ((0.0, 0.6, -0.4), 1.2)):
+            light = bpy.data.objects.new("pasgt_sun", bpy.data.lights.new("pasgt_sun", "SUN"))
+            light.data.energy = energy
+            light.data.angle = math.radians(20.0)   # soft shadows: hard ones read as gloss inside
+            light.rotation_euler = (-Vector(direction)).to_track_quat("-Z", "Z").to_euler()
+            scene.collection.objects.link(light)
+            made += [light, light.data]
+        path = os.path.join(frames, "%02d_%s_under.png" % (index, tag))
+        scene.render.filepath = path
+        bpy.ops.render.render(write_still=True, scene=scene.name)
+    finally:
+        bpy.data.scenes.remove(scene)
+        for block in made:
+            try:
+                kind = {bpy.types.Object: bpy.data.objects, bpy.types.Camera: bpy.data.cameras,
+                        bpy.types.SunLight: bpy.data.lights, bpy.types.World: bpy.data.worlds}[type(block)]
+                kind.remove(block)
+            except (ReferenceError, KeyError):
+                pass
+    return path
+
+
+def stills(tag, objects, sockets=False):
+    kc.render_iteration(NAME, tag, objects, sockets=sockets)
+    render_under(tag, objects)
+
+
+def save_wip():
+    os.makedirs(os.path.dirname(WIP), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=WIP, copy=True)
+    print("%s: wrote %s" % (NAME, WIP))
+
+
+def report(result):
+    print("%s: QA pass=%s" % (NAME, result["pass"]))
+    for line in result["errors"]:
+        print("%s: QA error: %s" % (NAME, line))
+    for line in result["warnings"]:
+        print("%s: QA warning: %s" % (NAME, line))
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tag", default="v1")
+    parser.add_argument("--out-dir", help="read by lib/outdir.py")
+    parser.add_argument("--layout", help="read by lib/outdir.py")
+    parser.add_argument("--finish", default="od", choices=sorted(FINISHES), help="the cover's print")
+    parser.add_argument("--low", action="store_true", help="also build and render the unbaked low mesh")
+    parser.add_argument("--qa", action="store_true", help="QA the unbaked low mesh (with --low)")
+    parser.add_argument("--bake", action="store_true", help="bake, QA, export the glb, verify it, save the .blend")
+    parser.add_argument("--no-render", action="store_true")
+    args = parser.parse_args(argv)
+
+    kc.reset_scene()
+    m = materials(args.finish)
+    high, tree, band = build_high(m)
+    every_high = [o for group in GROUPS for o in high[group]]
+    sockets, expected = make_sockets(band)
+    for group in GROUPS:
+        print("%s: high %s %d tris" % (NAME, group, kc.tris(high[group])))
+    print("%s: high %d tris, %s mm (x/y/z)" % (NAME, kc.tris(every_high), kc.dimensions_mm(every_high)))
+    save_wip()
+    if not args.no_render:
+        stills(args.tag, every_high, sockets=True)
+    if not (args.low or args.bake):
+        return
+
+    lows = build_low(tree, band)
+    every_low = [o for group in GROUPS for o in lows[group]]
+    for obj in every_low:
+        print("%s: low part %s %d tris" % (NAME, obj.name, kc.tris([obj])))
+    total = kc.tris(every_low)
+    print("%s: low %d tris, %s mm (x/y/z)" % (NAME, total, kc.dimensions_mm(every_low)))
+    if not LOW_TRIS[0] <= total <= LOW_TRIS[1]:
+        raise SystemExit("%s: %d low tris outside the budget %s" % (NAME, total, LOW_TRIS))
+    if args.low and not args.bake:
+        if args.qa:
+            report(kc.qa(every_low))
+        if not args.no_render:
+            stills(args.tag + "-low", every_low)
+        return
+
+    low = prepare_low(lows)
+    bake_apart(low, high, +1)
+    images = kc.bake_high_to_low(low, every_high, NAME, size=TEXTURE, extrusion=0.003, max_ray_distance=0.0075)
+    bake_apart(low, high, -1)
+    print("%s: filled %d missed texels" % (NAME, fill_missed(images)))
+    parts = split_low(low)
+    for obj in parts:
+        print("%s: %s %d tris" % (NAME, obj.name, kc.tris([obj])))
+    for obj in every_high:
+        obj.hide_set(True)
+        obj.hide_render = True
+    result = kc.qa(list(parts))
+    report(result)
+    if not result["pass"]:
+        raise SystemExit("%s: QA failed" % NAME)
+    path = export_glb(list(parts))
+    verify_glb(path, expected)
+    kc.save_blend(NAME)
+    if not args.no_render:
+        stills("baked", list(parts))
+
+
+main()

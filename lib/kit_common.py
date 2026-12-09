@@ -16,10 +16,19 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 KIT_DIR = outdir.equipment_dir()
 ITEM_DIR = None
 OUT_DIR = os.path.join(ROOT, "out", "equipment")
+CATEGORIES = {"equipment": outdir.equipment_dir, "armour": outdir.armour_dir}
 QA_SCRIPTS = (os.environ.get("BLENDER_ASSET_QA")
               or os.path.join(ROOT, "skills", "qa", "blender-asset-qa", "scripts"))
 
 GAME_TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+
+
+def category(name):
+    """Send this build's .blend, .glb and iteration stills to a category's folders:
+    "equipment" (the default) or "armour". Call it before building anything."""
+    global KIT_DIR, OUT_DIR
+    KIT_DIR = CATEGORIES[name]()
+    OUT_DIR = os.path.join(ROOT, "out", name)
 
 
 def game(x, y, z):

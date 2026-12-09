@@ -8,6 +8,8 @@ Read each relevant `SKILL.md` file directly. Installation is not required:
 
 - Weapons and shared weapon parts: [weapon authoring](skills/weapons/weapon-authoring/SKILL.md). Start with [weapon research](skills/weapons/weapon-research/SKILL.md) for a new weapon.
 - Grenades, devices, optics and pouches: [kit authoring](skills/equipment/kit-authoring/SKILL.md).
+- Helmets, vests and plates (`armour/`): kit authoring, with `kc.category("armour")`. Rebuilding from a reference model: [model study](skills/armour/model-study/SKILL.md).
+- To show a build in the owner's open Blender: `python3 tools/live_preview.py <file.blend|glb>`.
 - Reference measurements and silhouette comparisons: [reference measuring](skills/weapons/reference-measuring/SKILL.md).
 - Any created or changed mesh: [asset QA](skills/qa/blender-asset-qa/SKILL.md). Run the checks and inspect the review images.
 

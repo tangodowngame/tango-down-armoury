@@ -30,7 +30,7 @@ This project is used by the game Tango Down for generating its guns and gear, bu
 If you wish to add more guns or gear to this repo please follow the structure. 
 
 If what you are adding doesn't fit a subcategory, then add a new category: e.g. "lmg" under `weapons/`, or
-"armour" under `equipment/` for vests, helmets and plates.
+"vests" under `armour/`.
 
 Each folder should have a `build.py` and any references modules it uses for components.  
 Textures should live inside that folder and ideally a screenshot of a recent render should be added.
@@ -53,9 +53,13 @@ equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
   pouches/             pouch_medkit, pouch_electronics
+armour/
+  helmets/             pasgt
 tools/
   build_all.sh         builds everything into out/ and renders every screenshot
   screenshot.py        the product still of one built model
+  modelstudy.py        measures a reference model (sections, parts, views) and compares a build with it
+  live_preview.py      shows a build in the Blender you have open (Blender MCP add-on)
 tests/                 checks for the build tools
 ```
 
@@ -84,13 +88,14 @@ blender -b --factory-startup --python weapons/grenades/frag_nato/build.py -- --t
 Each `build.py` reads its options on its `main()` function.
 
 Build output goes under `out/` (git-ignored): weapon masters in `out/masters/`, equipment `.blend` and `.glb`
-files in `out/equipment/`, logs in `out/logs/`.
+files in `out/equipment/`, armour in `out/armour/`, logs in `out/logs/`.
 
 To send masters, equipment and baked textures somewhere else (a game's asset repository, say), set the
 output root in one of three ways, strongest first: `--out-dir DIR` on `tools/build_all.sh` (or after the `--` of
 a Blender command), the environment variable `ARMOURY_OUT`, or a git-ignored `armoury.local.toml` in the repository
 root. With none of them, builds go to `out/` as before. `layout = "tango-down-assets"` (or `ARMOURY_LAYOUT`,
-`--layout`) writes masters to `<root>/weapons/`, equipment to `<root>/equipment/kit/` and textures to
+`--layout`) writes masters to `<root>/weapons/`, equipment to `<root>/equipment/kit/`, armour to
+`<root>/equipment/armour/` and textures to
 `<root>/weapons/textures/<weapon>/`. Logs and review renders stay in `out/`. `armoury.example.toml` shows the keys:
 
 ```toml
@@ -127,6 +132,14 @@ The breaching charge and the door camera, and the first flashbang and frag
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
+
+## Armour
+
+Helmets, vests and plates are built like the equipment, on `lib/kit_common.py` in the game's axes, but
+call `kc.category("armour")` first so their `.blend`, `.glb` and stills go to the armour folders.
+`socket.head` on a helmet is the wearer's head point, -Z forward. Where a model is rebuilt from a
+licensed reference model (the PASGT helmet is from a CC0 model by miloko73), `tools/modelstudy.py`
+measures the reference and compares each build with it; see `skills/armour/model-study`.
 
 ## Skills
 
