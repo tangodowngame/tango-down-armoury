@@ -87,17 +87,6 @@ SEAM_X, SEAM_PINCH = 62.4, 5.0
 SEAM_R, SEAM_OUT = 1.2, 0.85
 SEAM_TUCK = 12.0   # how far up the inside the seam runs, mm
 
-# Side bands (Sphere.001:3, :4): a cloth band sewn along each side, rising to the front, its
-# centre line z = 7 + 0.383 y - 0.0008 y^2 (y slices: z 7 at y 0, 28.6 at 60, -17.4 at -60),
-# from y -88 to +83, 29 wide; bar-tacked into five loops, so it bows out between the tacks.
-BAND_Y = (-88.0, 83.0)
-BAND_W, BAND_T, BAND_BOW, BAND_LOOPS = 29.0, 1.8, 1.4, 5
-
-# Front and rear tabs (Sphere.001:5, :6): cloth loops 82 wide sewn on at top and bottom, bar-tacked
-# at x +-17 into three. Front: y 101..130, z 30.5..60; rear: y -125..-112, z -58..-28.
-TAB_W, TAB_T, TAB_BOW, TAB_TACKS = 82.0, 1.4, 2.4, (-17.0, 17.0)
-TABS = {"front": (+1, 32.0, 58.0), "rear": (-1, -57.0, -29.0)}
-
 # Cloth (high source only, all well inside a 3 mm bake cage): the cover gathers into radial
 # puckers where it wraps the rim, wrinkles fan out from the seams, and it is not quite taut.
 GATHER, GATHER_WAVES, GATHER_REACH = 0.45, 44, 9.0
@@ -394,123 +383,6 @@ def project(tree, p, n, reach=40.0):
     return hit, normal_
 
 
-def slab(bm, tops, bottoms, mirror=False, closed=True):
-    """A cloth slab from a grid of top and bottom points (study mm), rows x columns. closed=False
-    (the low strips) leaves the bottom off: the sides dip into the shell and hide the edge."""
-    sign = -1.0 if mirror else 1.0
-    conv = lambda q: P(sign * q.x, q.y, q.z)
-    top = [[bm.verts.new(conv(q)) for q in row] for row in tops]
-    bot = [[bm.verts.new(conv(q)) for q in row] for row in bottoms]
-    ni, nj = len(tops), len(tops[0])
-    made = []
-    for i in range(ni - 1):
-        for j in range(nj - 1):
-            made.append(bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1])))
-            if closed:
-                made.append(bm.faces.new((bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j])))
-    ring = [(i, 0) for i in range(ni)] + [(ni - 1, j) for j in range(1, nj)] + \
-        [(i, nj - 1) for i in range(ni - 2, -1, -1)] + [(0, j) for j in range(nj - 2, 0, -1)]
-    for (i0, j0), (i1, j1) in zip(ring, ring[1:] + ring[:1]):
-        made.append(bm.faces.new((top[i0][j0], bot[i0][j0], bot[i1][j1], top[i1][j1])))
-    if not closed:
-        # an open strip has no inside to orient by: turn it so the top faces out of the shell
-        out = Vector(conv(tops[0][0] * 2 - bottoms[0][0])) - Vector(conv(bottoms[0][0]))
-        bm.normal_update()
-        if made[0].normal.dot(out) < 0:
-            bmesh.ops.reverse_faces(bm, faces=made)
-
-
-def _edge(d, soft):
-    """0 at a sewn or folded edge, rising to 1 over `soft` mm."""
-    x = max(0.0, min(1.0, d / soft))
-    return math.sqrt(1 - (1 - x) ** 2)
-
-
-# The band ends are cut leaning back, the top corner END_LEAN mm behind the bottom one at both
-# ends (reference Sphere.001:3/4: back end y -94 top, -84 bottom; front end 76 top, 86 bottom).
-END_LEAN = 10.0
-
-
-def band_grid(tree, step=2.0, across=14, low=False):
-    """Top and bottom points of the right-hand side band. low: flat-topped at the band's base
-    height, square-edged (no higher than the high band's thin ends, or the bake misses there)."""
-    centre = []
-    y = BAND_Y[0] - 14
-    while y <= BAND_Y[1] + 14:
-        z = 7.0 + 0.383 * y - 0.0008 * y * y
-        centre.append(project(tree, Vector((60.0, y, z)), Vector((1, 0, 0)), reach=120.0))
-        y += 0.5
-    acc = [0.0]
-    for (a, _), (b, _) in zip(centre, centre[1:]):
-        acc.append(acc[-1] + (b - a).length)
-
-    def at(d):
-        k = max(0, min(len(acc) - 2, next((i for i in range(len(acc) - 1) if acc[i + 1] >= d), len(acc) - 2)))
-        f = (d - acc[k]) / max(acc[k + 1] - acc[k], 1e-9)
-        c = centre[k][0].lerp(centre[k + 1][0], f)
-        n = centre[k][1].lerp(centre[k + 1][1], f).normalized()
-        t = (centre[k + 1][0] - centre[k][0]).normalized()
-        return c, n, n.cross(t).normalized()
-
-    def end(target, w):
-        lo, hi = acc[0], acc[-1]
-        for _ in range(36):
-            mid = (lo + hi) / 2
-            c, _, a = at(mid)
-            lo, hi = (mid, hi) if (c + a * w).y < target else (lo, mid)
-        return (lo + hi) / 2
-
-    ws = [BAND_W * (j / across - 0.5) for j in range(across + 1)]
-    ends = [(end(BAND_Y[0] - END_LEAN * w / BAND_W, w), end(BAND_Y[1] - END_LEAN * w / BAND_W, w)) for w in ws]
-    count = max(2, int((ends[across // 2][1] - ends[across // 2][0]) / step))
-    tops, bottoms = [], []
-    for i in range(count + 1):
-        along = i / count
-        loop = 0.0 if low else math.sin(math.pi * (along * BAND_LOOPS % 1.0)) ** 0.7
-        top_row, bot_row = [], []
-        for w, (lo, hi) in zip(ws, ends):
-            d = lo + (hi - lo) * along
-            c, n, a = at(d)
-            q, qn = project(tree, c + a * w, n)
-            edge = 1.0 if low else _edge(min(BAND_W / 2 - abs(w), d - lo, hi - d), 1.6)
-            h = (BAND_T + BAND_BOW * loop * (1 - (2 * w / BAND_W) ** 4)) * edge
-            top_row.append(q + qn * (h if low else max(h, 0.25)))
-            bot_row.append(q - qn * (1.2 if low else 0.3))
-        tops.append(top_row)
-        bottoms.append(bot_row)
-    return tops, bottoms
-
-
-def tab_grid(tree, side, z0, z1, step=1.5, low=False):
-    """Top and bottom points of the front (side +1) or rear (-1) tab. Its ends are cut at
-    constant x, as the reference's are (x +-40.9 top and bottom)."""
-    nx, nz = int(TAB_W / step), max(1, int((z1 - z0) / step))
-    tops, bottoms = [], []
-    look = Vector((0, side, 0))
-    for i in range(nz + 1):
-        z = z0 + (z1 - z0) * i / nz
-        top_row, bot_row = [], []
-        for j in range(nx + 1):
-            x = TAB_W * (j / nx - 0.5)
-            q, qn = project(tree, Vector((x, AXIS_Y + side * 60.0, z)), look, reach=150.0)
-            if low:
-                top_row.append(q + qn * TAB_T)
-                bot_row.append(q - qn * 1.2)
-                continue
-            v = min(z - z0, z1 - z) / ((z1 - z0) / 2)
-            bays = [-TAB_W / 2] + list(TAB_TACKS) + [TAB_W / 2]
-            bay = max(b for b in bays[:-1] if b <= x + 1e-6)
-            nxt = bays[bays.index(bay) + 1]
-            u = (x - bay) / (nxt - bay)
-            bow = TAB_BOW * math.sin(math.pi * min(max(v, 0), 1) / 2) * math.sin(math.pi * u) ** 0.5
-            edge = _edge(min(TAB_W / 2 - abs(x), z - z0, z1 - z), 1.4)
-            top_row.append(q + qn * max((TAB_T + bow) * edge, 0.25))
-            bot_row.append(q - qn * 0.3)
-        tops.append(top_row)
-        bottoms.append(bot_row)
-    return tops, bottoms
-
-
 def _finish(obj, smooth=True):
     """Smooth shading; closed parts get their normals turned out, open strips lose stray verts."""
     bm = bmesh.new()
@@ -525,26 +397,6 @@ def _finish(obj, smooth=True):
     for poly in obj.data.polygons:
         poly.use_smooth = smooth
     return obj
-
-
-def bands(name, tree, mat=None, low=False):
-    bm = bmesh.new()
-    tops, bottoms = band_grid(tree, step=13.0, across=2, low=True) if low else band_grid(tree)
-    for mirror in (False, True):
-        slab(bm, tops, bottoms, mirror=mirror, closed=not low)
-    if not low:
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return _finish(kc._link(name, bm, mat))
-
-
-def tabs(name, tree, mat=None, low=False):
-    bm = bmesh.new()
-    for side, z0, z1 in TABS.values():
-        tops, bottoms = tab_grid(tree, side, z0, z1, step=10.0, low=True) if low else tab_grid(tree, side, z0, z1)
-        slab(bm, tops, bottoms, closed=not low)
-    if not low:
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return _finish(kc._link(name, bm, mat))
 
 
 # Low skin UV: the outer face is cut into four petals along the meridians at 45, 135, 225 and
@@ -738,18 +590,31 @@ def section(c, a, n, w, t, shape):
             for k in range(shape)]
 
 
-def sweep(bm, frames, shape="rect", closed=False, mirror=False):
+def sweep(bm, frames, shape="rect", closed=False, mirror=False, weave=False):
     """A tube through frames (centre, across, normal, width, thickness), study mm; capped
-    unless closed."""
+    unless closed. weave (high webbing): a UV layer "weave" in metres, u round the section,
+    v along the path, so the webbing's twill runs along and across the strap."""
     sign = -1.0 if mirror else 1.0
     rings = [[bm.verts.new(P(sign * q.x, q.y, q.z)) for q in section(*f, shape)] for f in frames]
     k = len(rings[0])
     pairs = list(zip(rings, rings[1:])) + ([(rings[-1], rings[0])] if closed else [])
-    made = []
+    uv = (bm.loops.layers.uv.get("weave") or bm.loops.layers.uv.new("weave")) if weave else None
+    corners = [c.co for c in rings[0]]
+    around = [0.0]
+    for i in range(k):
+        around.append(around[-1] + (corners[(i + 1) % k] - corners[i]).length)
+    along = [0.0]
     for r0, r1 in pairs:
+        along.append(along[-1] + (sum((v.co for v in r1), Vector()) - sum((v.co for v in r0), Vector())).length / k)
+    made = []
+    for row, (r0, r1) in enumerate(pairs):
         for i in range(k):
             j = (i + 1) % k
-            made.append(bm.faces.new((r0[i], r0[j], r1[j], r1[i])))
+            face = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+            made.append(face)
+            if uv:
+                for loop, (a, b) in zip(face.loops, ((i, row), (i + 1, row), (i + 1, row + 1), (i, row + 1))):
+                    loop[uv].uv = (around[a], along[b])
     if not closed:
         made.append(bm.faces.new(list(reversed(rings[0]))))
         made.append(bm.faces.new(rings[-1]))
@@ -817,7 +682,7 @@ def crown_frames(count):
 
 def crown_obj(name, detail, mat):
     bm = bmesh.new()
-    sweep(bm, crown_frames(72 if detail == "high" else 16), closed=True)
+    sweep(bm, crown_frames(72 if detail == "high" else 16), closed=True, weave=detail == "high")
     return _finish(kc._link(name, bm, mat))
 
 
@@ -879,7 +744,7 @@ def suspension(band, tree, detail, m):
     bm = bmesh.new()
     for phi in SLING_PHI:
         for p in (phi, 360.0 - phi):
-            sweep(bm, sling_frames(band, p, detail))
+            sweep(bm, sling_frames(band, p, detail), weave=hi)
     parts.append(_finish(kc._link("pasgt_sling_" + detail, bm, m and m["web"])))
     bm = bmesh.new()
     spacers(bm, band, tree)
@@ -1000,11 +865,11 @@ def chinstrap(band, detail, m):
     hi = detail == "high"
     step = 2.0 if hi else None
     bm = bmesh.new()
-    sweep(bm, webbing(chin_points(band), step, WEB_W, WEB_T))
+    sweep(bm, webbing(chin_points(band), step, WEB_W, WEB_T), weave=hi)
     parts = [_finish(kc._link("pasgt_chinstrap_" + detail, bm, m and m["web"]))]
     bm = bmesh.new()
     for mirror in (False, True):
-        sweep(bm, webbing(nape_points(band, mirror), step, WEB_W, WEB_T))
+        sweep(bm, webbing(nape_points(band, mirror), step, WEB_W, WEB_T), weave=hi)
     parts.append(_finish(kc._link("pasgt_nape_straps_" + detail, bm, m and m["web"])))
     bm = bmesh.new()
     sweep(bm, cup_frames(detail))
@@ -1026,33 +891,245 @@ def soften(objects, width, segments=2):
 
 # ---------------------------------------------------------------- materials, finishes
 
-def cover_od(cover):
-    """Plain olive drab cover (the owner's operative kit)."""
+# The surface is the shipping operative helmet's (tango-down
+# blender/tools/character/kit/build_helmet_pasgt.py, paint() for the 'od' finish, packed into
+# tango-down-assets/characters/kit/helmet_pasgt.blend as helmet_pasgt.od): a 1K atlas painted
+# in numpy at 0.8 mm a pixel. Its recipe is ported here to shader nodes in object space (metres),
+# each size its pixel count x 0.8 mm, so the bake draws it onto this helmet's own UVs instead of
+# stretching the old atlas:
+# - pebbled grain: cellular bumps, exp(-(d / 0.55)^2) x a random 0.6..1 per cell, cells of
+#   3.2 mm plus 0.45 of a 1.6 mm set;
+# - a 34 mm mottle (tone +-5%, roughness +-1.5%) and a 26 mm swell (height only);
+# - faint scuffs: short strokes round the helmet, 3 to 13 mm long, low on the shell, lighter
+#   (towards linear 0.075, 0.075, 0.050 over its 0.024, 0.026, 0.011 paint at 0.35, kept as that
+#   ratio to the base so a lighter OD still shows them) and a little glossier;
+# - roughness 0.84 + 0.08 (grain - 0.4) + 0.03 (mottle - 0.5) - 0.10 scuff;
+# - height 0.8 grain + 0.5 swell - 0.3 scuff, at its normal strength 0.42 a 0.8 mm pixel;
+# - webbing a shade off the cover (old OD_WEB / OD_PAINT), roughness 0.88; black hardware at
+#   roughness 0.42.
+# Since then (owner, 9 Dec): the cover reads as cloth, a ripstop weave over that shell surface
+# (cover_cloth: grain at half strength; scuffs at 0.45, longer and several times as many), and the
+# webbing is a herringbone twill along the strap (old_webbing).
+OLD_PX = 0.0008                     # metres per pixel of the old atlas
+OLD_BUMP = 0.42 * OLD_PX            # its normal strength as a Bump distance
+OLD_SCUFF = (0.075 / 0.024, 0.075 / 0.026, 0.050 / 0.011)   # linear, over the old paint (a tint)
+SCUFF_MIX = 0.45                    # the old 0.35, raised: scuffs plain to see on the cover
+OLD_WEB_TINT = (0.026 / 0.024, 0.027 / 0.026, 0.013 / 0.011)
+
+
+def _object_coords(nt):
+    return nt.nodes.new("ShaderNodeTexCoord").outputs["Object"]
+
+
+def _noise(nt, vec, size, detail, seed):
+    node = nt.nodes.new("ShaderNodeTexNoise")
+    node.noise_dimensions = "4D"
+    node.inputs["W"].default_value = seed
+    node.inputs["Scale"].default_value = 1.0 / size
+    node.inputs["Detail"].default_value = detail
+    nt.links.new(vec, node.inputs["Vector"])
+    return node.outputs["Fac"]
+
+
+def _voronoi(nt, vec, scale, seed, dims="4D"):
+    node = nt.nodes.new("ShaderNodeTexVoronoi")
+    node.voronoi_dimensions = dims
+    if dims == "4D":
+        node.inputs["W"].default_value = seed
+    node.inputs["Scale"].default_value = scale
+    nt.links.new(vec, node.inputs["Vector"])
+    rgb = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(node.outputs["Color"], rgb.inputs["Color"])
+    return node.outputs["Distance"], rgb.outputs
+
+
+def _pebbles(nt, vec, cell, seed):
+    """The old pebbles(): round bumps, one per jittered cell, each its own height."""
+    m = kc._math
+    dist, rgb = _voronoi(nt, vec, 1.0 / cell, seed)
+    d = m(nt, "DIVIDE", dist, 0.55)
+    bump = m(nt, "EXPONENT", m(nt, "MULTIPLY", m(nt, "MULTIPLY", d, d), -1.0))
+    return m(nt, "MULTIPLY", bump, m(nt, "MULTIPLY_ADD", rgb[0], 0.4, 0.6))
+
+
+def _scuffs(nt, vec, seed):
+    """The old strokes(): sparse thin horizontal streaks, only below the crown."""
+    m = kc._math
+    stretch = nt.nodes.new("ShaderNodeVectorMath")
+    stretch.operation = "MULTIPLY"
+    stretch.inputs[1].default_value = (1 / 0.070, 1 / 0.070, 1 / 0.008)
+    nt.links.new(vec, stretch.inputs[0])
+    shift = nt.nodes.new("ShaderNodeVectorMath")
+    shift.operation = "ADD"
+    shift.inputs[1].default_value = (seed * 7.1, seed * 3.3, 0.0)
+    nt.links.new(stretch.outputs["Vector"], shift.inputs[0])
+    # 3D, not 4D: a fourth jitter axis would hide most strokes from the surface
+    dist, rgb = _voronoi(nt, shift.outputs["Vector"], 1.0, seed, dims="3D")
+    core = nt.nodes.new("ShaderNodeMapRange")
+    core.inputs["From Min"].default_value = 0.13
+    core.inputs["From Max"].default_value = 0.03
+    nt.links.new(dist, core.inputs["Value"])
+    # (a surface cuts a cell's stroke only about a quarter of the time, so most cells carry one)
+    gate = m(nt, "GREATER_THAN", rgb[0], 0.15)
+    strength = m(nt, "MULTIPLY_ADD", rgb[1], 0.6, 0.4)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(vec, sep.inputs["Vector"])
+    low = nt.nodes.new("ShaderNodeMapRange")
+    low.inputs["From Min"].default_value = 0.04
+    low.inputs["From Max"].default_value = -0.02
+    nt.links.new(sep.outputs["Z"], low.inputs["Value"])
+    return m(nt, "MULTIPLY", m(nt, "MULTIPLY", core.outputs["Result"], gate),
+             m(nt, "MULTIPLY", strength, low.outputs["Result"]))
+
+
+def _height(mat, height, distance):
+    nt, shader = mat.node_tree, kc._principled(mat)
+    node = nt.nodes.new("ShaderNodeBump")
+    node.inputs["Distance"].default_value = distance
+    nt.links.new(height, node.inputs["Height"])
+    nt.links.new(node.outputs["Normal"], shader.inputs["Normal"])
+
+
+def _ridge(nt, t, pitch, half, soft):
+    """1 on lines every pitch along t (half wide), falling to 0 over soft."""
+    m = kc._math
+    d = m(nt, "MULTIPLY", m(nt, "ABSOLUTE", m(nt, "SUBTRACT", m(nt, "FRACT", m(nt, "MULTIPLY_ADD", t, 1.0 / pitch, 0.5)), 0.5)), pitch)
+    node = nt.nodes.new("ShaderNodeMapRange")
+    node.interpolation_type = "SMOOTHSTEP"
+    node.inputs["From Min"].default_value = half + soft
+    node.inputs["From Max"].default_value = half
+    nt.links.new(d, node.inputs["Value"])
+    return node.outputs["Result"]
+
+
+def _panel_coords(nt, vec):
+    """Cloth coordinates (metres) of the cover's panels: the centre panel between the seams wraps
+    round the X axis, the side panels round the Y axis, switching under the seam cords
+    (|x| = seam_x(y)), so the weave runs as the panels are cut."""
+    m = kc._math
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(vec, sep.inputs["Vector"])
+    x, y, z = sep.outputs
+    r = 0.11
+    yc = m(nt, "SUBTRACT", y, AXIS_Y * MM)
+    centre_v = m(nt, "MULTIPLY", m(nt, "ARCTAN2", yc, z), r)
+    side_v = m(nt, "MULTIPLY", m(nt, "ARCTAN2", x, z), r)
+    q = m(nt, "DIVIDE", yc, 0.115)
+    q2 = m(nt, "MULTIPLY", q, q)
+    seam = m(nt, "MULTIPLY_ADD", m(nt, "MULTIPLY", q2, q2), -SEAM_PINCH * MM, SEAM_X * MM)
+    side = m(nt, "GREATER_THAN", m(nt, "ABSOLUTE", x), seam)
+    _, u = kc._mix(nt, "FLOAT", side, x, y)
+    _, v = kc._mix(nt, "FLOAT", side, centre_v, side_v)
+    return u, v
+
+
+# The cover's cloth: a plain weave of WEAVE pitch (threads crossing, sin x sin) in a ripstop grid of
+# raised double threads every RIPSTOP; 1.5 mm is five texels at the cover's 3.37 px/mm (a real
+# cover's 0.5 mm canvas would only ring as moire), the grid is helmet-cover ripstop scale.
+WEAVE, RIPSTOP = 0.0015, 0.006
+
+
+def cover_cloth(mat, seed=41.0):
+    """The cover as cloth (ripstop weave) over the old helmet's shell: its grain and swell show
+    through faintly, and its scuffs (rubbed, lighter, glossier cloth) stay plain to see."""
+    nt, shader, m = mat.node_tree, kc._principled(mat), kc._math
+    vec = _object_coords(nt)
+    u, v = _panel_coords(nt, vec)
+    w = 2 * math.pi / WEAVE
+    plain = m(nt, "MULTIPLY_ADD", m(nt, "MULTIPLY", m(nt, "SINE", m(nt, "MULTIPLY", u, w)),
+                                    m(nt, "SINE", m(nt, "MULTIPLY", v, w))), 0.5, 0.5)
+    rip = m(nt, "MAXIMUM", _ridge(nt, u, RIPSTOP, 0.00025, 0.0002), _ridge(nt, v, RIPSTOP, 0.00025, 0.0002))
+    grain = m(nt, "MULTIPLY_ADD", _pebbles(nt, vec, 2 * OLD_PX, seed + 5), 0.45,
+              _pebbles(nt, vec, 4 * OLD_PX, seed))
+    mottle = _noise(nt, vec, 1024 / 24 * OLD_PX, 3.0, seed + 1)
+    swell = _noise(nt, vec, 32 * OLD_PX, 1.0, seed + 6)
+    scuff = _scuffs(nt, vec, seed + 3)
+
+    # old tone 1 + 0.10 (mottle - 0.5), the grain's share halved under cloth; threads +-4%,
+    # ripstop threads 2.5% lighter
+    tone = m(nt, "MULTIPLY_ADD", grain, -0.03, m(nt, "MULTIPLY_ADD", mottle, 0.10, 0.962))
+    tone = m(nt, "MULTIPLY", tone, m(nt, "MULTIPLY_ADD", plain, 0.08, 0.96))
+    tone = m(nt, "MULTIPLY", tone, m(nt, "MULTIPLY_ADD", rip, 0.025, 1.0))
+    grey = nt.nodes.new("ShaderNodeCombineColor")
+    for channel in ("Red", "Green", "Blue"):
+        nt.links.new(tone, grey.inputs[channel])
+    toned, out = kc._mix(nt, "RGBA", 1.0, kc._current(shader, "Base Color"), grey.outputs["Color"])
+    toned.blend_type = "MULTIPLY"
+    base = tuple(shader.inputs["Base Color"].default_value)[:3]
+    worn = tuple(min(1.0, b * t) for b, t in zip(base, OLD_SCUFF)) + (1.0,)
+    _, out = kc._mix(nt, "RGBA", m(nt, "MULTIPLY", scuff, SCUFF_MIX), out, worn)
+    nt.links.new(out, shader.inputs["Base Color"])
+
+    rough = m(nt, "ADD", m(nt, "MULTIPLY_ADD", grain, 0.04, 0.86 - 0.016),
+              m(nt, "MULTIPLY_ADD", mottle, 0.03, -0.015))
+    rough = m(nt, "MULTIPLY_ADD", plain, 0.04, rough)
+    nt.links.new(m(nt, "MULTIPLY_ADD", scuff, -0.14, rough, clamp=True), shader.inputs["Roughness"])
+
+    shell = m(nt, "MULTIPLY_ADD", grain, 0.35, m(nt, "MULTIPLY", swell, 0.5))
+    cloth = m(nt, "MULTIPLY_ADD", rip, 0.22, m(nt, "MULTIPLY", plain, 0.22))
+    height = m(nt, "MULTIPLY_ADD", scuff, -0.4, m(nt, "ADD", shell, cloth))
+    _height(mat, height, OLD_BUMP)
+    return mat
+
+
+# Webbing: a herringbone twill, its diagonal ribs TWILL apart along the strap, reversing every
+# HERRING across it, on the high straps' "weave" UVs (metres; see sweep()).
+TWILL, HERRING = 0.0018, 0.004
+
+
+def old_webbing(mat, seed=2.0):
+    """Woven webbing, colour x (0.85 + 0.3 rib), roughness 0.86..0.90 (the old webbing's 0.88)."""
+    nt, shader, m = mat.node_tree, kc._principled(mat), kc._math
+    node = nt.nodes.new("ShaderNodeUVMap")
+    node.uv_map = "weave"
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(node.outputs["UV"], sep.inputs["Vector"])
+    across, along = sep.outputs[0], sep.outputs[1]
+    flip = m(nt, "MULTIPLY_ADD", m(nt, "FLOORED_MODULO", m(nt, "FLOOR", m(nt, "DIVIDE", across, HERRING)), 2.0), 2.0, -1.0)
+    phase = m(nt, "MULTIPLY_ADD", m(nt, "MULTIPLY", across, flip), 1.0, along)
+    rib = m(nt, "MULTIPLY_ADD", m(nt, "SINE", m(nt, "MULTIPLY", phase, 2 * math.pi / TWILL)), 0.5, 0.5)
+    tone = m(nt, "MULTIPLY_ADD", rib, 0.3, 0.85)
+    grey = nt.nodes.new("ShaderNodeCombineColor")
+    for channel in ("Red", "Green", "Blue"):
+        nt.links.new(tone, grey.inputs[channel])
+    mix, out = kc._mix(nt, "RGBA", 1.0, kc._current(shader, "Base Color"), grey.outputs["Color"])
+    mix.blend_type = "MULTIPLY"
+    nt.links.new(out, shader.inputs["Base Color"])
+    nt.links.new(m(nt, "MULTIPLY_ADD", rib, 0.04, 0.86), shader.inputs["Roughness"])
+    _height(mat, m(nt, "MULTIPLY_ADD", _noise(nt, _object_coords(nt), 0.0016, 2.0, seed), 0.15,
+                   m(nt, "MULTIPLY", rib, 0.6)), OLD_BUMP)
+    return mat
+
+
+def cover_od(cover, colour="#4a4b36"):
+    """Plain olive drab cloth cover (the owner's operative kit) over the old helmet's shell."""
     shader = kc._principled(cover)
-    shader.inputs["Base Color"].default_value = kc.hex_colour("#4a4b36") + (1.0,)
-    kc.variation(cover, scale=0.03, colour=0.18, roughness=0.06)
-    return cover
+    shader.inputs["Base Color"].default_value = kc.hex_colour(colour) + (1.0,)
+    return cover_cloth(cover)
+
+
+def cover_od_old(cover):
+    """The same in the old helmet's own olive drab, #2b2d1b (darkened for the game's light)."""
+    return cover_od(cover, "#2b2d1b")
 
 
 # --finish picks the cover's print. Only plain OD for now; a camouflage cover is one more entry
 # here: a function painting the cover material's base colour (a pattern in object space).
-FINISHES = {"od": cover_od}
+FINISHES = {"od": cover_od, "od_old": cover_od_old}
 
 
 def materials(finish="od"):
     cover = kc.pbr("pasgt_cover", kc.hex_colour("#4a4b36"), 0.0, 0.88)
     FINISHES[finish](cover)
-    # The weave (about 0.5 mm) is below a still's pixel and rings as moire; it goes in the bake.
-    kc.bump(cover, kind="noise", pitch=0.004, depth=0.0003)
-    web = kc.pbr("pasgt_webbing", kc.hex_colour("#464731"), 0.0, 0.85)
-    kc.variation(web, scale=0.015, colour=0.12, roughness=0.05, seed=2.0)
-    kc.bump(web, kind="noise", pitch=0.0015, depth=0.0002)
+    paint = tuple(kc._principled(cover).inputs["Base Color"].default_value)[:3]
+    web = kc.pbr("pasgt_webbing", tuple(c * t for c, t in zip(paint, OLD_WEB_TINT)), 0.0, 0.88)
+    old_webbing(web)
     band = kc.pbr("pasgt_headband", kc.hex_colour("#33342a"), 0.0, 0.75)
     kc.variation(band, scale=0.02, colour=0.1, roughness=0.08, seed=5.0)
     cup = kc.pbr("pasgt_chin_cup", kc.hex_colour("#3d3e2c"), 0.0, 0.8)
     kc.variation(cup, scale=0.02, colour=0.1, roughness=0.05, seed=7.0)
-    metal = kc.pbr("pasgt_hardware", kc.hex_colour("#1c1c1a"), 0.0, 0.62)
-    kc.variation(metal, scale=0.01, colour=0.08, roughness=0.06, seed=3.0)
+    metal = kc.pbr("pasgt_hardware", kc.hex_colour("#1c1c1a"), 0.0, 0.42)
+    kc.variation(metal, scale=0.01, colour=0.08, roughness=0.04, seed=3.0)
     return {"cover": cover, "web": web, "band": band, "cup": cup, "metal": metal}
 
 
@@ -1064,8 +1141,6 @@ def build_high(m):
     tree = surface_tree(shell)
     band = Headband(tree)
     cover = [shell, seams("pasgt_cover_seams_high", m["cover"]),
-             bands("pasgt_cover_bands_high", tree, m["cover"]),
-             tabs("pasgt_cover_tabs_high", tree, m["cover"]),
              cover_rivets(tree, band, m["cover"])]
     susp = suspension(band, tree, "high", m)
     soften([o for o in susp if not o.name.startswith("pasgt_rivet_heads")], 1.2)
@@ -1075,14 +1150,13 @@ def build_high(m):
 
 
 def build_low(tree, band):
-    shell = [skin("pasgt_shell_low", "low"), bands("pasgt_cover_bands_low", tree, low=True),
-             tabs("pasgt_cover_tabs_low", tree, low=True)]
+    shell = [skin("pasgt_shell_low", "low")]
     return {"shell": shell, "suspension": suspension(band, tree, "low", None),
             "chinstrap": chinstrap(band, "low", None)}
 
 
 # Texel density by part, percent of the outer cover's (the inside of the shell is set in skin()).
-DENSITY = {"pasgt_cover_bands_low": 100, "pasgt_cover_tabs_low": 100, "pasgt_headband_low": 55,
+DENSITY = {"pasgt_headband_low": 55,
            "pasgt_crown_pad_low": 45, "pasgt_sling_low": 45, "pasgt_rivet_spacers_low": 25,
            "pasgt_chinstrap_low": 80, "pasgt_nape_straps_low": 70, "pasgt_chin_cup_low": 80,
            "pasgt_hardware_low": 70}
