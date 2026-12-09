@@ -1,6 +1,6 @@
 # Agent guide
 
-The Armoury generates Blender assets from Python. Start with [README.md](README.md) for setup, project layout and build conventions. Run commands from the repository root.
+Tango Down Armoury generates combat gear for Blender from Python: guns, equipment, armour and other kit. Start with [README.md](README.md) for setup, project layout and build conventions. Run commands from the repository root.
 
 ## Choose the relevant guide
 

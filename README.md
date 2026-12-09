@@ -1,8 +1,9 @@
-# The Armoury
+# Tango Down Armoury
 
-Tooling, skills and blueprints to generate 3D models of iconic guns in Blender.
+Tooling, skills and blueprints to generate 3D models of combat gear in Blender: guns, equipment,
+armour and the rest of what an operative carries.
 
-This project is used by the game Tango Down for generating guns, but its open sourced and easily adaptable for other games.
+This project is used by the game Tango Down for generating its guns and gear, but it is open sourced and easily adaptable for other games.
 
 ![M4 Carbine render](weapons/rifles/m16_family/screenshot.png)
 ![AKM Screenshot render](weapons/rifles/ak_family/screenshot.png)
@@ -18,17 +19,18 @@ This project is used by the game Tango Down for generating guns, but its open so
 
 ## Easy setup prompt 🤖
 
-> This is a repo that contains skills, blueprints and other tools for making guns and other military equipment in Blender.  
-> Clone the repository here https://github.com/tangodowngame/the-armoury  
+> This is a repo that contains skills, blueprints and other tools for making guns, equipment, armour and other combat gear in Blender.  
+> Clone the repository here https://github.com/tangodowngame/tango-down-armoury  
 > Install the skills for your harness so I can use them  
 > Setup and generate the weapons using the tooling provided in the repo  
 > Show me the AKM generated model in a Blender live preview
 
 ## Structure
 
-If you wish to add more weapons to this repo please follow the structure. 
+If you wish to add more guns or gear to this repo please follow the structure. 
 
-If the weapon you are adding doesn't fit a subcategory, then add a new weapon category e.g. "lmg"
+If what you are adding doesn't fit a subcategory, then add a new category: e.g. "lmg" under `weapons/`, or
+"armour" under `equipment/` for vests, helmets and plates.
 
 Each folder should have a `build.py` and any references modules it uses for components.  
 Textures should live inside that folder and ideally a screenshot of a recent render should be added.
@@ -67,8 +69,8 @@ As mentioned before make sure you have:
 ## Running
 
 ```bash
-git clone https://github.com/tangodowngame/the-armoury/
-cd the-armoury/
+git clone https://github.com/tangodowngame/tango-down-armoury/
+cd tango-down-armoury/
 ```
 
 ```bash
