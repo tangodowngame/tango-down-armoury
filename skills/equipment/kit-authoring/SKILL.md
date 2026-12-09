@@ -106,5 +106,20 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
 - **Recolouring by tint.** Keeping a part's old black brightness and adding a hue leaves it
   reading black. Give the base cloth the new colour's own value; shade binding a step darker
   and stitching a step lighter.
+- **One item, two mounts, two sockets.** The goggles are worn on the face and pushed up on a
+  helmet. Moving `socket.head` 17 mm to fit the operative's face also moved them on the helmet,
+  under its brim. Give each mount its own socket (`socket.head` on the face, `socket.mount`
+  mating the helmet's `socket.goggles`) and check both poses after any change to either.
+- **Straps that change shape per mount are shape keys.** The goggles strap has a basis (face,
+  no helmet), `on_helmet` and `face_over_helmet`, exported as glTF morph targets on the same
+  topology, so the logo UVs hold. The game sets one to 1. Build them against the real helmet
+  glb with a BVH and report the minimum and maximum gap to the shell.
+- **Camouflage comes from the game's library, never invented.** Patterns and colours are in
+  `tango-down-assets/materials/camo.yaml` with the code in `tango-down/blender/tools/materials/camo.py`;
+  sample them by 3D position so shapes run across texture seams. The colours are albedo for the
+  game's light (OD is `#2b2d1b`), so a plain colour picked by eye reads too bright beside them.
+  A pattern drawn from memory came out German rather than US M81.
+- **glb images are JPEG 95.** `kc.export_glb` sets `export_image_quality` (the older
+  `export_jpeg_quality` is ignored). jMonkeyEngine 3.7 reads only PNG and JPEG inside a glb.
 - **Read the stills, trust nothing else.** Every defect the reviews caught was visible in a
   still the builder had already rendered.

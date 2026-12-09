@@ -16,10 +16,24 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 KIT_DIR = outdir.equipment_dir()
 ITEM_DIR = None
 OUT_DIR = os.path.join(ROOT, "out", "equipment")
+CATEGORIES = {"equipment": outdir.equipment_dir, "armour": outdir.armour_dir}
+# Images embedded in an exported glb. jMonkeyEngine 3.7 reads PNG and JPEG inside a glb (no
+# WebP or KTX2), and JPEG at 95 takes the helmet from 11.3 MB to about 1.4 MB. Memory on the
+# graphics card is the same either way: both are unpacked to RGBA on load.
+GLB_IMAGE_FORMAT = "JPEG"
+GLB_IMAGE_QUALITY = 95
 QA_SCRIPTS = (os.environ.get("BLENDER_ASSET_QA")
               or os.path.join(ROOT, "skills", "qa", "blender-asset-qa", "scripts"))
 
 GAME_TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+
+
+def category(name):
+    """Send this build's .blend, .glb and iteration stills to a category's folders:
+    "equipment" (the default) or "armour". Call it before building anything."""
+    global KIT_DIR, OUT_DIR
+    KIT_DIR = CATEGORIES[name]()
+    OUT_DIR = os.path.join(ROOT, "out", name)
 
 
 def game(x, y, z):
@@ -651,7 +665,9 @@ def export_glb(name, objects, origin=None):
             o.select_set(True)
         bpy.ops.export_scene.gltf(
             filepath=path, export_format="GLB", use_selection=True, export_apply=True,
-            export_yup=True, export_image_format="AUTO", export_materials="EXPORT",
+            export_yup=True, export_image_format=GLB_IMAGE_FORMAT,
+            export_image_quality=GLB_IMAGE_QUALITY, export_jpeg_quality=GLB_IMAGE_QUALITY,
+            export_materials="EXPORT",
             export_extras=True, export_cameras=False, export_lights=False,
             export_animations=False)
     finally:

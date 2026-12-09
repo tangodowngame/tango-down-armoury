@@ -13,11 +13,13 @@ editing any script. Precedence, highest first:
 Layouts:
 
 ``armoury``
-    masters in ``<root>/masters``, equipment in ``<root>/equipment``, baked
-    textures beside each weapon's source (the repository's tracked folders).
+    masters in ``<root>/masters``, equipment in ``<root>/equipment``, armour in
+    ``<root>/armour``, baked textures beside each weapon's source (the
+    repository's tracked folders).
 
 ``tango-down-assets``
-    masters in ``<root>/weapons``, equipment in ``<root>/equipment/kit``, baked
+    masters in ``<root>/weapons``, equipment in ``<root>/equipment/kit``, armour
+    in ``<root>/equipment/armour``, baked
     textures in ``<root>/weapons/textures/<key>``, which is where the masters
     there resolve their images (``//textures/<key>/...``).
 
@@ -81,6 +83,13 @@ def equipment_dir(**kw):
         else os.path.join(base, "equipment")
 
 
+def armour_dir(**kw):
+    """Helmets, vests and plates: worn kit, kept apart from the hand-held equipment."""
+    base, layout = settings(**kw)
+    return os.path.join(base, "equipment", "armour") if layout == "tango-down-assets" \
+        else os.path.join(base, "armour")
+
+
 def master(filename, **kw):
     return os.path.join(masters_dir(**kw), filename)
 
@@ -97,4 +106,5 @@ def textures(default, key, **kw):
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "root"
     print({"root": lambda: settings()[0], "layout": lambda: settings()[1],
-           "masters": masters_dir, "equipment": equipment_dir}[what]())
+           "masters": masters_dir, "equipment": equipment_dir,
+           "armour": armour_dir}[what]())

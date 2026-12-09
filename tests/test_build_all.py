@@ -17,7 +17,7 @@ class BuildAllPathsTest(unittest.TestCase):
             (repo / "tools").mkdir()
             shutil.copy(ROOT / "tools/build_all.sh", repo / "tools/build_all.sh")
             (repo / "tools/screenshot.py").symlink_to(ROOT / "tools/screenshot.py")
-            for directory in ("weapons", "equipment", "lib"):
+            for directory in ("weapons", "equipment", "armour", "lib"):
                 (repo / directory).symlink_to(ROOT / directory, target_is_directory=True)
 
             calls = repo / "calls.jsonl"
@@ -52,6 +52,7 @@ class BuildAllPathsTest(unittest.TestCase):
         self.assertIn("weapons/rifles/m16_family/build.py", scripts)
         for name in ("frag_nato", "frag_warsaw", "flashbang", "smoke_nato"):
             self.assertIn(f"weapons/grenades/{name}/build.py", scripts)
+        self.assertIn("armour/helmets/pasgt/build.py", scripts)
         self.assertEqual(scripts.count("tools/screenshot.py"), len(scripts) // 2)
 
     def test_selected_assets_keep_the_existing_selector_and_bake_flags(self):
@@ -77,6 +78,16 @@ class BuildAllPathsTest(unittest.TestCase):
             self.assertEqual(weapon[weapon.index("--out") + 1], f"{assets}/weapons/m4_master.blend")
             self.assertEqual(commands[1][1], f"{assets}/weapons/m4_master.blend")
             self.assertIn(f"{assets}/equipment/kit/frag_nato.glb", commands[3])
+
+    def test_armour_builds_and_lands_in_its_own_folder(self):
+        with tempfile.TemporaryDirectory() as out:
+            result, logs, commands = self.run_build("--out-dir", out, "--layout", "armoury",
+                                                    "pasgt_helmet")
+            self.assertEqual(result.returncode, 0, result.stdout + logs)
+            build, shot = commands
+            self.assertEqual(build[build.index("--python") + 1], "armour/helmets/pasgt/build.py")
+            self.assertIn("--bake", build)
+            self.assertIn(f"{out}/armour/pasgt_helmet.glb", shot)
 
     def test_steyr_aug_and_smoke_pouch_are_baked_and_the_pouch_follows_its_smoke(self):
         result, logs, commands = self.run_build("pouch_smoke", "smoke_nato", "steyr_aug")

@@ -12,6 +12,9 @@ to the others.
   and checking a build's outline against them (`tools/refmeasure.py`).
 - `equipment/kit-authoring/`: building a grenade, gadget, pouch or optic on
   `lib/kit_common.py`, high source baked onto a mid-poly mesh.
+- `armour/model-study/`: measuring a licensed reference model (FBX, glb, OBJ) into numbers a
+  build can use, and comparing each build with it (`tools/modelstudy.py`). Helmets and
+  other armour are then built as kit (`equipment/kit-authoring`).
 - `qa/blender-asset-qa/`: the mesh QA the baked equipment builds run (`scripts/qa_check.py`)
   and the review sheets.
 

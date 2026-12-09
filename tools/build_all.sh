@@ -15,8 +15,9 @@ while [ $# -gt 0 ]; do
 done
 MASTERS=$(python3 lib/outdir.py masters) || exit 1
 EQUIPMENT_DIR=$(python3 lib/outdir.py equipment) || exit 1
+ARMOUR_DIR=$(python3 lib/outdir.py armour) || exit 1
 OUT=$REPO/out
-mkdir -p "$MASTERS" "$OUT/logs" "$EQUIPMENT_DIR"
+mkdir -p "$MASTERS" "$OUT/logs" "$EQUIPMENT_DIR" "$ARMOUR_DIR"
 
 WEAPONS=$(cat <<'EOF'
 magazines|weapons/magazines|--preview MASTERS/magazines.blend|magazines.blend|row
@@ -50,6 +51,10 @@ breaching_charge|equipment/devices/breaching_charge|breaching_charge.glb|build.p
 door_camera|equipment/devices/door_camera|camera.glb|build.py
 EOF
 )
+ARMOUR=$(cat <<'EOF'
+pasgt_helmet|armour/helmets/pasgt|pasgt_helmet.glb|build.py
+EOF
+)
 
 selected() {
   local name=$1; shift
@@ -72,20 +77,27 @@ while IFS='|' read -r name folder args master view; do
   fi
 done <<< "$WEAPONS"
 
-while IFS='|' read -r name folder glb script; do
-  selected "$name" "$@" || continue
-  log=$OUT/logs/$name.log
-  echo "== $name: building"
-  extra=""
-  grep -q 'kit_common' "$folder/$script" && extra="-- --tag repo --bake"
-  if "$BLENDER" -b --factory-startup --python "$folder/$script" $extra > "$log" 2>&1 \
-     && "$BLENDER" -b --factory-startup --python tools/screenshot.py \
-          -- --glb "$EQUIPMENT_DIR/$glb" --out "$REPO/$folder/screenshot.png" --view kit >> "$log" 2>&1; then
-    echo "   ok: $folder/screenshot.png"
-  else
-    echo "   FAILED: see $log"; failed+=("$name")
-  fi
-done <<< "$EQUIPMENT"
+# build_kit DIR NAME...: the equipment and armour entries on stdin, their glbs written to DIR.
+build_kit() {
+  local dir=$1; shift
+  while IFS='|' read -r name folder glb script; do
+    selected "$name" "$@" || continue
+    log=$OUT/logs/$name.log
+    echo "== $name: building"
+    extra=""
+    grep -q 'kit_common' "$folder/$script" && extra="-- --tag repo --bake"
+    if "$BLENDER" -b --factory-startup --python "$folder/$script" $extra > "$log" 2>&1 \
+       && "$BLENDER" -b --factory-startup --python tools/screenshot.py \
+            -- --glb "$dir/$glb" --out "$REPO/$folder/screenshot.png" --view kit >> "$log" 2>&1; then
+      echo "   ok: $folder/screenshot.png"
+    else
+      echo "   FAILED: see $log"; failed+=("$name")
+    fi
+  done
+}
+
+build_kit "$EQUIPMENT_DIR" "$@" <<< "$EQUIPMENT"
+build_kit "$ARMOUR_DIR" "$@" <<< "$ARMOUR"
 
 if [ ${#failed[@]} -gt 0 ]; then
   echo "failed: ${failed[*]}"
