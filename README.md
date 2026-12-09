@@ -42,17 +42,17 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options, AUG)
   pistols/             glock_17, hk_usp, makarov_pm
   smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              m16_family, ak_family (AKM, AK-74, AKS-74U), fn_fal
+  rifles/              m16_family, ak_family (AKM, AK-74, AKS-74U), fn_fal, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
-  pouches/             pouch_medkit, pouch_electronics
+  pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 tools/
   build_all.sh         builds everything into out/ and renders every screenshot
   screenshot.py        the product still of one built model
