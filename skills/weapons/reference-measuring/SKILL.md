@@ -23,7 +23,8 @@ and yours agree. `weapon-research` supplies the pictures and published figures;
    colour. Numbers go into `frame.py` as picture columns and rows, never as guessed
    millimetres.
 4. **Compare.** Build with `--review out/<gun>/iter-NN-<part>/`, then `overlay` and
-   `landmarks` on the side render. Read the overlay image as well as the numbers.
+   `landmarks` on the side render. Read the overlay image as well as the numbers, send it to
+   the studio item, then delete the pictures; the JSON stays for `history`.
 5. **Fix** the worst station first, one change per pass; `history` shows whether the passes
    converge.
 6. **Say what the picture cannot settle** (depths, widths seen only from the front) in the

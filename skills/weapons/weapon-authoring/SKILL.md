@@ -105,7 +105,8 @@ the same stations and their silhouettes from five sides. What it took:
 - Render the same cameras every pass (`side`, `front`, `rear`, `under`, `iso`, and joins
   and sections of their own), so the passes line up. `--live NN-part` (the Glock, the PSG1)
   writes a pass's renders to `out/<weapon>/iter-NN-part/` and the preview to
-  `out/<weapon>/live/master_preview.blend`.
+  `out/<weapon>/live/master_preview.blend`. Read the renders, send them to the gun's studio
+  item, then delete them; the preview `.blend` stays.
 - Lighting a review still: the Standard view transform and modest area lights (40, 15,
   25 W), or the dry-film finishes wash out; aim cameras with `to_track_quat("-Z", "Y")`;
   give a three-quarter ortho camera about 1.2 times the bounding diagonal or it crops.

@@ -25,7 +25,9 @@ A new item gets its own folder in the right class with `build.py`, `textures/` a
   exports, saves and renders a `baked` still.
 - `render_iteration` writes numbered quarter, side and top stills into
   `out/equipment/<name>/iterations/frames/`, with name, tag, size in mm and triangles burnt
-  in. Read every still before the next change; one fix per iteration.
+  in. Read every still before the next change; one fix per iteration. Then send the stills
+  to the item's studio page as that iteration's step and delete them: pictures are not kept
+  on disk.
 - Have someone with fresh eyes review the stills against the real object before the final
   bake: an independent review found real defects on every item (mirrored lettering, sockets
   without rotation, a lanyard that was a line).

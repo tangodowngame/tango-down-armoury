@@ -21,7 +21,8 @@ mesh into the game.
 
 Run with Blender's Python (numpy is bundled). Put options after the file names. Output goes
 to `out/armour/study/<stem>/`, or `--out DIR`; each command prints one `MODELSTUDY_JSON {...}`
-line, and exits 1 when `ok` is false.
+line, and exits 1 when `ok` is false. Once read, its pictures go to the studio item and are
+deleted; the report and JSON stay.
 
 ```bash
 M="blender -b --factory-startup --python-exit-code 1 --python tools/modelstudy.py --"

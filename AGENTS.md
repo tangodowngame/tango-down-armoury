@@ -19,6 +19,7 @@ Read each relevant `SKILL.md` file directly. Installation is not required:
 
 - Use Blender's Python for scripts that import `bpy`. The README lists the supported Blender version and Git LFS setup.
 - Keep generated builds in `out/` and reference material in `refs/`. Both directories are ignored by Git.
+- Pictures for anyone to look at (renders, stills, review sheets, overlays) are not kept in `out/` or anywhere else on disk; the owner's order of 10 December 2026 is that they live on the Tango Down Studio only. Read each one, upload it to the studio item it belongs to (the game's `studio-worker` skill has the call; ask for or create an item if there is none), then delete it, including what a build writes into `out/` by itself. The JSON and text beside a picture stay.
 - Check the effects of build flags before running them. Baking can overwrite tracked textures. `tools/build_all.sh` also rewrites screenshots.
 - Run `python3 -m unittest discover -s tests -v` to check batch-build paths without baking.
 - For changes to `lib/refmeasure/` or `tools/refmeasure.py`, run:

@@ -25,7 +25,9 @@ The baked equipment builds run it: `kc.qa(objects)` in `lib/kit_common.py` impor
    Each warning is either fixed or accepted, with the reason given in the report.
 3. **Look, always**: `scripts/review_shots.py -- --objects ... --mode random` (one colour
    per object, so detached pieces stand out), then `--mode wire` for topology. It writes
-   `review_sheet.png` beside the `.blend` unless `--out` says otherwise. Open the picture.
+   `review_sheet.png` beside the `.blend` unless `--out` says otherwise, so point `--out` at
+   a throwaway folder. Open the picture, send it to the studio item if it is worth showing,
+   then delete it.
 4. Report triangles per object, what was fixed and the warnings accepted.
 
 ## What each finding means, and the fix
