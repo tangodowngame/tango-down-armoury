@@ -1,0 +1,14 @@
+# Copy to armoury.local.toml (git-ignored) to change where builds are written.
+# ARMOURY_OUT, ARMOURY_LAYOUT or --out-dir / --layout override these keys.
+
+# Output root. Relative paths are from this repository's root; ~ is expanded.
+# Left out, builds go to this repository's own out/.
+out = "/path/to/your/output/root"
+
+# "armoury" (default): masters in <out>/masters, equipment in <out>/equipment,
+#                      armour in <out>/armour, textures beside each weapon's source.
+# "tango-down-assets": masters in <out>/weapons, equipment in <out>/equipment/kit,
+#                      armour in <out>/equipment/armour,
+#                      textures in <out>/weapons/textures/<weapon>, as the game's
+#                      asset repository lays them out.
+layout = "armoury"

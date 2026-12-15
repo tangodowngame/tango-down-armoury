@@ -1,0 +1,124 @@
+import json
+import os
+import sys
+
+import bpy
+from mathutils import Matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
+
+from magazines import (ak545, ak762, aug30, cmag556, fal20, g3_20, p90_50, stanag,
+                       stanag_window)
+from magazines import ak_options, shading, texture
+from weapon_kit import bake, scene, uv
+from weapon_kit.texsets import TextureSets
+
+mat = shading.material
+MAGAZINES = {
+    "STANAG30": ("STANAG", stanag.COLLECTION,
+                 lambda m: stanag.place(m, mat("MagAlu"), mat("Follower"), mat("Brass"),
+                                        mat("Copper"))),
+    "STANAG30Window": ("STANAGW", stanag_window.COLLECTION,
+                       lambda m: stanag_window.place(m, mat("MagAlu"), mat("Follower"),
+                                                     mat("Brass"), mat("Copper"))),
+    "CMag100": ("CMAG", cmag556.COLLECTION,
+                lambda m: cmag556.place(m, mat("CMagPolymer"), mat("Brass"), mat("Copper"))),
+    "G3Mag20": ("G3", g3_20.COLLECTION,
+                lambda m: g3_20.place(g3_20.COLLECTION, m.to_translation(), 0.0, mat("MagSteel"),
+                                      mat("Brass"), mat("Copper"))),
+    "P90Mag50": ("P90MAG", p90_50.COLLECTION,
+                 lambda m: p90_50.place(m, mat("P90Smoke"), mat("Brass"), mat("Copper"))),
+    "FAL20": ("FAL20", fal20.COLLECTION,
+              lambda m: fal20.place(m, mat("MagSteel"), mat("Follower"), mat("Brass"),
+                                    mat("Copper"))),
+    "AK762Mag30": ("AK762", ak762.COLLECTION,
+                   lambda m: ak762.place(m, mat("AKEnamel"), mat("SteelCase"), mat("Copper"))),
+    "AK545Mag30": ("AK545", ak545.COLLECTION,
+                   lambda m: ak545.place(m, mat("AKPlum"), mat("AKSteel"), mat("SteelCase"),
+                                         mat("Copper"))),
+    "AUG30": ("AUG30", aug30.COLLECTION, lambda m: aug30.place(m.to_translation())),
+}
+PAINT = {"AUG30": lambda ts, obs: aug30.paint_rounds(ts.image("AUG30", "bc"), obs[0])}
+MAGAZINES.update({o.set_name: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat))
+                  for o in ak_options.OPTIONS})
+SPACING = 0.30
+CEILING = 3277
+
+
+def textures():
+    sets = {name: texture.objects(name, prefix) for name, (prefix, _, _) in MAGAZINES.items()}
+    return TextureSets(texture.PREFIX, texture.FOLDER, sets)
+
+
+def build():
+    scene.reset("magazines", [c for _, c, _ in MAGAZINES.values()] + [scene.CUTTERS],
+                shading.sources)
+    for i, (_, _, place) in enumerate(MAGAZINES.values()):
+        place(Matrix.Translation((SPACING * i, 0.0, 0.0)))
+    shading.set_properties()
+    bpy.context.view_layer.update()
+
+
+def run(names):
+    ts = textures()
+    build()
+    state = uv.shown_all()
+    uv.apply_stacks([ob for ob in bpy.data.objects
+                     if ob.type == "MESH" and not ob.name.startswith(scene.CUT_PREFIX)])
+    sets = {name: [bpy.data.objects[n] for n in ts.sets[name]] for name in ts.sets}
+    texel = {}
+    for name in names:
+        texel.update(uv.unwrap_sets({name: sets[name]}, ceiling=CEILING))
+        bake.bake_all(ts, {name: sets[name]})
+        if name in PAINT:
+            PAINT[name](ts, sets[name])
+        texture.save_uvs(name, sets[name])
+    uv.put_back(state)
+    return ts, sets, texel
+
+
+def preview(out):
+    ts = textures()
+    build()
+    state = uv.shown_all()
+    uv.apply_stacks([ob for ob in bpy.data.objects
+                     if ob.type == "MESH" and not ob.name.startswith(scene.CUT_PREFIX)])
+    sets = {name: [bpy.data.objects[n] for n in ts.sets[name]] for name in ts.sets}
+    for name, obs in sets.items():
+        texture.loader(name)(obs)
+    bake.apply_materials(ts, sets, shading.names(), shading.images())
+    p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
+    uv.put_back(state)
+    bpy.context.view_layer.update()
+    for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.parent is not None
+               and o.parent.type == "EMPTY"]:
+        i = round(ob.matrix_world.translation.x / SPACING)
+        shift = (-SPACING * i, -0.22 * (i % 4), -0.34 * (i // 4))
+        ob.location = tuple(ob.location[k] + shift[k] for k in range(3))
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, copy=True)
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--preview" in argv:
+        preview(argv[argv.index("--preview") + 1])
+        return
+    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    names = [a for a in argv if a in MAGAZINES] or list(MAGAZINES)
+    unknown = [a for a in argv if not a.startswith("--") and a != out and a not in MAGAZINES]
+    if unknown:
+        raise SystemExit("magazines/bake.py: no magazine set %s (sets: %s)"
+                         % (unknown, ", ".join(MAGAZINES)))
+    ts, sets, texel = run(names)
+    print("MAGAZINES BAKED", json.dumps(texel))
+    if out:
+        baked = {n: sets[n] for n in names}
+        bake.apply_materials(ts, baked, shading.names(), shading.images())
+        if "P90Mag50" in baked:
+            p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
+        bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, copy=True)
+
+
+main()

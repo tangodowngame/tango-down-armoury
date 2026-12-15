@@ -1,0 +1,391 @@
+import json
+import os
+import sys
+
+import bpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, HERE)
+REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
+
+import outdir
+from magazines import cmag556, stanag, stanag_window
+from magazines import shading as magazine_shading
+from weapon_kit import build as kit
+from weapon_kit import live, scene
+
+from m4 import (barrel, carry_handle, clearance, fitted, frame, grip, handguard,
+                inferred, kac_qd, lower, m68, markings, shading, stock, studio, texsets,
+                torch, trigger_group, upper)
+from m4.review import REVIEW, WINDOW_SHOTS, closeups
+
+MASTER = outdir.master("m4_master.blend")
+VARIANTS = {"M4A1": {"barrel": "14.5in", "handguard": "carbine"}}
+
+MODULES = {
+    "lower": ("M4_Lower", "M4_TriggerGuard", "M4_PivotPin", "M4_TakedownPin",
+              "M4_MagRelease", "M4_BoltCatch"),
+    "trigger group": ("M4_Trigger", "M4_Selector"),
+    "grip": ("M4_Grip",),
+    "upper": ("M4_Upper", "M4_Rail", "M4_PortCover", "M4_ChargingHandle", "M4_BoltCarrier",
+              "M4_ForwardAssist"),
+    "barrel": ("M4_Barrel", "M4_FlashHider", "M4_BarrelNut", "M4_FrontSightBase",
+               "M4_HandguardCap"),
+    "handguard": ("M4_HandguardTop", "M4_HandguardBottom"),
+    "stock": ("M4_ReceiverExtension", "M4_StockSlide", "M4_SlingLoop"),
+    "magazine": ("STANAG_Mag30", "STANAG_Follower", "STANAG_Rounds"),
+    "carry handle": ("M4_CarryHandle", "M4_CarryHandleKnobs"),
+    "M68": ("M4_M68Mount", "M4_M68Riser", "M4_M68Knob", "M4_SightM68"),
+    "KAC QD": ("M4_KACHider", "M4_KACCan", "M4_KACCap"),
+    "torch": ("M4_TorchClamp", "M4_TorchRing", "M4_Torch"),
+    "C-Mag": ("CMAG_Mag100", "CMAG_Rounds"),
+    "STANAG window": ("STANAGW_Mag30", "STANAGW_Follower", "STANAGW_Rounds"),
+}
+OPTION_MODULES = {"Sight_CarryHandle": "carry handle", "Sight_M68": "M68",
+                  "Muzzle_KAC_QD": "KAC QD", "Torch_Clamp": "torch",
+                  "Mag_CMag": "C-Mag", "Mag_STANAG_Window": "STANAG window"}
+
+OPTIONS = {
+    "Sight_CarryHandle": {"needs": (), "hides": (), "replaces": (), "excludes": ()},
+    "Sight_M68": {"needs": ("Sight_CarryHandle",), "hides": (), "replaces": (),
+                  "excludes": ()},
+    "Muzzle_KAC_QD": {"needs": (), "hides": ("M4_FlashHider",), "replaces": (),
+                      "excludes": ()},
+    "Torch_Clamp": {"needs": (), "hides": (), "replaces": (), "excludes": (),
+                    "variants": {"side": ("left", "right")}},
+    "Mag_CMag": {"needs": (), "hides": (), "replaces": ("Mag_STANAG",),
+                 "excludes": ("Mag_STANAG_Window",)},
+    "Mag_STANAG_Window": {"needs": (), "hides": (), "replaces": ("Mag_STANAG",),
+                          "excludes": ("Mag_CMag",)},
+}
+FITTED = tuple(n for n in OPTIONS if n != "Mag_STANAG_Window")
+
+STUDIO_FITTED = tuple(n for n in FITTED if not OPTIONS[n]["replaces"])
+
+SPARE_DROP = -0.30
+SPARES = {"Mag_STANAG_Window": (0.0, 0.12, SPARE_DROP), "Mag_CMag": (0.0, -0.16, SPARE_DROP)}
+
+
+def preview_layout():
+    from mathutils import Vector
+    unplaced = [n for n, spec in OPTIONS.items()
+                if (spec["replaces"] or spec["excludes"]) and n not in SPARES]
+    assert not unplaced, "the preview has no place in its spare row for %s" % unplaced
+    show_options(*(n for n in OPTIONS if n not in SPARES))
+    moved = []
+    for col, offset in SPARES.items():
+        kit.show([col], True)
+        c = bpy.data.collections[col]
+        for ob in c.objects:
+            if ob.parent is None or ob.parent.name not in c.objects:
+                moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
+                ob.location += Vector(offset)
+    for name in {o for spec in OPTIONS.values() for o in spec["hides"]}:
+        ob = bpy.data.objects[name]
+        moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
+        ob.hide_viewport = ob.hide_render = False
+        ob.location.z += SPARE_DROP
+    bpy.context.view_layer.update()
+
+    def put_back():
+        for ob, loc, hv, hr in moved:
+            ob.location, ob.hide_viewport, ob.hide_render = loc, hv, hr
+        show_options()
+        bpy.context.view_layer.update()
+    return put_back
+
+
+def show_options(*names):
+    names = set(names)
+    for n in names:
+        clash = names & set(OPTIONS[n]["excludes"])
+        assert not clash, "%s cannot be shown with %s" % (n, sorted(clash))
+    for n in list(names):
+        names |= set(OPTIONS[n]["needs"])
+    for col in frame.OPTIONS:
+        kit.show([col], col in names)
+    if "Sight_CarryHandle" in names:
+        kit.show(["Sight_CarryHandle"], True)
+    hidden = {o for n in names for o in OPTIONS[n]["hides"]}
+    for n in {o for spec in OPTIONS.values() for o in spec["hides"]}:
+        ob = bpy.data.objects[n]
+        ob.hide_viewport = ob.hide_render = n in hidden
+    replaced = {c for n in names for c in OPTIONS[n]["replaces"]}
+    for c in {c for spec in OPTIONS.values() for c in spec["replaces"]}:
+        kit.show([c], c not in replaced)
+
+
+PASSES = [
+    ("upper-lower", ("M4_Upper", "M4_Rail", "M4_Lower", "M4_TriggerGuard", "M4_PivotPin",
+                     "M4_TakedownPin")),
+    ("carry-handle", ("M4_CarryHandle", "M4_CarryHandleKnobs")),
+    ("grip-trigger", ("M4_Grip", "M4_Trigger", "M4_Selector")),
+    ("stock", ("M4_ReceiverExtension", "M4_StockSlide")),
+    ("barrel-fsb", ("M4_Barrel", "M4_FlashHider", "M4_BarrelNut", "M4_FrontSightBase",
+                    "M4_HandguardCap", "M4_HandguardTop", "M4_HandguardBottom")),
+    ("moving-parts", ("M4_ChargingHandle", "M4_BoltCarrier", "M4_PortCover",
+                      "M4_ForwardAssist", "M4_MagRelease", "M4_BoltCatch")),
+]
+
+
+TORCH_SIDE = 1
+
+
+def build(variant="M4A1", passes=len(PASSES), rebake=False):
+    v = VARIANTS[variant]
+    scene.reset(frame.ROOT, frame.COLLECTIONS,
+                lambda: (shading.sources(), magazine_shading.sources()))
+    lower.build()
+    trigger_group.build()
+    grip.build()
+    upper.build()
+    barrel.build(v["barrel"])
+    handguard.build(v["handguard"])
+    stock.build()
+    well = stanag.well_matrix(frame.MAG_CATCH, frame.MAG_TILT)
+    mat = magazine_shading.material
+    stanag.place(well, mat("MagAlu"), mat("Follower"), mat("Brass"), mat("Copper"))
+    carry_handle.build()
+    m68.build()
+    kac_qd.build()
+    cmag556.place(well, mat("CMagPolymer"), mat("Brass"), mat("Copper"))
+    stanag_window.place(well, mat("MagAlu"), mat("Follower"), mat("Brass"), mat("Copper"))
+    fitted.swap([n for _, names in PASSES[:passes] for n in names])
+    fitted.trim()
+    torch.build(TORCH_SIDE)
+    shading.set_properties()
+    bpy.context.view_layer.update()
+    texel = texture(rebake)
+    stock.set_position(frame.STOCK_MASTER_POSITION)
+    show_options()
+    return texel
+
+
+def _on_lower_sides(face):
+    c = face.calc_center_median()
+    return abs(face.normal.x) > 0.9 and c.z > -0.004 and abs(c.x) > 0.015
+
+
+MARKINGS_BOOST = 1.6
+
+
+def texture(rebake=False):
+    return kit.texture(texsets.TEXSETS, {"M4_Lower": (_on_lower_sides, MARKINGS_BOOST)}, rebake,
+                       None, shading.names() + magazine_shading.names(), markings.names())
+
+
+def measure():
+    m = {}
+    lengths = []
+    for n in range(1, frame.STOCK_POSITIONS + 1):
+        stock.set_position(n)
+        slo, shi = kit.bounds(["Base", "Stock_Slide", "Mag_STANAG"])
+        lengths.append(round((shi.y - slo.y) * 1000, 1))
+    stock.set_position(frame.STOCK_MASTER_POSITION)
+    m["overall_closed_mm"], m["overall_open_mm"] = lengths[0], lengths[-1]
+    m["overall_by_stock_position_mm"] = lengths
+    m["stock_master_position"] = frame.STOCK_MASTER_POSITION
+    lo, hi = kit.bounds(["Base", "Stock_Slide", "Mag_STANAG"])
+    b_lo, _ = kit.bounds_of([bpy.data.objects["M4_Barrel"]])
+    m["barrel_from_bolt_face_mm"] = round((frame.BOLT_FACE_Y - b_lo.y) * 1000, 1)
+    m["barrel_without_hider_mm"] = round((frame.BOLT_FACE_Y - b_lo.y - frame.HIDER) * 1000, 1)
+    clo, chi = kit.bounds(["Sight_CarryHandle"])
+    m["carry_handle_top_above_bore_mm"] = round((chi.z - frame.BORE_Z) * 1000, 1)
+    m["height_carry_handle_to_floor_plate_mm"] = round((chi.z - lo.z) * 1000, 1)
+    m["height_without_handle_mm"] = round((hi.z - lo.z) * 1000, 1)
+    rlo, rhi = kit.bounds_of([bpy.data.objects[n] for n in ("M4_Upper", "M4_Lower")])
+    m["width_receivers_mm"] = round((rhi.x - rlo.x) * 1000, 1)
+    ulo, uhi = kit.bounds_of([bpy.data.objects["M4_Upper"]])
+    m["width_upper_body_mm"] = round((uhi.x - ulo.x) * 1000, 1)
+    hlo, hhi = kit.bounds_of([bpy.data.objects[n] for n in MODULES["handguard"]])
+    m["width_handguard_mm"] = round((hhi.x - hlo.x) * 1000, 1)
+    m["height_handguard_mm"] = round((hhi.z - hlo.z) * 1000, 1)
+    meshes = [ob for ob in bpy.data.objects if ob.type == "MESH"
+              and not ob.name.startswith(scene.CUT_PREFIX)]
+    counts = kit.all_tris(meshes)
+    m["tris_per_object"] = counts
+    m["tris_per_module"] = {k: sum(counts.get(n, 0) for n in names)
+                            for k, names in MODULES.items()}
+    options = set(OPTION_MODULES.values())
+    base = sum(v for k, v in m["tris_per_module"].items() if k not in options)
+    m["tris_gun_with_magazine"] = base
+    m["tris_with_carry_handle"] = base + m["tris_per_module"]["carry handle"]
+    m["tris_per_option"] = {k: m["tris_per_module"][k] for k in OPTION_MODULES.values()}
+    stood_in = sum(counts[n] for spec in OPTIONS.values() for n in spec["hides"])
+    m["tris_all_options_cmag"] = (base - m["tris_per_module"]["magazine"] - stood_in
+                                  + sum(v for k, v in m["tris_per_option"].items()
+                                        if k != "STANAG window"))
+    m["m68_line_of_sight_above_bore_mm"] = round(m68.line_of_sight_above_bore() * 1000, 1)
+    m["cmag_face_area_by_normal_axis_mm2"] = cmag556.faces_by_axis(
+        bpy.data.objects["CMAG_Mag100"])
+    unassigned = [n for n in counts if not any(n in v for v in MODULES.values())]
+    m["unassigned_objects"] = unassigned
+    m["seams"] = {k: [round(c * 1000, 1) for c in v] for k, v in frame.SEAMS.items()}
+    m["mm_per_px"] = round(frame.MM_PER_PX, 4)
+    return m
+
+
+def run_review(out):
+    os.makedirs(out, exist_ok=True)
+    sc = bpy.context.scene
+    m = measure()
+    path = REVIEW.side(sc, os.path.join(out, "right.png"))
+    m["silhouette"] = REVIEW.compare(path, os.path.join(out, "right_vs_colt.png"))
+    stock.set_position(1)
+    path = REVIEW.side(sc, os.path.join(out, "right_stock_closed.png"))
+    m["silhouette_stock_closed"] = REVIEW.compare(
+        path, os.path.join(out, "right_stock_closed_vs_colt.png"))
+    stock.set_position(frame.STOCK_MASTER_POSITION)
+    REVIEW.beside(sc, out)
+    REVIEW.views(sc, out)
+    REVIEW.joins(sc, out)
+    with open(os.path.join(out, "measurements.json"), "w") as f:
+        json.dump(m, f, indent=2)
+    with open(os.path.join(os.path.dirname(out.rstrip(os.sep)), "INFERRED.md"), "w") as f:
+        f.write(inferred.markdown())
+    print("M4 REVIEW", json.dumps({k: v for k, v in m.items()
+                                   if k not in ("tris_per_object", "seams")}, indent=1))
+
+
+NEAR = {
+    "carry handle": ("M4_CarryHandle", "M4_CarryHandleKnobs"),
+    "rail and upper": ("M4_Rail", "M4_Upper", "M4_ChargingHandle"),
+    "barrel": ("M4_Barrel",),
+    "A2 flash hider": ("M4_FlashHider",),
+    "front sight base": ("M4_FrontSightBase",),
+    "handguard cap": ("M4_HandguardCap",),
+    "barrel nut and delta ring": ("M4_BarrelNut",),
+    "round handguard": ("M4_HandguardTop", "M4_HandguardBottom"),
+    "lower": ("M4_Lower", "M4_MagRelease", "M4_BoltCatch"),
+    "trigger guard": ("M4_TriggerGuard", "M4_Trigger"),
+    "grip": ("M4_Grip",),
+    "STANAG": ("STANAG_Mag30", "STANAG_Follower", "STANAG_Rounds"),
+}
+OPTION_GROUPS = {"M68": MODULES["M68"], "KAC QD": MODULES["KAC QD"],
+                 "torch": MODULES["torch"], "C-Mag": MODULES["C-Mag"],
+                 "STANAG window": MODULES["STANAG window"]}
+STANDS_IN = {"KAC QD": ("A2 flash hider",), "C-Mag": ("STANAG",),
+             "STANAG window": ("STANAG",)}
+NEVER_TOGETHER = {("C-Mag", "STANAG window")}
+
+
+def run_clearance(out=None):
+    groups = dict(NEAR, **OPTION_GROUPS)
+    names = list(OPTION_GROUPS)
+    pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
+             if (a, b) not in NEVER_TOGETHER]
+    pairs += [(a, b) for a in names for b in NEAR if b not in STANDS_IN.get(a, ())]
+    rows = clearance.measure(groups, pairs)
+    rows.sort(key=lambda r: r["nearest_mm"])
+    for r in rows:
+        print("CLEARANCE %-14s %-26s %8.2f mm%s  %s" % (
+            r["a"], r["b"], r["nearest_mm"], "  OVERLAP" if r["overlap"] else "",
+            r["between"]))
+    if out:
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "clearance.json"), "w") as f:
+            json.dump(rows, f, indent=1)
+    return rows
+
+
+def live_images():
+    import shutil
+    folder = live.out(frame.WEAPON, "live", "textures")
+    os.makedirs(folder, exist_ok=True)
+    moved = []
+    for img in bpy.data.images:
+        path = bpy.path.abspath(img.filepath) if img.filepath else ""
+        if not path.endswith(".png") or not os.path.exists(path):
+            continue
+        dest = os.path.join(folder, os.path.basename(path))
+        shutil.copyfile(path, dest)
+        moved.append((img, img.filepath))
+        img.filepath = dest
+    return moved
+
+
+def magazine_shots(look):
+    from mathutils import Vector
+    for col, ob_name, option in (("Mag_STANAG", "STANAG_Mag30", None),
+                                 ("Mag_STANAG_Window", "STANAGW_Mag30", "Mag_STANAG_Window"),
+                                 ("Mag_CMag", "CMAG_Mag100", "Mag_CMag")):
+        show_options(*((option,) if option else ()))
+        ob = bpy.data.objects[ob_name]
+        home = ob.location.copy()
+        ob.location.z -= 0.22
+        bpy.context.view_layer.update()
+        t = ob.matrix_world.translation
+        tag = col.lower()
+        look(tag + "_lips", t + Vector((0, 0, 0.02)), (0.16, -0.14, 0.14), 60, None, 1400,
+             1000)
+        look(tag + "_lips_close", t + Vector((0, -0.012, 0.027)), (0.05, 0.035, 0.09), 85,
+             None, 1400, 1000)
+        look(tag + "_floor", t + Vector((0, 0, -0.10)), (0.20, -0.12, -0.14), 60, None, 1400,
+             1000)
+        ob.location = home
+    show_options()
+    bpy.context.view_layer.update()
+
+
+def _arg(argv, name, default=None):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    out = _arg(argv, "--out", MASTER)
+    global TORCH_SIDE
+    TORCH_SIDE = -1 if "--torch-right" in argv else 1
+    texel = build(passes=int(_arg(argv, "--passes", len(PASSES))), rebake="--bake" in argv)
+    print("M4 TEXEL", json.dumps(texel))
+    m = measure()
+    m.pop("tris_per_object")
+    m.pop("seams")
+    m["fit"] = fitted.report()
+    print("M4 BUILD", json.dumps(m, indent=1))
+    sc = bpy.context.scene
+    if "--clearance" in argv:
+        run_clearance(_arg(argv, "--clearance-out"))
+    if "--options" in argv:
+        show_options(*FITTED)
+    if "--closeups" in argv:
+        closeups(sc, _arg(argv, "--closeups"))
+        show_options(*(set(FITTED) - {"Mag_CMag"} | {"Mag_STANAG_Window"}))
+        closeups(sc, _arg(argv, "--closeups"), WINDOW_SHOTS)
+        show_options(*FITTED)
+        REVIEW.views(sc, _arg(argv, "--closeups"))
+        REVIEW.cleanup()
+    if "--shots" in argv:
+        REVIEW.shots(sc, _arg(argv, "--shots"))
+        REVIEW.cleanup()
+    if "--review" in argv:
+        run_review(_arg(argv, "--review"))
+        REVIEW.cleanup()
+    if "--studio" in argv:
+        studio.run(_arg(argv, "--studio"), show_options, STUDIO_FITTED, magazine_shots,
+                   preview_layout)
+    if "--live" in argv:
+        def shots(d):
+            REVIEW.shots(sc, d)
+            studio.run(d, show_options, STUDIO_FITTED, magazine_shots, preview_layout)
+
+        laid_out = []
+
+        def layout():
+            REVIEW.cleanup()
+            laid_out.append(preview_layout())
+        moved = live_images()
+        live.publish(frame.WEAPON, _arg(argv, "--live"), shots, layout)
+        laid_out[0]()
+        for img, path in moved:
+            img.filepath = path
+    show_options()
+    if "--out" in argv or "--live" not in argv:
+        live.save(out)
+    if "--master" in argv:
+        bpy.ops.wm.save_as_mainfile(filepath=MASTER, compress=True, copy=True)
+
+
+main()
