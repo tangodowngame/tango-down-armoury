@@ -8,21 +8,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
-sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
+sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines"),
+                 os.path.join(REPO, "weapons", "attachments")]
 
 import outdir
+from attachments import shading as attachment_shading
 from magazines import cmag556, stanag, stanag_window
 from magazines import shading as magazine_shading
 from weapon_kit import build as kit
-from weapon_kit import live, scene
+from weapon_kit import live, scene, uv
 
 from m4 import (barrel, carry_handle, clearance, fitted, frame, grip, handguard,
-                inferred, kac_qd, lower, m68, markings, shading, stock, studio, texsets,
-                torch, trigger_group, upper)
-from m4.review import REVIEW, WINDOW_SHOTS, closeups
+                inferred, kac_qd, lower, m16_barrel, m16_handguard, m16_lower, m16_stock, m68,
+                markings, shading, stock, studio, texsets, torch, trigger_group, upper, variants)
+from m4.review import REVIEW, WINDOW_SHOTS, closeups, variant_review
 
 MASTER = outdir.master("m4_master.blend")
-VARIANTS = {"M4A1": {"barrel": "14.5in", "handguard": "carbine"}}
+VARIANTS = variants.VARIANTS
 
 MODULES = {
     "lower": ("M4_Lower", "M4_TriggerGuard", "M4_PivotPin", "M4_TakedownPin",
@@ -42,6 +44,13 @@ MODULES = {
     "torch": ("M4_TorchClamp", "M4_TorchRing", "M4_Torch"),
     "C-Mag": ("CMAG_Mag100", "CMAG_Rounds"),
     "STANAG window": ("STANAGW_Mag30", "STANAGW_Follower", "STANAGW_Rounds"),
+}
+VARIANT_MODULES = {
+    "M16 lower": ("M16_Lower",),
+    "M16 barrel": ("M16_Barrel", "M16_FlashHider", "M16_BarrelNut", "M16_FrontSightBase",
+                   "M16_HandguardCap"),
+    "M16 handguard": ("M16_HandguardTop", "M16_HandguardBottom"),
+    "A2 stock": ("M16_Stock", "M16_ButtPlate", "M16_ButtScrews", "M16_SlingSwivel"),
 }
 OPTION_MODULES = {"Sight_CarryHandle": "carry handle", "Sight_M68": "M68",
                   "Muzzle_KAC_QD": "KAC QD", "Torch_Clamp": "torch",
@@ -73,7 +82,7 @@ def preview_layout():
     unplaced = [n for n, spec in OPTIONS.items()
                 if (spec["replaces"] or spec["excludes"]) and n not in SPARES]
     assert not unplaced, "the preview has no place in its spare row for %s" % unplaced
-    show_options(*(n for n in OPTIONS if n not in SPARES))
+    show_options(*(n for n in variants.offered(OPTIONS, _shown) if n not in SPARES))
     moved = []
     for col, offset in SPARES.items():
         kit.show([col], True)
@@ -82,7 +91,7 @@ def preview_layout():
             if ob.parent is None or ob.parent.name not in c.objects:
                 moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
                 ob.location += Vector(offset)
-    for name in {o for spec in OPTIONS.values() for o in spec["hides"]}:
+    for name in {o for spec in OPTIONS.values() for o in variants.swap(spec["hides"], _shown)}:
         ob = bpy.data.objects[name]
         moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
         ob.hide_viewport = ob.hide_render = False
@@ -97,8 +106,30 @@ def preview_layout():
     return put_back
 
 
+_shown = variants.DEFAULT
+
+
+def show_variant(name, *options):
+    global _shown
+    spec = VARIANTS[name]
+    _shown = name
+    for col in variants.COLLECTIONS:
+        kit.show([col], col in spec["collections"])
+    bpy.data.objects[variants.MUZZLE_ROOT].location.y = kac_qd.HIDER_REAR_Y + spec["muzzle_shift"]
+    show_options(*options)
+    bpy.context.view_layer.update()
+
+
+def variant_objects(name):
+    drop = variants.dropped(name)
+    return [ob for c in variants.collections(name) for ob in bpy.data.collections[c].objects
+            if ob.type == "MESH" and ob.name not in drop]
+
+
 def show_options(*names):
     names = set(names)
+    refused = names - set(variants.offered(OPTIONS, _shown))
+    assert not refused, "%s has no place for %s" % (_shown, sorted(refused))
     for n in names:
         clash = names & set(OPTIONS[n]["excludes"])
         assert not clash, "%s cannot be shown with %s" % (n, sorted(clash))
@@ -108,8 +139,8 @@ def show_options(*names):
         kit.show([col], col in names)
     if "Sight_CarryHandle" in names:
         kit.show(["Sight_CarryHandle"], True)
-    hidden = {o for n in names for o in OPTIONS[n]["hides"]}
-    for n in {o for spec in OPTIONS.values() for o in spec["hides"]}:
+    hidden = variants.hidden(OPTIONS, names, _shown)
+    for n in variants.switched(OPTIONS):
         ob = bpy.data.objects[n]
         ob.hide_viewport = ob.hide_render = n in hidden
     replaced = {c for n in names for c in OPTIONS[n]["replaces"]}
@@ -133,16 +164,16 @@ PASSES = [
 TORCH_SIDE = 1
 
 
-def build(variant="M4A1", passes=len(PASSES), rebake=False):
-    v = VARIANTS[variant]
+def build(variant=variants.DEFAULT, passes=len(PASSES), rebake=False, textured=True):
     scene.reset(frame.ROOT, frame.COLLECTIONS,
-                lambda: (shading.sources(), magazine_shading.sources()))
+                lambda: (shading.sources(), magazine_shading.sources(),
+                         attachment_shading.sources()))
     lower.build()
     trigger_group.build()
     grip.build()
     upper.build()
-    barrel.build(v["barrel"])
-    handguard.build(v["handguard"])
+    barrel.build()
+    handguard.build()
     stock.build()
     well = stanag.well_matrix(frame.MAG_CATCH, frame.MAG_TILT)
     mat = magazine_shading.material
@@ -155,11 +186,15 @@ def build(variant="M4A1", passes=len(PASSES), rebake=False):
     fitted.swap([n for _, names in PASSES[:passes] for n in names])
     fitted.trim()
     torch.build(TORCH_SIDE)
+    m16_lower.build()
+    m16_barrel.build()
+    m16_handguard.build()
+    m16_stock.build()
     shading.set_properties()
     bpy.context.view_layer.update()
-    texel = texture(rebake)
+    texel = texture(rebake) if textured else untextured()
     stock.set_position(frame.STOCK_MASTER_POSITION)
-    show_options()
+    show_variant(variant)
     return texel
 
 
@@ -169,14 +204,30 @@ def _on_lower_sides(face):
 
 
 MARKINGS_BOOST = 1.6
+LINER_BOOST = 0.4
+BOOSTS = {"M4_Lower": (_on_lower_sides, MARKINGS_BOOST),
+          "M16_Lower": (_on_lower_sides, MARKINGS_BOOST),
+          "M16_HandguardTop": (m16_handguard.inside, LINER_BOOST),
+          "M16_HandguardBottom": (m16_handguard.inside, LINER_BOOST)}
+
+
+def untextured():
+    """Every part's modifiers applied under the procedural finishes: no UVs, nothing baked."""
+    state = uv.shown_all()
+    uv.apply_stacks([ob for ob in bpy.data.objects
+                     if ob.type == "MESH" and not ob.name.startswith(scene.CUT_PREFIX)])
+    uv.put_back(state)
 
 
 def texture(rebake=False):
-    return kit.texture(texsets.TEXSETS, {"M4_Lower": (_on_lower_sides, MARKINGS_BOOST)}, rebake,
-                       None, shading.names() + magazine_shading.names(), markings.names())
+    return kit.texture(texsets.TEXSETS, BOOSTS, rebake,
+                       None, shading.names() + magazine_shading.names() + attachment_shading.names(),
+                       markings.names() + attachment_shading.images())
 
 
 def measure():
+    showing = _shown
+    show_variant(variants.DEFAULT)
     m = {}
     lengths = []
     for n in range(1, frame.STOCK_POSITIONS + 1):
@@ -220,11 +271,30 @@ def measure():
     m["m68_line_of_sight_above_bore_mm"] = round(m68.line_of_sight_above_bore() * 1000, 1)
     m["cmag_face_area_by_normal_axis_mm2"] = cmag556.faces_by_axis(
         bpy.data.objects["CMAG_Mag100"])
-    unassigned = [n for n in counts if not any(n in v for v in MODULES.values())]
+    m["tris_per_variant_module"] = {k: sum(counts[n] for n in names)
+                                    for k, names in VARIANT_MODULES.items()}
+    m["variants"] = {name: _variant_measure(name, counts) for name in VARIANTS}
+    modules = list(MODULES.values()) + list(VARIANT_MODULES.values())
+    unassigned = [n for n in counts if not any(n in v for v in modules)]
     m["unassigned_objects"] = unassigned
     m["seams"] = {k: [round(c * 1000, 1) for c in v] for k, v in frame.SEAMS.items()}
     m["mm_per_px"] = round(frame.MM_PER_PX, 4)
+    show_variant(showing)
     return m
+
+
+def _variant_measure(name, counts):
+    show_variant(name)
+    obs = variant_objects(name)
+    lo, hi = kit.bounds_of(obs)
+    guard = kit.bounds_of([bpy.data.objects[n] for n in
+                           variants.swap(MODULES["handguard"], name)])
+    mm = lambda v: round(v * 1000, 1)
+    return {"overall_mm": mm(hi.y - lo.y), "height_mm": mm(hi.z - lo.z),
+            "width_mm": mm(hi.x - lo.x), "muzzle_y_mm": mm(lo.y), "butt_y_mm": mm(hi.y),
+            "barrel_bolt_face_to_crown_mm": mm(frame.BOLT_FACE_Y - lo.y - frame.HIDER),
+            "handguard_mm": mm(guard[1].y - guard[0].y),
+            "tris_with_magazine": sum(counts[ob.name] for ob in obs)}
 
 
 def run_review(out):
@@ -271,21 +341,25 @@ STANDS_IN = {"KAC QD": ("A2 flash hider",), "C-Mag": ("STANAG",),
 NEVER_TOGETHER = {("C-Mag", "STANAG window")}
 
 
-def run_clearance(out=None):
-    groups = dict(NEAR, **OPTION_GROUPS)
-    names = list(OPTION_GROUPS)
+def run_clearance(variant, out=None):
+    show_variant(variant)
+    near = {k: variants.swap(v, variant) for k, v in NEAR.items()}
+    without = {OPTION_MODULES[n] for n in VARIANTS[variant]["without"]}
+    names = [n for n in OPTION_GROUPS if n not in without]
+    groups = dict(near, **{n: OPTION_GROUPS[n] for n in names})
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
              if (a, b) not in NEVER_TOGETHER]
     pairs += [(a, b) for a in names for b in NEAR if b not in STANDS_IN.get(a, ())]
     rows = clearance.measure(groups, pairs)
     rows.sort(key=lambda r: r["nearest_mm"])
     for r in rows:
-        print("CLEARANCE %-14s %-26s %8.2f mm%s  %s" % (
-            r["a"], r["b"], r["nearest_mm"], "  OVERLAP" if r["overlap"] else "",
+        print("CLEARANCE %-6s %-14s %-26s %8.2f mm%s  %s" % (
+            variant, r["a"], r["b"], r["nearest_mm"], "  OVERLAP" if r["overlap"] else "",
             r["between"]))
     if out:
         os.makedirs(out, exist_ok=True)
-        with open(os.path.join(out, "clearance.json"), "w") as f:
+        tag = "" if variant == variants.DEFAULT else "_" + variant.lower()
+        with open(os.path.join(out, "clearance%s.json" % tag), "w") as f:
             json.dump(rows, f, indent=1)
     return rows
 
@@ -338,7 +412,9 @@ def main():
     out = _arg(argv, "--out", MASTER)
     global TORCH_SIDE
     TORCH_SIDE = -1 if "--torch-right" in argv else 1
-    texel = build(passes=int(_arg(argv, "--passes", len(PASSES))), rebake="--bake" in argv)
+    variant = _arg(argv, "--variant", variants.DEFAULT)
+    texel = build(variant, passes=int(_arg(argv, "--passes", len(PASSES))),
+                  rebake="--bake" in argv, textured="--untextured" not in argv)
     print("M4 TEXEL", json.dumps(texel))
     m = measure()
     m.pop("tris_per_object")
@@ -347,9 +423,13 @@ def main():
     print("M4 BUILD", json.dumps(m, indent=1))
     sc = bpy.context.scene
     if "--clearance" in argv:
-        run_clearance(_arg(argv, "--clearance-out"))
+        for name in VARIANTS:
+            run_clearance(name, _arg(argv, "--clearance-out"))
+        show_variant(variant)
+    if "--variant-review" in argv:
+        variant_review(sc, _arg(argv, "--variant-review"), variant, show_options)
     if "--options" in argv:
-        show_options(*FITTED)
+        show_options(*variants.offered(FITTED, variant))
     if "--closeups" in argv:
         closeups(sc, _arg(argv, "--closeups"))
         show_options(*(set(FITTED) - {"Mag_CMag"} | {"Mag_STANAG_Window"}))

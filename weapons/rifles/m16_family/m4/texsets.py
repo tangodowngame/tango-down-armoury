@@ -2,6 +2,7 @@ import os
 
 import outdir
 
+from attachments import texture as attachments
 from magazines import texture as magazines
 from weapon_kit.texsets import TextureSets
 
@@ -21,9 +22,15 @@ SPLIT = {"Receivers": RECEIVERS, "Barrel": BARREL, "Furniture": FURNITURE}
 
 OPTIONS = {
     "CarryHandle": ("M4_CarryHandle", "M4_CarryHandleKnobs"),
-    "M68": ("M4_M68Mount", "M4_M68Riser", "M4_M68Knob", "M4_SightM68"),
+    "M68": ("M4_M68Mount", "M4_M68Knob"),
     "KAC": ("M4_KACHider", "M4_KACCan", "M4_KACCap"),
     "Torch": ("M4_TorchClamp", "M4_TorchRing", "M4_Torch"),
+}
+VARIANTS = {
+    "M16Metal": ("M16_Lower", "M16_Barrel", "M16_FlashHider", "M16_BarrelNut",
+                 "M16_FrontSightBase", "M16_HandguardCap", "M16_ButtScrews",
+                 "M16_SlingSwivel"),
+    "M16Furniture": ("M16_HandguardTop", "M16_HandguardBottom", "M16_Stock", "M16_ButtPlate"),
 }
 MAGAZINES = {"STANAG30": "STANAG", "STANAG30Window": "STANAGW", "CMag100": "CMAG"}
 
@@ -31,10 +38,16 @@ MAGAZINES = {"STANAG30": "STANAG", "STANAG30Window": "STANAGW", "CMag100": "CMAG
 def texsets():
     sets = dict(SPLIT)
     sets.update(OPTIONS)
+    sets.update(VARIANTS)
     sets.update({name: magazines.objects(name, prefix) for name, prefix in MAGAZINES.items()})
     homes = {name: magazines.home() for name in MAGAZINES}
     shipped = {name: magazines.loader(name) for name in MAGAZINES}
-    return TextureSets("M4A1", TEXTURES, sets, tuple(OPTIONS), homes=homes, shipped=shipped)
+    cco = attachments.fit("CCO", "M4")
+    sets.update(cco["sets"])
+    homes.update(cco["homes"])
+    shipped.update(cco["shipped"])
+    return TextureSets("M4A1", TEXTURES, sets, tuple(OPTIONS) + tuple(VARIANTS), homes=homes,
+                       shipped=shipped)
 
 
 TEXSETS = texsets()

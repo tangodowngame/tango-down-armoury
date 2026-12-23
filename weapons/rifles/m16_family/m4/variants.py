@@ -1,0 +1,59 @@
+MUZZLE_ROOT = "M4_KACHider"
+
+VARIANTS = {
+    "M4A1": {
+        "collections": ("Stock_Slide",),
+        "replaces": {},
+        "muzzle_shift": 0.0,
+        "without": (),
+    },
+    "M16A4": {
+        "collections": ("Base_M16A4", "Stock_A2"),
+        "replaces": {
+            "M4_Lower": "M16_Lower", "M4_Barrel": "M16_Barrel",
+            "M4_FlashHider": "M16_FlashHider", "M4_BarrelNut": "M16_BarrelNut",
+            "M4_FrontSightBase": "M16_FrontSightBase",
+            "M4_HandguardCap": "M16_HandguardCap",
+            "M4_HandguardTop": "M16_HandguardTop",
+            "M4_HandguardBottom": "M16_HandguardBottom",
+            "M4_ReceiverExtension": None,
+        },
+        "muzzle_shift": -0.1397,
+        # the clamp's band is cut to the carbine handguard, 5 mm fatter than the rifle's
+        "without": ("Torch_Clamp",),
+    },
+}
+DEFAULT = "M4A1"
+COLLECTIONS = tuple(dict.fromkeys(c for v in VARIANTS.values() for c in v["collections"]))
+SHARED = ("Base", "Mag_STANAG")
+
+
+def dropped(variant):
+    return tuple(VARIANTS[variant]["replaces"])
+
+
+def collections(variant):
+    return SHARED + VARIANTS[variant]["collections"]
+
+
+def swap(names, variant):
+    replaces = VARIANTS[variant]["replaces"]
+    return tuple(n for n in (replaces.get(n, n) for n in names) if n is not None)
+
+
+def offered(options, variant):
+    return tuple(o for o in options if o not in VARIANTS[variant]["without"])
+
+
+def hidden(options, shown, variant):
+    """The objects an option hides, as the variant fits them, plus what the variant drops."""
+    stood_in = {o for n in shown for o in swap(options[n]["hides"], variant)}
+    return stood_in | set(dropped(variant))
+
+
+def switched(options):
+    """Every object whose visibility depends on the options or the variant."""
+    out = set()
+    for variant in VARIANTS:
+        out |= hidden(options, options, variant)
+    return out

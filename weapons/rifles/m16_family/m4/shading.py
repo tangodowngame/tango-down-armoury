@@ -1,3 +1,5 @@
+import math
+
 from weapon_kit import shading as kit
 from weapon_kit.markings import (ENGRAVE, ENGRAVED, ENGRAVED_ROUGH, LIP, LIP_OFFSET,
                                  lip as _lip, normal as _normal, project as _project,
@@ -39,7 +41,7 @@ FINISHES = {
 }
 
 SELECTOR_FILL = (0.15, 0.15, 0.145)
-M68_COATING = (0.06, 0.035, 0.022)
+CHEQUER = mm(2.4)
 
 
 def _receiver_marks(g, co, channel="Red", above=0.0):
@@ -51,11 +53,15 @@ def _receiver_marks(g, co, channel="Red", above=0.0):
     outer_l = g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", w["X"], skin), mm(-0.3), mm(0.3)), on)
     outer_r = g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", g.math("SUBTRACT", 0.0, w["X"]), skin),
                                         mm(-0.3), mm(0.3)), on)
-    left = _project(g, markings.decal("left"), w["Y"], z,
-                    g.math("MULTIPLY", g.ramp(n["X"], 0.7, 0.85), outer_l), channel)
-    right = _project(g, markings.decal("right"), g.math("SUBTRACT", 0.0, w["Y"]), z,
-                     g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", 0.0, n["X"]), 0.7, 0.85),
-                            outer_r), channel)
+    m16 = g.ramp(g.attr("m16"), 0.4, 0.6)
+
+    def side(name, y, gate):
+        return g.mixf(m16, _project(g, markings.decal(name), y, z, gate, channel),
+                      _project(g, markings.decal(name + "_m16"), y, z, gate, channel))
+    left = side("left", w["Y"], g.math("MULTIPLY", g.ramp(n["X"], 0.7, 0.85), outer_l))
+    right = side("right", g.math("SUBTRACT", 0.0, w["Y"]),
+                 g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", 0.0, n["X"]), 0.7, 0.85),
+                        outer_r))
     return g.math("ADD", left, right, clamp=True)
 
 
@@ -97,9 +103,10 @@ def _anodised_height(g, co):
 def _polymer(g, co, m, col, rough, wear):
     w = _world(g, co)
     rough = g.math("ADD", rough, g.math("MULTIPLY", _stipple(g, co), 0.06))
-    front = g.math("SUBTRACT", 1.0, g.ramp(w["Y"], mm(-322.0), mm(-312.0)))
-    butt = g.ramp(w["Y"], mm(232.0), mm(242.0))
-    toe = g.math("MULTIPLY", g.ramp(w["Y"], mm(200.0), mm(215.0)),
+    y = g.math("ADD", w["Y"], g.attr("wear_shift"))
+    front = g.math("SUBTRACT", 1.0, g.ramp(y, mm(-322.0), mm(-312.0)))
+    butt = g.ramp(y, mm(232.0), mm(242.0))
+    toe = g.math("MULTIPLY", g.ramp(y, mm(200.0), mm(215.0)),
                  g.math("SUBTRACT", 1.0, g.ramp(w["Z"], mm(-30.0), mm(-20.0))))
     zone = g.math("MAXIMUM", kit.handled(g, 0.35),
                   g.math("MAXIMUM", front, g.math("ADD", butt, toe, clamp=True)))
@@ -118,8 +125,21 @@ def _stipple(g, co):
 def _polymer_height(g, co):
     cells = g.node("ShaderNodeTexVoronoi", {"Vector": co, "Scale": 1900.0, "Randomness": 0.6},
                    feature="SMOOTH_F1").outputs["Distance"]
-    return g.math("MULTIPLY", g.math("SUBTRACT", 0.25, cells),
-                  g.math("MULTIPLY", _stipple(g, co), 1.4))
+    grain = g.math("MULTIPLY", g.math("SUBTRACT", 0.25, cells),
+                   g.math("MULTIPLY", _stipple(g, co), 1.4))
+    return g.math("ADD", grain, _chequer(g, co))
+
+
+def _chequer(g, co):
+    """The butt plate's diamonds, on its rear face only."""
+    xyz = _xyz(g, co)
+    a = g.math("MULTIPLY", g.math("ADD", xyz["X"], xyz["Z"]), math.pi / CHEQUER)
+    b = g.math("MULTIPLY", g.math("SUBTRACT", xyz["X"], xyz["Z"]), math.pi / CHEQUER)
+    ridge = g.math("MULTIPLY", g.math("ABSOLUTE", g.math("SINE", a)),
+                   g.math("ABSOLUTE", g.math("SINE", b)))
+    gate = g.math("MULTIPLY", g.ramp(_normal(g)["Y"], 0.90, 0.97),
+                  g.ramp(g.attr("chequer"), 0.4, 0.6))
+    return g.math("MULTIPLY", g.math("MULTIPLY", ridge, gate), 1.6)
 
 
 def _kac_marks(g, co, above=0.0):
@@ -152,7 +172,6 @@ def _kac(g, co, m, col, rough, wear):
 def _kac_height(g, co):
     xyz = _xyz(g, co)
     on = g.ramp(g.attr("kac"), 0.4, 0.6)
-    import math
     turning = g.math("MULTIPLY", g.math("SINE", g.math("MULTIPLY", xyz["Y"], 2 * math.pi / mm(0.25))),
                      0.05)
     angle = g.math("ARCTAN2", xyz["Z"], xyz["X"])
@@ -164,13 +183,7 @@ def _kac_height(g, co):
     return g.math("MULTIPLY", height, on)
 
 
-def _lens(g, co, m, col, rough, wear):
-    col = g.mixc(g.ramp(g.attr("coated"), 0.4, 0.6), col, M68_COATING)
-    return col, rough, wear, None
-
-
-EXTRAS = {"Anodised": _anodised, "Polymer": _polymer, "KACBlack": _kac,
-          "Lens": _lens}
+EXTRAS = {"Anodised": _anodised, "Polymer": _polymer, "KACBlack": _kac}
 HEIGHTS = {"Anodised": _anodised_height, "Polymer": _polymer_height, "KACBlack": _kac_height}
 
 
@@ -192,10 +205,18 @@ PROPERTIES = {
     "M4_StockSlide": {"rub": 0.8}, "M4_ReceiverExtension": {"rub": 0.6},
     "M4_Barrel": {"rub": 0.3}, "M4_FrontSightBase": {"rub": 0.6}, "M4_FlashHider": {"rub": 0.4},
     "M4_CarryHandle": {"rub": 0.8}, "M4_CarryHandleKnobs": {"rub": 0.9},
-    "M4_SightM68": {"rub": 0.5, "coated": 1}, "M4_M68Mount": {"rub": 0.6},
+    "M4_M68Mount": {"rub": 0.6},
     "M4_KACCan": {"rub": 0.4, "kac": 1}, "M4_KACCap": {"rub": 0.4, "kac": 1, "cap": 1},
     "M4_KACHider": {"rub": 0.3}, "M4_Torch": {"rub": 0.8, "knurl": 1},
     "M4_TorchClamp": {"rub": 0.6},
+    "M16_Lower": {"rub": 0.8, "markings": 1, "m16": 1}, "M16_Barrel": {"rub": 0.3},
+    "M16_FlashHider": {"rub": 0.4}, "M16_FrontSightBase": {"rub": 0.6},
+    "M16_HandguardCap": {"rub": 0.4}, "M16_BarrelNut": {"rub": 0.5},
+    "M16_HandguardTop": {"rub": 0.7, "wear_shift": mm(139.7)},
+    "M16_HandguardBottom": {"rub": 0.8, "wear_shift": mm(139.7)},
+    "M16_Stock": {"rub": 0.7, "wear_shift": mm(-71.5)},
+    "M16_ButtPlate": {"rub": 0.8, "wear_shift": mm(-71.5), "chequer": 1},
+    "M16_ButtScrews": {"rub": 0.6}, "M16_SlingSwivel": {"rub": 0.7},
 }
 
 

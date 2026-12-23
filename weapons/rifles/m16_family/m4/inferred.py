@@ -40,6 +40,18 @@ INFERRED = [
     ("Receiver extension's centre 2 mm below the bore", "the right picture", "medium"),
     ("Upper and lower split 14.4 mm below the bore; pins 4.4 mm below the split",
      "the right picture", "medium"),
+    ("M16A4: stock 280 mm from the receiver to the butt, against about 267 mm for a real A2 "
+     "stock", "set so the rifle comes to the published 1000 mm; the M4's fitted receivers run "
+     "short", "medium"),
+    ("M16A4: stock 35 to 38 mm across", "no top view", "low"),
+    ("M16A4: handguard round, 62 mm across at the rear tapering to 51 mm, 14 vents top and "
+     "bottom", "side photographs, assumed round in section", "medium"),
+    ("M16A4: barrel 16.2 mm across under the handguard, 18.6 mm ahead of the front sight",
+     "A2 profile from memory and the photographs", "medium"),
+    ("M16A4: butt plate trap door, screw and latch positions", "memory of the A2 butt plate",
+     "low"),
+    ("M16A4: serial number and the layout of the receiver markings", "made up, on the M4's "
+     "layout", "low"),
 ]
 
 

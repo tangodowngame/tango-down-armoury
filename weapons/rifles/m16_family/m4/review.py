@@ -66,3 +66,53 @@ def closeups(scene, out, shots=None):
         t = Vector(t)
         kr.camera(scene, t + Vector(d), t, ortho=size, up=up)
         kr.render(scene, os.path.join(out, name + ".png"), 1000, 1000)
+
+VARIANT_EXPOSURE = 1.5
+VARIANT_WHOLE = {
+    "side_right": ((-2, 0, 0), 0.0), "side_left": ((2, 0, 0), 0.0),
+    "threequarter": ((-0.95, -0.75, 0.42), 45), "threequarter_rear": ((0.85, 0.95, 0.45), 45),
+    "front": ((0, -2, 0), 0.24), "rear": ((0, 2, 0), 0.24), "top": ((0, 0, 2), 0.0),
+    "underside": ((0, 0, -2), 0.0),
+}
+VARIANT_CLOSEUPS = {
+    "M4A1": {},
+    "M16A4": {
+        "join_stock": ((0, 0.055, 0.055), (-0.20, 0.10, 0.07), 50),
+        "join_stock_under": ((0, 0.055, 0.040), (0.16, 0.10, -0.14), 50),
+        "butt": ((0, 0.300, 0.018), (0.14, 0.30, 0.05), 50),
+        "butt_square": ((0, 0.318, 0.018), (0.0, 0.40, 0.0), 60),
+        "swivel": ((0, 0.275, -0.045), (0.16, -0.05, -0.08), 50),
+        "join_handguard_rear": ((0, -0.180, 0.063), (-0.20, -0.08, 0.08), 50),
+        "join_handguard_front": ((0, -0.465, 0.068), (-0.20, -0.12, 0.06), 50),
+        "vents": ((0, -0.300, 0.080), (-0.10, -0.10, 0.22), 50),
+        "muzzle": ((0, -0.670, 0.063), (-0.05, -0.14, 0.03), 60),
+        "marks_left": ((0.018, -0.070, 0.030), (0.30, 0.0, 0.02), 65),
+        "marks_right": ((-0.019, -0.010, 0.042), (-0.20, 0.0, 0.02), 80),
+    },
+}
+
+
+def variant_review(scene, out, variant, show_options):
+    from weapon_kit import studio
+    os.makedirs(out, exist_ok=True)
+    studio.setup(scene, samples=48)
+    scene.view_settings.exposure = VARIANT_EXPOSURE
+    lo, hi = REVIEW.bounds()
+    c = (lo + hi) / 2
+    for name, (d, size) in VARIANT_WHOLE.items():
+        across = size if size and size < 1 else (hi.y - lo.y) * 1.04
+        path = os.path.join(out, name + ".png")
+        if size > 1:
+            studio.look(scene, path, c, d, lens=size, w=1800, h=1000)
+            continue
+        up = (1, 0, 0) if d[2] else (0, 0, 1)
+        kr.camera(scene, c + Vector(d), c, ortho=across, up=up)
+        kr.render(scene, path, *((1000, 1000) if d[1] else (2000, 700)))
+    for name, (t, off, lens) in VARIANT_CLOSEUPS[variant].items():
+        studio.look(scene, os.path.join(out, name + ".png"), t, off, lens=lens, w=1400, h=900)
+    show_options("Sight_M68", "Muzzle_KAC_QD", "Mag_CMag")
+    studio.look(scene, os.path.join(out, "options.png"), c, (-0.95, -0.75, 0.42), lens=42,
+                w=1800, h=1000)
+    show_options()
+    scene.view_settings.exposure = 0.0
+    studio.cleanup(scene)

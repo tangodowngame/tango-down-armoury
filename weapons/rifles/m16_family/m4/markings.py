@@ -4,6 +4,7 @@ from .frame import mm
 
 SELECTOR = (mm(-10.0), mm(35.0))
 SERIAL = "W1234567"
+SERIAL_M16 = "W7654321"
 LETTER = mm(2.6)
 
 
@@ -27,33 +28,41 @@ KNIGHT = [(-0.10, -0.90), (0.55, -0.90), (0.55, -0.70), (0.42, -0.62), (0.50, -0
           (-0.22, -0.62), (-0.10, -0.70)]
 
 
-def left():
-    d = Decal("M4_MarkingsLeft", (mm(-150.0), mm(4.0), mm(165.0), mm(48.0)))
+def left(name="M4_MarkingsLeft", model="M4A1 CARBINE", serial=SERIAL, third="AUTO"):
+    d = Decal(name, (mm(-150.0), mm(4.0), mm(165.0), mm(48.0)))
     sy, sz = SELECTOR
     colt = (mm(-121.5), mm(38.5))
     d.ring(*colt, mm(7.0), mm(0.6))
     d.shape(COLT, colt[0] - mm(0.3), colt[1] + mm(0.25), mm(5.6))
     d.text(["®"], colt[0] + mm(8.6), colt[1] + mm(7.6), height=mm(1.4))
-    d.text(["PROPERTY", "OF U.S. GOVT.", "M4A1 CARBINE", "CAL. 5.56 MM", SERIAL],
+    d.text(["PROPERTY", "OF U.S. GOVT.", model, "CAL. 5.56 MM", serial],
            mm(-121.5), mm(29.0), height=mm(2.4), pitch=1.62)
     d.text(["COLT'S MFG. CO. INC.", "HARTFORD, CONN.", "U.S.A."], mm(-41.0), mm(46.0),
            height=mm(2.1), pitch=1.6)
     d.text(["SAFE"], sy - mm(13.0), sz - mm(4.0), height=LETTER, filled=True)
     d.text(["SEMI"], sy + mm(0.8), sz + mm(8.6), height=LETTER, filled=True)
-    d.text(["AUTO"], sy + mm(14.0), sz - mm(4.0), height=LETTER, filled=True)
+    d.text([third], sy + mm(14.0), sz - mm(4.0), height=LETTER, filled=True)
     return d
 
 
-def right():
-    d = Decal("M4_MarkingsRight", (mm(-15.0), mm(14.0), mm(55.0), mm(72.0)))
+def right(name="M4_MarkingsRight", third="AUTO"):
+    d = Decal(name, (mm(-15.0), mm(14.0), mm(55.0), mm(72.0)))
     sy, sz = SELECTOR
     u = lambda y: -y
-    d.text(["AUTO"], u(sy + mm(14.0)), sz + mm(0.3), height=LETTER, filled=True)
+    d.text([third], u(sy + mm(14.0)), sz + mm(0.3), height=LETTER, filled=True)
     d.text(["SEMI"], u(sy), sz + mm(8.6), height=LETTER, filled=True)
     d.text(["SAFE"], u(sy - mm(14.4)), sz + mm(0.3), height=LETTER, filled=True)
     d.text(["C"], u(mm(-13.4)), mm(83.4), height=mm(2.4))
     d.text(["MP"], u(mm(-24.7)), mm(83.4), height=mm(2.4))
     return d
+
+
+def left_m16():
+    return left("M4_MarkingsLeftM16", "M16A4", SERIAL_M16, "BURST")
+
+
+def right_m16():
+    return right("M4_MarkingsRightM16", "BURST")
 
 
 CAN_R = mm(19.05)
@@ -68,7 +77,8 @@ def kac():
     return d
 
 
-DECALS = {"left": left, "right": right, "kac": kac}
+DECALS = {"left": left, "right": right, "left_m16": left_m16, "right_m16": right_m16,
+          "kac": kac}
 _made = {}
 
 
@@ -79,4 +89,5 @@ def decal(name):
 
 
 def names():
-    return ["M4_MarkingsLeft", "M4_MarkingsRight", "M4_MarkingsKAC"]
+    return ["M4_MarkingsLeft", "M4_MarkingsRight", "M4_MarkingsLeftM16", "M4_MarkingsRightM16",
+            "M4_MarkingsKAC"]

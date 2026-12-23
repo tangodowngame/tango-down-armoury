@@ -3,6 +3,8 @@ import os
 from weapon_kit import live
 from weapon_kit.frame import RightFrame
 
+from . import variants
+
 WEAPON = "m4a1"
 OUT = live.out(WEAPON)
 REFERENCE = os.path.join(OUT, "research", "m4-carbine", "extra", "cm-Coltm4a1.jpeg")
@@ -58,6 +60,8 @@ SEAMS = {
     "magazine catch in well": MAG_CATCH,
 }
 
+VARIANT_COLLECTIONS = tuple(c for c in variants.COLLECTIONS if c != "Stock_Slide")
 OPTIONS = ("Sight_M68", "Muzzle_KAC_QD", "Torch_Clamp", "Mag_CMag", "Mag_STANAG_Window")
-COLLECTIONS = ("Base", "Stock_Slide", "Mag_STANAG", "Sight_CarryHandle") + OPTIONS + ("Cutters",)
+COLLECTIONS = ("Base", "Stock_Slide", "Mag_STANAG", "Sight_CarryHandle") + OPTIONS \
+    + VARIANT_COLLECTIONS + ("Cutters",)
 ROOT = "m4_master"
