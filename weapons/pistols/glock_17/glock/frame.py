@@ -63,5 +63,5 @@ def mag_front(z):
 MAG_CATCH = (0.0, mag_front(Z(400)), Z(400))
 MAG_BOTTOM_Z = Z(884)
 
-COLLECTIONS = ("Base", "Mag_17", "Cutters")
+COLLECTIONS = ("Base", "Mag_17", "Suppressor", "Cutters")
 ROOT = "glock_master"

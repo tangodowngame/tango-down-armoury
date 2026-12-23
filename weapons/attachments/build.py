@@ -1,0 +1,107 @@
+import json
+import os
+import sys
+
+import bpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
+
+from attachments import cco, shading, texture
+from attachments.cans import PistolCan, RifleCan
+from weapon_kit import bake, scene, studio, uv
+from weapon_kit import build as kit
+from weapon_kit.texsets import TextureSets
+
+ATTACHMENTS = {
+    "CCO": lambda at: cco.place("CCO", "ATT", at),
+    "RifleCan": lambda at: RifleCan.place("RifleCan", "ATT", at, 0.0),
+    "PistolCan": lambda at: PistolCan.place("PistolCan", "ATT", at, 0.0042),
+}
+SPACING = 0.12
+CEILING = 3277
+
+
+def textures():
+    sets = {name: texture.SHIPPED.objects(name, "ATT") for name in ATTACHMENTS}
+    return TextureSets(texture.PREFIX, texture.FOLDER, sets)
+
+
+def meshes():
+    return [ob for ob in bpy.data.objects
+            if ob.type == "MESH" and not ob.name.startswith(scene.CUT_PREFIX)]
+
+
+def build():
+    scene.reset("attachments", list(ATTACHMENTS) + [scene.CUTTERS], shading.sources)
+    for i, place in enumerate(ATTACHMENTS.values()):
+        place((0.0, 0.0, -SPACING * i))
+    shading.set_properties()
+    bpy.context.view_layer.update()
+
+
+def run(names):
+    """Bake the named sets; load the others."""
+    ts = textures()
+    build()
+    print("ATTACHMENT TRIS", json.dumps(kit.all_tris(meshes())))
+    state = uv.shown_all()
+    uv.apply_stacks(meshes())
+    sets = {name: [bpy.data.objects[n] for n in ts.sets[name]] for name in ts.sets}
+    texel = {}
+    for name, obs in sets.items():
+        if name not in names:
+            texture.SHIPPED.loader(name)(obs)
+            continue
+        texel.update(uv.unwrap_sets({name: obs}, ceiling=CEILING))
+        bake.bake_all(ts, {name: obs})
+        texture.SHIPPED.save_uvs(name, obs)
+    bake.apply_materials(ts, sets, shading.names(), shading.images())
+    uv.put_back(state)
+    bpy.context.view_layer.update()
+    print("ATTACHMENTS TEXEL", json.dumps(texel))
+
+
+SHOTS = {
+    "cco": ((0.0, 0.055, 0.0), (0.22, -0.24, 0.13)),
+    "rifle_can_front": ((0.0, -0.10, -SPACING), (0.26, -0.30, 0.12)),
+    "rifle_can_rear": ((0.0, -0.09, -SPACING), (-0.24, 0.30, 0.12)),
+    "pistol_can_front": ((0.0, -0.085, -2 * SPACING), (0.24, -0.27, 0.11)),
+    "pistol_can_rear": ((0.0, -0.075, -2 * SPACING), (0.22, 0.27, 0.11)),
+}
+
+
+def shots(out):
+    os.makedirs(out, exist_ok=True)
+    sc = bpy.context.scene
+    studio.setup(sc, samples=48)
+    for name, (target, offset) in SHOTS.items():
+        studio.look(sc, os.path.join(out, name + ".png"), target, offset, w=1200, h=750)
+    studio.cleanup(sc)
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+    def arg(name):
+        return argv[argv.index(name) + 1] if name in argv else None
+    values = {arg("--preview"), arg("--shots")}
+    unknown = [a for a in argv if not a.startswith("--") and a not in values
+               and a not in ATTACHMENTS]
+    if unknown:
+        raise SystemExit("attachments: no set %s (sets: %s)" % (unknown, ", ".join(ATTACHMENTS)))
+    if "--draft" in argv:
+        build()
+        print("ATTACHMENT TRIS", json.dumps(kit.all_tris(meshes())))
+    else:
+        named = [a for a in argv if a in ATTACHMENTS]
+        run(named or ([] if "--preview" in argv else list(ATTACHMENTS)))
+    if "--shots" in argv:
+        shots(arg("--shots"))
+    if "--preview" in argv:
+        os.makedirs(os.path.dirname(arg("--preview")), exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=arg("--preview"), compress=True, copy=True)
+
+
+main()

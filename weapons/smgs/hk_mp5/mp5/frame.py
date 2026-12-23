@@ -36,7 +36,7 @@ HOOD_TOP_ROW = 11.0
 TOP_Z = Z(HOOD_TOP_ROW)
 MAG_BOTTOM_Z = TOP_Z - HEIGHT_WITH_MAG
 
-COLLECTIONS = ("Base", "Stock_Fixed", "Stock_Slide", "Mag_30", "Mag_CMag", "Sight_Dot",
+COLLECTIONS = ("Base", "Stock_Fixed", "Stock_Slide", "Mag_30", "Mag_CMag", "Sight_Dot", "Sight_M68",
                "Suppressor", "Handguard_Light", "Receiver_K", "Foregrip_K", "Stock_PDW", "Plain_K",
                "Suppressor_SD", "Handguard_SD", "Mag_Window", "Cutters")
 ROOT = "mp5_master"

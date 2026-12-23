@@ -43,7 +43,7 @@ def _claw(bm, col, side):
                (hx, y - half, hz), (0, 1, 0), 4, phase=0.785)
 
 
-def _mount(bm):
+def bridge(bm):
     y0, y1 = Y(BRIDGE[0]), Y(BRIDGE[1])
     si, so = SKIRT
     sec = [(-so, SKIRT_LOW, mm(1)), (-si, SKIRT_LOW, mm(1)), (-si, BRIDGE_BOTTOM, mm(1.5)),
@@ -54,6 +54,9 @@ def _mount(bm):
     for col in receiver.RECESS_COLS:
         for side in (1, -1):
             _claw(bm, col, side)
+
+
+def _rings(bm):
     for col in RINGS:
         y = Y(col)
         w = RING_WIDTH / 2
@@ -65,15 +68,24 @@ def _mount(bm):
         mesh.lathe(bm, [(0, r_in), (0, r_out - mm(0.6)), (mm(0.6), r_out),
                         (RING_WIDTH - mm(0.6), r_out), (RING_WIDTH, r_out - mm(0.6)),
                         (RING_WIDTH, r_in)], (0, y - w, DOT_Z), (0, 1, 0), 16, closed=True)
+
+
+def clamp_screw(bm):
     y = Y(receiver.RECESS_COLS[0])
     mesh.lathe(bm, [(0, 0), (0, mm(5.2)), (mm(2.6), mm(5.2)), (mm(3.4), mm(4.4)), (mm(3.4), 0)],
                (-SKIRT[1] - mm(0.5), y, frame.TUBE_Z + mm(10)), (-1, 0, 0), 6, phase=0.5)
 
 
+def _mount(bm):
+    bridge(bm)
+    _rings(bm)
+    clamp_screw(bm)
+
+
 SWAP_XZ = Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 1)))
 
 
-def _lever(bm):
+def lever(bm):
     x, y, z = LEVER_PIVOT
     mesh.lathe(bm, [(0, 0), (0, mm(4.2)), (mm(3.8), mm(4.2)), (mm(4.4), mm(3.6)), (mm(4.4), 0)],
                (x - mm(1.4), y, z), (1, 0, 0), 10)
@@ -113,9 +125,9 @@ def _sight(bm):
 def build():
     mount = part("MP5_ClawMount", "Sight_Dot", _mount, "MP5_Steel", origin=MOUNT_ORIGIN)
     finish(mount, mm(0.4), segments=1, angle=60)
-    lever = part("MP5_ClawLever", "Sight_Dot", _lever, "MP5_Steel", origin=LEVER_PIVOT,
-                 parent=mount)
-    finish(lever, mm(0.3), segments=1, angle=60)
+    arm = part("MP5_ClawLever", "Sight_Dot", lever, "MP5_Steel", origin=LEVER_PIVOT,
+               parent=mount)
+    finish(arm, mm(0.3), segments=1, angle=60)
     sight = part("MP5_SightDot", "Sight_Dot", _sight, ["MP5_Anodised", "MP5_Lens"],
                  origin=(0.0, SIGHT_FRONT + SIGHT_LENGTH / 2, DOT_Z), parent=mount)
     finish(sight, mm(0.4), segments=1, angle=60)

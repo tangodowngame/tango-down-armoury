@@ -2,6 +2,7 @@ import os
 
 import outdir
 
+from attachments import texture as attachments
 from magazines import texture as magazines
 from weapon_kit.texsets import TextureSets
 
@@ -21,6 +22,10 @@ def texsets():
     sets.update({name: magazines.objects(name, prefix) for name, prefix in MAGAZINES.items()})
     homes = {name: magazines.home() for name in MAGAZINES}
     shipped = {name: magazines.loader(name) for name in MAGAZINES}
+    can = attachments.fit("RifleCan", "AUG")
+    sets.update(can["sets"])
+    homes.update(can["homes"])
+    shipped.update(can["shipped"])
     return TextureSets("AUG", TEXTURES, sets, homes=homes, shipped=shipped)
 
 

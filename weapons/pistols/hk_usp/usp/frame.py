@@ -50,5 +50,5 @@ GRIP_ANGLE = 17.0
 MAG_CATCH = (0.0,) + P(800, 470)
 MAG_BOTTOM_Z = Z(765)
 
-COLLECTIONS = ("Base", "Mag_13", "Cutters")
+COLLECTIONS = ("Base", "Mag_13", "Suppressor", "Cutters")
 ROOT = "usp_master"

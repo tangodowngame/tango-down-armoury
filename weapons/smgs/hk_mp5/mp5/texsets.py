@@ -2,6 +2,7 @@ import os
 
 import outdir
 
+from attachments import texture as attachments
 from weapon_kit import bake
 from weapon_kit.texsets import TextureSets
 
@@ -23,11 +24,15 @@ SETS = {
     "KPlain": ("MP5K_EndCap", "MP5K_BarrelPlain"),
     "SD": ("MP5SD_Barrel", "MP5SD_Tube", "MP5SD_FrontSight", "MP5SD_Handguard"),
     "MagWindow": ("MP5_Mag30Window", "MP5_Mag30WindowRounds"),
+    "M68Mount": ("MP5_M68Mount", "MP5_M68Lever"),
 }
-VARIANT_SETS = ("K", "KPlain", "SD", "MagWindow")
+VARIANT_SETS = ("K", "KPlain", "SD", "MagWindow", "M68Mount")
+CCO = attachments.fit("CCO", "MP5")
+SETS.update(CCO["sets"])
 
 OD = "FurnitureOD"
-TEXSETS = TextureSets("MP5", TEXTURES, SETS, VARIANT_SETS, {OD: "Furniture"})
+TEXSETS = TextureSets("MP5", TEXTURES, SETS, VARIANT_SETS, {OD: "Furniture"},
+                      homes=CCO["homes"], shipped=CCO["shipped"])
 material, image, images_present = TEXSETS.material, TEXSETS.image, TEXSETS.images_present
 
 

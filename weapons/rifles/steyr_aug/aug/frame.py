@@ -49,4 +49,4 @@ SCOPE_Z = 252.0
 SCOPE_FRONT_Y = -62.0
 SCOPE_REAR_Y = 127.0
 
-COLLECTIONS = ("Base", "Mag_AUG30", "Cutters")
+COLLECTIONS = ("Base", "Mag_AUG30", "Suppressor", "Cutters")

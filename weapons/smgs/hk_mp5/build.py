@@ -8,24 +8,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
-sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
+sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines"),
+                 os.path.join(REPO, "weapons", "attachments")]
 
 import outdir
+from attachments import shading as attachment_shading
 from weapon_kit import build as kit
 from weapon_kit import scene
 
 from mp5 import (barrel, cmag, dot_sight, frame, handguard, handguard_light,
-                 mag_window, magazine, markings, receiver, review, shading, sights, stocks,
+                 m68_sight, mag_window, magazine, markings, receiver, review, shading, sights, stocks,
                  studio, suppressor, texsets, trigger_group, variant_review, variants)
 
 MASTER = outdir.master("mp5_master.blend")
 REFERENCE = frame.FRAME.reference
 PARTS = (receiver, barrel, sights, handguard, trigger_group, stocks, magazine, cmag, dot_sight,
-         suppressor, handguard_light, mag_window) + variants.MODULES
+         m68_sight, suppressor, handguard_light, mag_window) + variants.MODULES
 
 
 def build(stock="Stock_Fixed", rebake=False):
-    scene.reset(frame.ROOT, frame.COLLECTIONS, shading.sources)
+    scene.reset(frame.ROOT, frame.COLLECTIONS,
+                lambda: (shading.sources(), attachment_shading.sources()))
     for module in PARTS:
         module.build()
     bpy.context.view_layer.update()
@@ -39,17 +42,20 @@ def build(stock="Stock_Fixed", rebake=False):
 def texture(rebake=False):
     boost = (markings.on_markings, markings.BOOST)
     boosts = {"MP5_TriggerHousing": boost, "MP5K_TriggerHousing": boost}
-    return kit.texture(texsets.TEXSETS, boosts, rebake, texsets.recolour, shading.names(),
-                       (markings.NAME,))
+    return kit.texture(texsets.TEXSETS, boosts, rebake, texsets.recolour,
+                       shading.names() + attachment_shading.names(),
+                       [markings.NAME] + attachment_shading.images())
 
 
-OPTIONS = ("Mag_CMag", "Sight_Dot", "Suppressor", "Handguard_Light", "Mag_Window")
+OPTIONS = ("Mag_CMag", "Sight_Dot", "Sight_M68", "Suppressor", "Handguard_Light", "Mag_Window")
 
 
 def show_options(*names):
     for col in OPTIONS:
         c = bpy.data.collections[col]
         c.hide_render = c.hide_viewport = col not in names
+    if "Sight_M68" in names:
+        kit.show(["Sight_Dot"], False)
     m = bpy.data.collections["Mag_30"]
     m.hide_render = m.hide_viewport = "Mag_CMag" in names or "Mag_Window" in names
     if "Mag_CMag" in names:

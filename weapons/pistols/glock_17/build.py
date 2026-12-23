@@ -7,8 +7,10 @@ import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
-sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines")]
+sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines"),
+                 os.path.join(REPO, "weapons", "attachments")]
 
+from attachments import shading as attachment_shading
 from glock import (
     controls,
     frame,
@@ -18,25 +20,36 @@ from glock import (
     shading,
     slide,
     studio,
+    suppressor,
     texsets,
 )
 from weapon_kit import build as kit
 from weapon_kit import live, scene
 
 PREVIEW = live.out(frame.WEAPON, "live", "master_preview.blend")
-PARTS = (slide, receiver, controls, magazine)
+PARTS = (slide, receiver, controls, magazine, suppressor)
+OPTIONS = ("Suppressor",)
 
 
 def build(textured=False, rebake=False):
-    scene.reset(frame.ROOT, frame.COLLECTIONS, shading.sources)
+    scene.reset(frame.ROOT, frame.COLLECTIONS,
+                lambda: (shading.sources(), attachment_shading.sources()))
     for module in PARTS:
         module.build()
     shading.set_properties()
     bpy.context.view_layer.update()
+    texel = None
     if textured:
-        return kit.texture(texsets.TEXSETS, None, rebake, None, shading.names(),
-                           shading.images())
-    return None
+        texel = kit.texture(texsets.TEXSETS, None, rebake, None,
+                            shading.names() + attachment_shading.names(),
+                            shading.images() + attachment_shading.images())
+    show_options()
+    return texel
+
+
+def show_options(*names):
+    for col in OPTIONS:
+        kit.show([col], col in names)
 
 
 def meshes():
@@ -49,6 +62,7 @@ def measure():
     lo, hi = kit.bounds(("Base", "Mag_17"))
     slo, shi = kit.bounds_of([bpy.data.objects["G17_Slide"]])
     tris = kit.all_tris(meshes())
+    options = {ob.name for col in OPTIONS for ob in bpy.data.collections[col].objects}
     return {
         "overall_mm": mm(hi.y - lo.y), "height_mm": mm(hi.z - lo.z),
         "width_mm": mm(hi.x - lo.x),
@@ -57,7 +71,9 @@ def measure():
         "barrel_mm": mm(frame.BREECH_Y - frame.SLIDE_FRONT_Y),
         "muzzle_y_mm": mm(lo.y), "butt_y_mm": mm(hi.y),
         "top_z_mm": mm(hi.z), "bottom_z_mm": mm(lo.z),
-        "tris": tris, "tris_total": sum(tris.values()),
+        "tris": tris,
+        "tris_total": sum(n for name, n in tris.items() if name not in options),
+        "tris_options": sum(tris[name] for name in options),
     }
 
 
@@ -68,6 +84,8 @@ def main(argv):
         raise SystemExit("--out writes the master, which only a baking build may: add --bake")
     texel = build(textured="--texture" in args or "--bake" in args, rebake="--bake" in args)
     report = {"measured": measure(), "texel_px_per_m": texel}
+    if "--options" in args:
+        show_options(*OPTIONS)
     folder = None
     if "--review" in args:
         folder = args[args.index("--review") + 1]
