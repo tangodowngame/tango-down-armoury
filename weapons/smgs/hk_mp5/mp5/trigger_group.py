@@ -1,8 +1,6 @@
-import math
-
 from mathutils import Vector
 
-from weapon_kit import mesh
+from weapon_kit import hk, mesh
 from weapon_kit.scene import finish, part
 
 from .frame import P, Y, Z, mm, px
@@ -21,72 +19,7 @@ BACK_STRAP = [(410, 116), (405.2, 117.9), (401.9, 120.0), (399.8, 123.2), (398.8
               (410, 161), (420, 177), (430, 193), (436, 203), (437.5, 208)]
 REAR_COL, REAR_INTO = 418, 1.5
 BOTTOM_ROW = 117
-GROOVES = (0.24, 0.92)
-GROOVE_DEPTH = mm(2.2)
-SWELL = mm(2.5)
-FLARE = mm(2.5)
-RING = 20
-
-
-def _strap(line, s):
-    pts = [Vector(p) for p in mesh.fillet([P(*p) for p in line], mm(6), closed=False)]
-    seg = [(b - a).length for a, b in zip(pts, pts[1:])]
-    d = s * sum(seg)
-    for a, b, l in zip(pts, pts[1:], seg):
-        if d <= l or b is pts[-1]:
-            return a.lerp(b, min(1.0, d / l))
-        d -= l
-    return pts[-1]
-
-
-def _bump(s, centre, half):
-    return max(0.0, math.cos(math.pi / 2 * min(1.0, abs(s - centre) / half))) ** 2
-
-
-def _station(s, inset=0.0):
-    front, back = _strap(FRONT_STRAP, s), _strap(BACK_STRAP, s)
-    d = (back - front).normalized()
-    g0, g1 = GROOVES
-    if g0 < s < g1:
-        front = front + d * GROOVE_DEPTH * math.sin(3 * math.pi * (s - g0) / (g1 - g0)) ** 2
-    flare = FLARE * max(0.0, (s - 0.86) / 0.14) ** 1.5
-    swell = SWELL * 0.6 * _bump(s, 0.45, 0.4)
-    front, back = front - d * (flare - inset), back + d * (flare + swell - inset)
-    return front, back, flare - inset
-
-
-def _ring(s, inset=0.0):
-    front, back, grow = _station(s, inset)
-    d = back - front
-    t = min(1.0, max(0.0, s) / 0.25)
-    n = 2.6 + 2.4 * (1 - t)
-    egg = t * 0.16
-    pts = []
-    for k in range(RING):
-        a = 2 * math.pi * k / RING
-        c, sn = math.cos(a), math.sin(a)
-        u = 0.5 * (1 - math.copysign(abs(c) ** (2 / n), c))
-        w = GRIP_HALF + mm(0.6) * min(1.0, max(0.0, s) / 0.5) + grow
-        w *= 1 - egg + 2 * egg * u
-        w += SWELL * _bump(s, 0.45, 0.4) * u ** 2
-        x = math.copysign(abs(sn) ** (2 / n), sn) * w
-        y, z = front + d * u
-        pts.append((x, y, z))
-    return pts
-
-
-def _grip(bm):
-    g0, g1 = GROOVES
-    stations = [0.0, 0.025, 0.05, 0.08, 0.11, 0.15] + \
-        [g0 + (g1 - g0) * k / 12 for k in range(13)] + [0.95, 1.0]
-    hidden = [(x, y, z + mm(2.5)) for x, y, z in _ring(0.0, inset=mm(1.5))]
-    rings = [hidden] + [_ring(s) for s in stations]
-    front, back, _ = _station(1.0)
-    d = (back - front).normalized()
-    drop = Vector((d.y, -d.x)) if -d.x < 0 else Vector((-d.y, d.x))
-    rings.append([(x, y + drop.x * mm(1.4), z + drop.y * mm(1.4))
-                  for x, y, z in _ring(1.0, inset=mm(1.6))])
-    mesh.loft(bm, rings)
+GRIP = hk.Grip([P(*p) for p in FRONT_STRAP], [P(*p) for p in BACK_STRAP], GRIP_HALF)
 
 
 def _housing(bm, rear=None):
@@ -100,7 +33,7 @@ def _housing(bm, rear=None):
     pts[-1] = (*outline[-1], mm(1))
     pts[-2] = (*outline[-2], mm(2))
     mesh.slab(bm, pts, -HALF, HALF, mm(2), steps=2)
-    _grip(bm)
+    GRIP.build(bm)
 
 
 def _housing_cuts(bm):
@@ -155,16 +88,10 @@ def _button(bm):
 PINS = [(235, 76, RECEIVER_HALF), (279, 131, WELL_HALF), (431, 104, mm(19))]
 
 
-def _pin(bm, col, row, surface, head=mm(3.8), proud=mm(1.5)):
-    y, z = P(col, row)
-    for side in (1, -1):
-        mesh.lathe(bm, [(0, 0), (0, head), (proud + mm(0.3), head), (proud + mm(0.3), 0)],
-                   (side * (surface - mm(0.3)), y, z), (side, 0, 0), 8)
-
-
 def _pins(bm):
     for col, row, surface in PINS:
-        _pin(bm, col, row, surface)
+        for side in (1, -1):
+            hk.pin_head(bm, side, surface, *P(col, row))
     y, z = P(*BUTTON)
     mesh.lathe(bm, [(0, 0), (0, mm(3.4)), (mm(1.6), mm(3.4)), (mm(1.6), 0)],
                (WELL_HALF - mm(0.3), y, z), (1, 0, 0), 8)

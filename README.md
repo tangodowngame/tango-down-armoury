@@ -43,9 +43,10 @@ lib/
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options, AUG)
+  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor)
   pistols/             glock_17, hk_usp, makarov_pm
   smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              m16_family, ak_family (AKM, AK-74, AKS-74U), fn_fal, steyr_aug
+  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
@@ -117,6 +118,20 @@ baking build should write a master, since UV packing can differ from run to run.
 
 The shared magazines are models of their own: only `weapons/magazines/build.py` bakes their
 sets (and saves each one's UV layout beside it), and a gun loads them without baking.
+
+The shared attachments work the same way (`weapons/attachments/build.py`), and every gun that
+takes one has it in an option collection, hidden on the master:
+
+| Attachment | Fits | Collection |
+|---|---|---|
+| CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike) | `Sight_M68` |
+| Rifle suppressor | Steyr AUG, HK G3 | `Suppressor` |
+| Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it) | `Suppressor` |
+
+To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
+where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
+flash hider up to 23.5 mm across), and `attachments.fit("RifleCan", prefix)` in the gun's
+`texsets.py`. `--options` on a gun's build shows its options in the saved file.
 
 ## Equipment
 

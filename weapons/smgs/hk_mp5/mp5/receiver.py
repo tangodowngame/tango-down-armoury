@@ -1,6 +1,6 @@
 import math
 
-from weapon_kit import mesh
+from weapon_kit import hk, mesh
 from weapon_kit.scene import finish, part
 
 from . import frame, magazine
@@ -14,7 +14,6 @@ CHANNEL = (66, 84)
 CHANNEL_DEPTH = (mm(3.6), mm(0.9))
 CHANNEL_WALL = mm(1.2)
 LIP_R = mm(1.2)
-END_STEPS = 8
 LEFT_CHANNEL = (254, 412)
 RIGHT_CHANNEL = (294, 412)
 PORT = (240, 290, 69, 85)
@@ -84,33 +83,9 @@ def _recess_cuts(bm):
                           RECESS_R, 8)
 
 
-def _channel(cols, inset):
-    (c0, c1), (r0, r1) = cols, CHANNEL
-    half = (Z(r0) - Z(r1)) / 2 - inset
-    zm = (Z(r0) + Z(r1)) / 2
-    y0, y1 = Y(c0) + inset, Y(c1) - inset
-    out = []
-    for k in range(END_STEPS + 1):
-        a = math.pi / 2 + math.pi * k / END_STEPS
-        out.append((y1 - half + half * -math.cos(a), zm + half * math.sin(a)))
-    for k in range(END_STEPS + 1):
-        a = -math.pi / 2 + math.pi * k / END_STEPS
-        out.append((y0 + half + half * -math.cos(a), zm + half * math.sin(a)))
-    return out
-
-
 def _channel_cut(bm, cols, side):
-    (top, bottom), zt, zb = CHANNEL_DEPTH, Z(CHANNEL[0]), Z(CHANNEL[1])
-
-    def depth(z):
-        return bottom + (top - bottom) * (z - zb) / (zt - zb)
-    rings = [[(side * (HALF - depth(z)), y, z) for y, z in _channel(cols, CHANNEL_WALL)]]
-    for t in (90, 55, 20):
-        a = math.radians(t)
-        inset, d = LIP_R * (math.sin(a) - 1), LIP_R * (1 - math.cos(a))
-        rings.append([(side * (HALF - d), y, z) for y, z in _channel(cols, inset)])
-    rings.append([(side * (HALF + mm(3)), y, z) for _, y, z in rings[-1]])
-    mesh.loft(bm, rings if side > 0 else rings[::-1])
+    hk.pressed_channel(bm, side, HALF, Y(cols[0]), Y(cols[1]), Z(CHANNEL[1]), Z(CHANNEL[0]),
+                       CHANNEL_DEPTH, CHANNEL_WALL, LIP_R)
 
 
 def _receiver_cuts(bm):
