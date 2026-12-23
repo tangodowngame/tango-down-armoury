@@ -3,6 +3,7 @@ import os
 
 from weapon_kit import live
 from weapon_kit.frame import Frame
+from weapon_kit.hk_rifle import Maker
 
 WEAPON = "g3"
 REFERENCES = os.path.join(live.main_tree(), "refs", "hk-g3", "images")
@@ -30,8 +31,7 @@ BREECH_Y = BARREL_MUZZLE_Y + BARREL
 SIGHT_Z = Z(26)
 FRONT_POST_Y = Y(293)
 
-RECEIVER_FRONT, RECEIVER_REAR = 948.0, 1541.0
-CAP_TOP, CAP_LOW = 1461.0, 1435.0
+RECEIVER_FRONT = 948.0
 
 # (x, z) in mm from the bore, crown to floor: the G3 section the PSG1 was built from, before
 # its squash. The crown is 2.6 mm lower than the model's, where the side picture has it, and
@@ -48,8 +48,7 @@ ARM_HALF = mm(15.6)
 MAG_CATCH = (0.0, Y(1126), Z(249))
 MAG_TILT = -math.degrees(math.atan2(14.0, 191.0))
 
-BEVEL_ANGLE = 50.0
-TURNED = 179.0  # no bevel: a turned part whose profile already has its chamfers
 SUPPRESSOR = "Suppressor"
 COLLECTIONS = ("Base", "Mag_20", SUPPRESSOR, "Cutters")
 ROOT = "g3a3_master"
+made = Maker("G3A3")

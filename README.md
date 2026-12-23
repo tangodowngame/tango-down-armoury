@@ -42,11 +42,11 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, P90, FAL, AK 7.62 and 5.45 and options, AUG)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor)
   pistols/             glock_17, hk_usp, makarov_pm
   smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, steyr_aug
+  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
@@ -125,7 +125,7 @@ takes one has it in an option collection, hidden on the master:
 | Attachment | Fits | Collection |
 |---|---|---|
 | CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike) | `Sight_M68` |
-| Rifle suppressor | Steyr AUG, HK G3 | `Suppressor` |
+| Rifle suppressor | Steyr AUG, HK G3, HK33 | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,

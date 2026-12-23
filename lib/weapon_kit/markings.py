@@ -96,8 +96,11 @@ class Decal:
             if filled:
                 self.fill_tris += tris
 
-    def shape(self, points, cx, cy, radius, flip=False):
-        self.tris += _poly_tris(points, cx, cy, radius, flip)
+    def shape(self, points, cx, cy, radius, flip=False, filled=False):
+        tris = _poly_tris(points, cx, cy, radius, flip)
+        self.tris += tris
+        if filled:
+            self.fill_tris += tris
 
     def ring(self, cx, cy, r, width):
         u0, v0 = self.window[:2]

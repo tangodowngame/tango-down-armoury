@@ -9,8 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
-from magazines import (ak545, ak762, aug30, cmag556, fal20, g3_20, p90_50, stanag,
-                       stanag_window)
+from magazines import (ak545, ak762, aug30, cmag556, fal20, g3_20, hk33_25, p90_50,
+                       stanag, stanag_window)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
@@ -28,6 +28,9 @@ MAGAZINES = {
     "G3Mag20": ("G3", g3_20.COLLECTION,
                 lambda m: g3_20.place(g3_20.COLLECTION, m.to_translation(), 0.0, mat("MagSteel"),
                                       mat("Brass"), mat("Copper"))),
+    "HK33Mag25": ("HK33", hk33_25.COLLECTION,
+                  lambda m: hk33_25.place(hk33_25.COLLECTION, m.to_translation(),
+                                          mat("HK33Steel"), mat("Brass"), mat("Copper"))),
     "P90Mag50": ("P90MAG", p90_50.COLLECTION,
                  lambda m: p90_50.place(m, mat("P90Smoke"), mat("Brass"), mat("Copper"))),
     "FAL20": ("FAL20", fal20.COLLECTION,

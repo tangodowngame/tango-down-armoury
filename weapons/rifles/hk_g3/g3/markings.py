@@ -1,3 +1,4 @@
+from weapon_kit.hk_rifle.marks import BOOST, SIGN
 from weapon_kit.markings import Decal
 
 from . import lower
@@ -11,7 +12,6 @@ FIRE = {"left": (("S", 1350, 169), ("E", 1353, 198), ("F", 1341, 234)),
 LETTER = {"left": mm(6.0), "right": mm(5.0)}
 RED_BELOW = Z(184.0)
 SPAN = {"left": (1000.0, 1362.0), "right": (1290.0, 1332.0)}
-SIGN = {"left": 1, "right": -1}
 
 
 def _decal(side):
@@ -46,6 +46,3 @@ def on_markings(face):
     left = n.x > 0.9 and c.x > lower.HALF - mm(0.4) and Y(1000) < c.y < Y(1370)
     right = n.x < -0.9 and c.x < -lower.HALF + mm(0.4) and Y(1160) < c.y < Y(1370)
     return (left or right) and Z(252) < c.z < Z(156)
-
-
-BOOST = 1.9

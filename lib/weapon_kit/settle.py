@@ -3,9 +3,8 @@ import math
 import bmesh
 import bpy
 
-from weapon_kit import scene
-
-from .frame import mm
+from . import scene
+from .mesh import mm_ as mm
 
 
 def settle(ob, merge=mm(0.08), sharp=None):

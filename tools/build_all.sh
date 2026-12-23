@@ -26,6 +26,7 @@ colt_m4a1|weapons/rifles/m16_family|--bake --out MASTERS/m4_master.blend|m4_mast
 ak_family|weapons/rifles/ak_family|--texture --out MASTERS/akm_master.blend|akm_master.blend|weapon
 fn_fal|weapons/rifles/fn_fal|--bake|fal_master.blend|weapon
 hk_g3|weapons/rifles/hk_g3|--bake --out MASTERS/g3_master.blend|g3_master.blend|weapon
+hk_33|weapons/rifles/hk_33|--bake --out MASTERS/hk33_master.blend|hk33_master.blend|weapon
 steyr_aug|weapons/rifles/steyr_aug|--bake --out MASTERS/aug_master.blend|aug_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
