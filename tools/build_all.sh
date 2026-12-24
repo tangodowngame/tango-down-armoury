@@ -40,6 +40,7 @@ skorpion_vz61|weapons/smgs/skorpion_vz61|--bake --out MASTERS/vz61_master.blend|
 hk_psg1|weapons/marksman/hk_psg1|--bake --out MASTERS/psg1_master.blend|psg1_master.blend|weapon
 remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_master.blend|remington_870_master.blend|weapon
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
+benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon
 EOF
 )
 EQUIPMENT=$(cat <<'EOF'

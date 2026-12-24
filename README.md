@@ -48,7 +48,7 @@ weapons/
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
   marksman/            hk_psg1
-  shotguns/            remington_870, franchi_spas12
+  shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
   optics/              binoculars, goggles
@@ -124,7 +124,7 @@ takes one has it in an option collection, hidden on the master:
 
 | Attachment | Fits | Collection |
 |---|---|---|
-| CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45 | `Sight_M68` |
+| CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45, XM1014 (on its top rail) | `Sight_M68` |
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
