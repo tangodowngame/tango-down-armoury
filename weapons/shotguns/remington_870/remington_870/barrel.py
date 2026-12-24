@@ -2,13 +2,12 @@ import math
 
 from weapon_kit import mesh
 from weapon_kit.scene import finish, part
+from weapon_kit.shotgun import BORE_R, SEGS
+from weapon_kit.shotgun.barrel import turned
 
 from . import frame
 from .frame import P, Y, mm
 from .shading import name
-
-BORE_R = mm(9.25)
-SEGS = 32
 
 
 def _barrel(bm):
@@ -16,9 +15,9 @@ def _barrel(bm):
     taper = y0 - frame.BARREL_TAPER_END_Y
     length = y0 - frame.MUZZLE_Y
     rb, rm = frame.BARREL_R_BREECH, frame.BARREL_R_MUZZLE
-    profile = [(0.0, BORE_R), (0.0, rb), (taper * 0.25, rb), (taper, rm),
-               (length - mm(0.5), rm), (length, rm - mm(0.5)), (length, BORE_R)]
-    mesh.lathe(bm, profile, (0.0, y0, frame.BORE_Z), (0, -1, 0), SEGS, closed=True)
+    turned(bm, y0, frame.BORE_Z, BORE_R,
+           [(0.0, rb), (taper * 0.25, rb), (taper, rm), (length - mm(0.5), rm),
+            (length, rm - mm(0.5))])
     _bead(bm)
 
 

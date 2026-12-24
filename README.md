@@ -38,7 +38,7 @@ Textures should live inside that folder and ideally a screenshot of a recent ren
 ```
 lib/
   weapon_kit/          shared by every gun: master frame, primitives, scene, finishes,
-                       UV packing, baking, review renders
+                       UV packing, baking, review renders (shotgun/ holds the shapes the shotguns share)
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
@@ -48,7 +48,7 @@ weapons/
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
   marksman/            hk_psg1
-  shotguns/            remington_870
+  shotguns/            remington_870, franchi_spas12
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
   optics/              binoculars, goggles

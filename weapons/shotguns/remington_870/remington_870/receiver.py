@@ -1,7 +1,6 @@
-import math
-
 from weapon_kit import mesh
 from weapon_kit.scene import finish, part
+from weapon_kit.shotgun import receiver as shotgun
 
 from . import frame
 from .frame import P, Y, Z, mm
@@ -20,7 +19,6 @@ LOADING = (1108, 1304)
 LOADING_HALF = mm(11.8)
 LOADING_DEPTH = mm(22.0)
 PINS = ((882, 132), (1010, 131))
-PIN_R = mm(2.4)
 
 PLATE = ((848, 150), (1106, 150), (1100, 163), (1085, 171), (1065, 180), (1045, 188),
          (1025, 192), (1006, 200), (992, 172), (872, 172), (850, 165))
@@ -35,20 +33,6 @@ TRIGGER_WIDTHS = (mm(5.5), mm(5.0), mm(4.2), mm(3.4), mm(2.6))
 RELEASE = ((1018, 176), (1046, 176), (1050, 184), (1040, 190), (1020, 188))
 
 
-def _stadium(c0, c1, r0, r1, r):
-    pts = []
-    cz = (r0 + r1) / 2
-    for i in range(9):
-        a = math.pi * (0.5 + i / 8)
-        pts.append(P(c0 + r + r * math.cos(a),
-                     cz - r * math.sin(a)))
-    for i in range(9):
-        a = math.pi * (-0.5 + i / 8)
-        pts.append(P(c1 - r + r * math.cos(a),
-                     cz - r * math.sin(a)))
-    return pts
-
-
 def _along(line, col):
     for (c0, r0), (c1, r1) in zip(line, line[1:]):
         if c0 <= col <= c1:
@@ -59,31 +43,24 @@ def _along(line, col):
 def _receiver(bm):
     top = OUTLINE[:10]
     (rc0, rr0), (rc1, rr1) = OUTLINE[0], OUTLINE[-1]
-    rings = []
+    stations = []
     for c in STATIONS:
         t = _along(top, c)
         b = rr0 + (rr1 - rr0) * (c - rc0) / (rc1 - rc0) if c < rc1 else rr1
-        rings.append(mesh.rounded_rect(Y(c), frame.RECEIVER_HALF, Z(b), Z(t), FLOOR_R, ROOF_R))
-    mesh.loft(bm, rings)
+        stations.append((Y(c), Z(b), Z(t)))
+    shotgun.body(bm, stations, frame.RECEIVER_HALF, FLOOR_R, ROOF_R)
 
 
 def _pins(bm):
-    h = frame.RECEIVER_HALF
-    for c, r in PINS:
-        y, z = P(c, r)
-        for side in (-1, 1):
-            mesh.lathe(bm, [(0.0, PIN_R), (mm(3.0), PIN_R), (mm(3.6), PIN_R * 0.8),
-                            (mm(4.2), PIN_R * 0.35), (mm(4.2), 0.0)],
-                       (side * (h - mm(3.0)), y, z), (side, 0, 0), 12)
+    shotgun.pins(bm, [P(*p) for p in PINS], frame.RECEIVER_HALF)
 
 
 def _receiver_cuts(bm):
     c0, c1, r0, r1 = frame.EJECTION_PORT
     h = frame.RECEIVER_HALF
-    mesh.prism(bm, _stadium(c0, c1, r0, r1, PORT_R), -h - mm(1.0), -h + mm(9.0))
-    b = frame.RECEIVER_BOTTOM_Z
-    mesh.box(bm, (-LOADING_HALF, Y(LOADING[1]), b - mm(1.0)),
-             (LOADING_HALF, Y(LOADING[0]), b + LOADING_DEPTH))
+    mesh.prism(bm, shotgun.stadium(P, c0, c1, r0, r1, PORT_R), -h - mm(1.0), -h + mm(9.0))
+    shotgun.loading_port(bm, Y(LOADING[1]), Y(LOADING[0]), frame.RECEIVER_BOTTOM_Z, LOADING_HALF,
+                         LOADING_DEPTH)
 
 
 def _plate(bm):
@@ -96,7 +73,7 @@ def _guard(bm):
 
 def _trigger(bm):
     pts = [P(c, r) for c, r in TRIGGER_LINE]
-    mesh.prism(bm, mesh.strip(pts, list(TRIGGER_WIDTHS)), -mm(3.0), mm(3.0))
+    shotgun.trigger(bm, pts, TRIGGER_WIDTHS, mm(3.0))
 
 
 def _safety(bm):

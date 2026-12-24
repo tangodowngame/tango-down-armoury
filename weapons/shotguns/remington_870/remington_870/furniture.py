@@ -1,5 +1,6 @@
 from weapon_kit import mesh
 from weapon_kit.scene import finish, part
+from weapon_kit.shotgun.barrel import action_bars
 
 from . import frame
 from .frame import P, Q, R, Y, Z, mm
@@ -44,11 +45,7 @@ def _forend(bm):
     with mesh.material(1):
         z = frame.TUBE_Z + frame.TUBE_R * 0.55
         front = R(FOREND_REAR, 0.0)[0] - mm(10.0)
-        for side in (-1, 1):
-            x0 = side * BAR_IN
-            x1 = side * (BAR_IN + BAR_T)
-            mesh.box(bm, (min(x0, x1), front, z - BAR_HALF_H),
-                     (max(x0, x1), Y(BAR_REAR_COL), z + BAR_HALF_H))
+        action_bars(bm, front, Y(BAR_REAR_COL), z, BAR_IN, BAR_T, BAR_HALF_H)
 
 
 def _forend_cuts(bm):
