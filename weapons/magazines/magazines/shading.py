@@ -61,6 +61,9 @@ FINISHES = {
     "AugPolymer": dict(base=(0.028, 0.028, 0.029), rough=(0.50, 0.66), metal=0.0,
                        wear_col=(0.06, 0.06, 0.06), wear_rough=0.42, wear=0.5,
                        grime=0.6, peel=0.3, micro="stipple"),
+    "UMPPolymer": dict(base=(0.022, 0.0225, 0.024), rough=(0.50, 0.66), metal=0.0,
+                       wear_col=(0.055, 0.055, 0.057), wear_rough=0.42, wear=0.5,
+                       grime=0.6, peel=0.3, micro="stipple"),
 }
 
 LIPS = (0.020, 0.026)
@@ -75,6 +78,9 @@ HK33_IN_WELL = (0.004, 0.024)
 FAMAS_LIPS = (0.030, 0.036)
 FAMAS_FLOOR = (-0.112, -0.100)
 FAMAS_IN_WELL = (-0.018, 0.0)
+UMP45_LIPS = (0.043, 0.050)
+UMP45_FLOOR = (-0.189, -0.178)
+UMP45_IN_WELL = (0.004, 0.024)
 
 
 def _rubbed(lips_at, floor_at, well_at):
@@ -151,6 +157,7 @@ EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "MagSteel": _rubbed(G3_LIPS, G3_FLOOR, G3_IN_WELL),
           "HK33Steel": _rubbed(HK33_LIPS, HK33_FLOOR, HK33_IN_WELL),
           "FAMASAlloy": _rubbed(FAMAS_LIPS, FAMAS_FLOOR, FAMAS_IN_WELL),
+          "UMPPolymer": _rubbed(UMP45_LIPS, UMP45_FLOOR, UMP45_IN_WELL),
           "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
           "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
@@ -167,7 +174,7 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "AUG30_Body": {"rub": 0.5}, "AUG30_Plate": {"rub": 0.7},
               "AK762AG4_Mag30": {"rub": 0.6}, "AK545BLK_Mag30": {"rub": 0.6},
               "AK762SLAB_Mag30": {"rub": 0.8}, "AK762WAF_Mag30": {"rub": 0.8},
-              "AK545BAK_Mag30": {"rub": 0.6}}
+              "AK545BAK_Mag30": {"rub": 0.6}, "UMP45_Mag25": {"rub": 0.6}}
 
 
 def sources():

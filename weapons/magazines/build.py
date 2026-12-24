@@ -10,7 +10,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
 from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, hk33_25, p90_50,
-                       stanag, stanag_window)
+                       stanag, stanag_window, ump45_25)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
@@ -42,6 +42,9 @@ MAGAZINES = {
                    lambda m: ak545.place(m, mat("AKPlum"), mat("AKSteel"), mat("SteelCase"),
                                          mat("Copper"))),
     "AUG30": ("AUG30", aug30.COLLECTION, lambda m: aug30.place(m.to_translation())),
+    "UMP45Mag25": ("UMP45", ump45_25.COLLECTION,
+                   lambda m: ump45_25.place(ump45_25.COLLECTION, m.to_translation(), 0.0,
+                                            mat("UMPPolymer"), mat("Brass"), mat("Copper"))),
 }
 PAINT = {"AUG30": lambda ts, obs: aug30.paint_rounds(ts.image("AUG30", "bc"), obs[0])}
 MAGAZINES.update({o.set_name: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat))

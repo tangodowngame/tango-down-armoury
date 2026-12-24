@@ -1,5 +1,5 @@
 from attachments import cco
-from weapon_kit import mesh
+from weapon_kit import mesh, rail
 from weapon_kit.scene import finish, part
 
 from . import dot_sight, sights
@@ -40,28 +40,10 @@ def _rail(bm):
                             (-RAIL_HALF, floor + mm(0.8))], a, b)
 
 
-def _saddle(bm):
-    """The clamp under the ring's foot: jaws under the rail's edges, a bolt and its knob."""
-    y0, y1 = SADDLE_Y
-    under = RAIL_TOP - mm(5.0)
-    for side in (1, -1):
-        x0, x1 = sorted((side * (RAIL_HALF + mm(0.3)), side * (RAIL_HALF + mm(3.4))))
-        jaw = [(y0, under, mm(1.0)), (y1, under, mm(1.0)), (y1, SADDLE_TOP, mm(1.0)),
-               (y0, SADDLE_TOP, mm(1.0))]
-        mesh.slab(bm, jaw, x0, x1, mm(0.8), steps=1, segs=1)
-    mesh.box(bm, (-RAIL_HALF - mm(1.5), y0 + mm(0.6), RAIL_TOP + mm(0.2)),
-             (RAIL_HALF + mm(1.5), y1 - mm(0.6), SADDLE_TOP - mm(0.05)))
-    y, z = (y0 + y1) / 2, RAIL_TOP - mm(1.2)
-    mesh.lathe(bm, [(0, 0), (0, mm(5.6)), (mm(4.6), mm(5.6)), (mm(5.4), mm(4.8)), (mm(5.4), 0)],
-               (-RAIL_HALF - mm(3.2), y, z), (-1, 0, 0), 12)
-    mesh.lathe(bm, [(0, 0), (0, mm(3.6)), (mm(1.6), mm(3.6)), (mm(2.2), mm(3.0)), (mm(2.2), 0)],
-               (RAIL_HALF + mm(3.2), y, z), (1, 0, 0), 12)
-
-
 def _mount(bm):
     dot_sight.bridge(bm)
     _rail(bm)
-    _saddle(bm)
+    rail.saddle(bm, *SADDLE_Y, RAIL_TOP, SADDLE_TOP, RAIL_HALF)
     dot_sight.clamp_screw(bm)
 
 

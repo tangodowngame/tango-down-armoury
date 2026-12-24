@@ -18,6 +18,9 @@ FINISHES = {
     "Steel": dict(base=(0.06, 0.06, 0.062), rough=(0.42, 0.58), metal=0.4,
                   wear_col=(0.20, 0.20, 0.205), wear_rough=0.32, wear=0.6,
                   grime=0.6, peel=0.2, micro="mottle"),
+    "GripBlack": dict(base=(0.022, 0.022, 0.023), rough=(0.58, 0.74), metal=0.0,
+                      wear_col=(0.055, 0.055, 0.056), wear_rough=0.45, wear=0.5,
+                      grime=0.6, peel=0.3, micro="stipple"),
     "Bore": dict(base=(0.008, 0.008, 0.008), rough=(0.85, 0.95), metal=0.0,
                  wear_col=(0.008, 0.008, 0.008), wear_rough=0.9, wear=0.0, grime=0.0,
                  peel=0.0),
@@ -26,7 +29,8 @@ FINISHES = {
 # Object properties the finishes read: how much hands rub a part, and which can it is.
 PROPERTIES = {"_SightM68": {"rub": 0.5}, "_M68Riser": {"rub": 0.4},
               "_RifleCan": {"rub": 0.5, "can": 1}, "_PistolCan": {"rub": 0.5, "can": 2},
-              "_PistolThread": {"rub": 0.3}}
+              "_PistolThread": {"rub": 0.3}, "_Foregrip": {"rub": 0.7},
+              "_ForegripClamp": {"rub": 0.5}}
 SOOT = (0.008, 0.0075, 0.007)
 MARKS = {}
 

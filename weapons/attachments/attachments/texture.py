@@ -11,6 +11,7 @@ SETS = {
     "CCO": ("_SightM68", "_M68Riser"),
     "RifleCan": ("_RifleCan",),
     "PistolCan": ("_PistolCan", "_PistolThread"),
+    "Foregrip": ("_Foregrip", "_ForegripClamp"),
 }
 BAKE = "blender -b --factory-startup --python weapons/attachments/build.py -- %s"
 
