@@ -41,6 +41,7 @@ hk_psg1|weapons/marksman/hk_psg1|--bake --out MASTERS/psg1_master.blend|psg1_mas
 remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_master.blend|remington_870_master.blend|weapon
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
 benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon
+rpg_7|weapons/launchers/rpg_7|--bake --out MASTERS/rpg_7_master.blend|rpg_7_master.blend|weapon
 EOF
 )
 EQUIPMENT=$(cat <<'EOF'

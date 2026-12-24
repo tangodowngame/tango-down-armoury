@@ -49,6 +49,7 @@ weapons/
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
+  launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
   optics/              binoculars, goggles
