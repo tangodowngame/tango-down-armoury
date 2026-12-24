@@ -42,10 +42,10 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS)
-  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45)
+  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip)
   pistols/             glock_17, hk_usp, makarov_pm
-  smgs/                hk_mp5, imi_uzi, fn_p90, skorpion_vz61
+  smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870
@@ -124,9 +124,10 @@ takes one has it in an option collection, hidden on the master:
 
 | Attachment | Fits | Collection |
 |---|---|---|
-| CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle) | `Sight_M68` |
+| CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45 | `Sight_M68` |
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS | `Suppressor` |
-| Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it) | `Suppressor` |
+| Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
+| Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
