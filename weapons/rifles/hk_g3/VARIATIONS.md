@@ -12,11 +12,13 @@ scope first, then the parts that get cheap once those two exist.
 | 1 | G3A4, collapsible stock | end cap, two struts, butt, release lever | everything forward of the end cap |
 | 2 | Scope on a claw mount | claw mount, scope | any stock |
 | 3 | CCO on the same mount | rail top for the mount | shared CCO |
-| 4 | G3SG/1 | cheek riser, bipod | scope, mount, wide handguard |
+| 4 | G3SG/1 | cheek riser | scope, mount, wide handguard |
 | 5 | G3KA4 carbine | short barrel, short handguard and cocking tube | G3A4 stock |
 
 Items 1 and 2 are the request. I would do 3 in the same pass, since it only adds a rail to a mount
 we will already have. Items 4 and 5 can wait until somebody wants them.
+
+The real G3SG/1 has a bipod. Leave it off: the game doesn't use them.
 
 ## 1. Collapsible stock (G3A4)
 
