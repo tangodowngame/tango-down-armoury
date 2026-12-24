@@ -38,13 +38,14 @@ Textures should live inside that folder and ideally a screenshot of a recent ren
 ```
 lib/
   weapon_kit/          shared by every gun: master frame, primitives, scene, finishes,
-                       UV packing, baking, review renders (shotgun/ holds the shapes the shotguns share)
+                       UV packing, baking, review renders (shotgun/ and pistol/ hold the
+                       shapes the shotguns and the newer pistols share)
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip)
-  pistols/             glock_17, hk_usp, makarov_pm
+  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
   marksman/            hk_psg1

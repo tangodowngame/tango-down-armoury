@@ -32,6 +32,7 @@ steyr_aug|weapons/rifles/steyr_aug|--bake --out MASTERS/aug_master.blend|aug_mas
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon
+beretta_92fs|weapons/pistols/beretta_92fs|--bake --out MASTERS/beretta_92fs_master.blend|beretta_92fs_master.blend|weapon
 hk_mp5|weapons/smgs/hk_mp5|--bake --out MASTERS/mp5_master.blend|mp5_master.blend|weapon
 hk_ump|weapons/smgs/hk_ump|--bake --out MASTERS/ump45_master.blend|ump45_master.blend|weapon
 imi_uzi|weapons/smgs/imi_uzi|--texture --bake --out MASTERS/uzi_master.blend|uzi_master.blend|weapon
