@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
-from magazines import (ak545, ak762, aug30, cmag556, fal20, g3_20, hk33_25, p90_50,
+from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, hk33_25, p90_50,
                        stanag, stanag_window)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
@@ -46,6 +46,9 @@ MAGAZINES = {
 PAINT = {"AUG30": lambda ts, obs: aug30.paint_rounds(ts.image("AUG30", "bc"), obs[0])}
 MAGAZINES.update({o.set_name: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat))
                   for o in ak_options.OPTIONS})
+MAGAZINES["FAMASMag25"] = ("FAMAS", famas_25.COLLECTION,
+                           lambda m: famas_25.place(famas_25.COLLECTION, m.to_translation(),
+                                                    mat("FAMASAlloy"), mat("Brass"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 

@@ -365,3 +365,23 @@ def rounded_rect(y, half, z0, z1, r_bottom, r_top, corner=3):
 
 def tris(bm):
     return sum(len(f.verts) - 2 for f in bm.faces)
+
+
+def flared_cut(bm, profile, x_in, x_out, r, past=mm_(1.0), steps=3, segs=4):
+    """Cutter for a hole of (y, z, radius) points sunk from a side face at x_out to x_in, its
+    mouth rounded over by r. A corner of radius 0 stays sharp all the way out."""
+    side = 1.0 if x_out > x_in else -1.0
+    flat = [p[:2] for p in profile]
+    counts = fillet_steps(flat, segs)
+    layers = [(x_in, 0.0)]
+    for k in range(steps, -1, -1):
+        a = math.pi / 2 * k / steps
+        layers.append((x_out - side * (r - r * math.cos(a)), r - r * math.sin(a)))
+    layers.append((x_out + side * past, r))
+    rings = []
+    for x, out in layers:
+        moved = offset(flat, -out) if out > 1e-9 else flat
+        poly = fillet([(y, z, p[2] + out if p[2] else 0.0) for (y, z), p in zip(moved, profile)], 0.0, segs,
+                      steps=counts)
+        rings.append([(x, y, z) for y, z in poly])
+    loft(bm, rings)

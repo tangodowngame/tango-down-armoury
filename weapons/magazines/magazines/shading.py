@@ -19,6 +19,8 @@ FINISHES = {
                    peel=0.1),
     "MagSteel": kit.FINISHES["MagSteel"],
     "HK33Steel": dict(kit.FINISHES["MagSteel"]),
+    "FAMASAlloy": dict(kit.FINISHES["MagSteel"], base=(0.046, 0.046, 0.049),
+                       rough=(0.42, 0.56)),
     "AKSteel": dict(kit.FINISHES["MagSteel"]),
     "AKEnamel": dict(base=(0.037, 0.036, 0.033), rough=(0.42, 0.58), metal=0.0,
                      wear_col=(0.24, 0.24, 0.235), wear_rough=0.32, wear=1.0,
@@ -70,6 +72,9 @@ G3_IN_WELL = (-0.004, 0.002)
 HK33_LIPS = (0.040, 0.046)
 HK33_FLOOR = (-0.084, -0.076)
 HK33_IN_WELL = (0.004, 0.024)
+FAMAS_LIPS = (0.030, 0.036)
+FAMAS_FLOOR = (-0.112, -0.100)
+FAMAS_IN_WELL = (-0.018, 0.0)
 
 
 def _rubbed(lips_at, floor_at, well_at):
@@ -145,6 +150,7 @@ def _ak_steel(g, co, m, col, rough, wear):
 EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "MagSteel": _rubbed(G3_LIPS, G3_FLOOR, G3_IN_WELL),
           "HK33Steel": _rubbed(HK33_LIPS, HK33_FLOOR, HK33_IN_WELL),
+          "FAMASAlloy": _rubbed(FAMAS_LIPS, FAMAS_FLOOR, FAMAS_IN_WELL),
           "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
           "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
@@ -155,6 +161,7 @@ HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZI
 
 PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "CMAG_Mag100": {"rub": 0.7}, "G3_Mag20": {"rub": 0.6}, "HK33_Mag25": {"rub": 0.6},
+              "FAMAS_Mag25": {"rub": 0.6},
               "P90MAG_Mag50": {"rub": 0.4}, "FAL20_Mag20": {"rub": 0.6},
               "AK762_Mag30": {"rub": 0.8}, "AK545_Mag30": {"rub": 0.6},
               "AUG30_Body": {"rub": 0.5}, "AUG30_Plate": {"rub": 0.7},

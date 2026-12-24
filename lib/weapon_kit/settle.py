@@ -7,9 +7,10 @@ from . import scene
 from .mesh import mm_ as mm
 
 
-def settle(ob, merge=mm(0.08), sharp=None):
+def settle(ob, merge=mm(0.08), sharp=None, dissolve=True):
     """Apply the Boolean and clear the slivers it leaves where surfaces nearly meet, so that
-    the bevel has whole faces to work on. sharp marks creases in place of the bevel."""
+    the bevel has whole faces to work on. sharp marks creases in place of the bevel.
+    dissolve=False keeps every edge, for a mesh that is to be cut again."""
     mods = [(m, m.show_viewport) for m in ob.modifiers]
     for m, _ in mods:
         m.show_viewport = m.name == "Cut"
@@ -23,8 +24,9 @@ def settle(ob, merge=mm(0.08), sharp=None):
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge)
     bmesh.ops.dissolve_degenerate(bm, dist=merge, edges=bm.edges)
-    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.4), verts=bm.verts, edges=bm.edges,
-                             delimit={"MATERIAL"})
+    if dissolve:
+        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.4), verts=bm.verts,
+                                 edges=bm.edges, delimit={"MATERIAL"})
     if sharp is not None:
         for e in bm.edges:
             e.smooth = e.is_manifold and e.calc_face_angle(math.pi) < math.radians(sharp)

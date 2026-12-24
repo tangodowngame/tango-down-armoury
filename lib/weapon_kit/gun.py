@@ -17,18 +17,35 @@ def mm(v):
 
 class Gun:
     """`measure` takes the Gun and returns its figures; `studio_views` maps a name to (target,
-    camera offset, lens)."""
+    camera offset, lens). `replaces` maps an option to the default collection it takes the place
+    of, which is hidden while the option shows."""
 
     def __init__(self, build, texture, measure, review, collections, options, studio_views,
-                 blockout, master):
+                 blockout, master, replaces=None):
         self.build, self.texture, self.measure = build, texture, measure
         self.review, self.studio_views = review, studio_views
         self.collections, self.options = collections, options
         self.blockout, self.master = blockout, master
+        self.replaces = dict(replaces or {})
 
     def show_options(self, *names):
         for col in self.options:
             kit.show([col], col in names)
+        for option, default in self.replaces.items():
+            kit.show([default], option not in names)
+
+    def chosen(self, argv):
+        """`--options` alone shows every option, `--options A,B` only those named."""
+        if "--options" not in argv:
+            return ()
+        rest = argv[argv.index("--options") + 1:]
+        if not rest or rest[0].startswith("--"):
+            return tuple(self.options)
+        names = tuple(rest[0].split(","))
+        unknown = [n for n in names if n not in self.options]
+        if unknown:
+            raise SystemExit("no option %s (options: %s)" % (unknown, ", ".join(self.options)))
+        return names
 
     def meshes(self):
         return [ob for col in self.collections if col not in (scene.CUTTERS, *self.options)
@@ -73,6 +90,7 @@ class Gun:
         def arg(name, default=None):
             return argv[argv.index(name) + 1] if name in argv else default
         bake = "--bake" in argv
+        options = self.chosen(argv)
         out = arg("--out", self.master if bake else self.blockout)
         self.build()
         texel = self.texture() if bake else None
@@ -85,8 +103,8 @@ class Gun:
         if "--studio" in argv:
             self.run_studio(arg("--studio"))
         self.review.cleanup()
-        if "--options" in argv:
-            self.show_options(*self.options)
+        if options:
+            self.show_options(*options)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
         print("wrote", out, os.path.getsize(out), "bytes")
