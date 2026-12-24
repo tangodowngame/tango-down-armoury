@@ -21,17 +21,23 @@ RECEIVER = _names("Receiver", "EndCap", "CockingTube", "CockingPiece",
 BARREL = _names("Barrel", "FlashHider", "CockingHandle", "SlingStud", "StockFittings",
                 "GripScrew")
 FURNITURE = _names("Handguard", "Stock", "ButtPlate", "Grip")
+STOCK_SLIDE = _names("SlideCap", "SlideStock", "SlideLever", "SlideSling")
 MAGAZINE = "G3Mag20"
+SHARED = ("RifleCan", "Scope4x24")
 
 
 def texsets():
     sets = {"Receiver": RECEIVER, "Barrel": BARREL, "Furniture": FURNITURE,
+            "StockSlide": STOCK_SLIDE, "ScopeMount": _names("ScopeMount"),
             MAGAZINE: magazines.objects(MAGAZINE, "G3")}
-    can = attachments.fit("RifleCan", "G3A3")
-    sets.update(can["sets"])
-    return TextureSets("G3A3", TEXTURES, sets, ("Barrel",),
-                       homes={MAGAZINE: magazines.home(), **can["homes"]},
-                       shipped={MAGAZINE: magazines.loader(MAGAZINE), **can["shipped"]})
+    homes, shipped = {MAGAZINE: magazines.home()}, {MAGAZINE: magazines.loader(MAGAZINE)}
+    for name in SHARED:
+        shared = attachments.fit(name, "G3A3")
+        sets.update(shared["sets"])
+        homes.update(shared["homes"])
+        shipped.update(shared["shipped"])
+    return TextureSets("G3A3", TEXTURES, sets, ("Barrel", "StockSlide", "ScopeMount"),
+                       homes=homes, shipped=shipped)
 
 
 TEXSETS = texsets()

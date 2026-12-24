@@ -4,7 +4,7 @@ from weapon_kit.hk_rifle import points
 from weapon_kit.hk_rifle import receiver as rifle
 
 from . import frame, furniture, lower, shading
-from .frame import FRAME, P, Y, Z, made, mm
+from .frame import FRAME, P, Y, Z, fixed, made, mm
 
 WELL = [(983, 152, 2), (1147, 152, 2), (1140, 200, 4), (1128, 250, 2), (1118, 247.5, 1),
         (985, 195, 3)]
@@ -65,7 +65,7 @@ def _carrier(bm):
 def build():
     steel = shading.STEEL
     made("Receiver", _receiver, steel, 0.6, segments=1, cut=_receiver_cuts)
-    made("EndCap", _cap, steel, 0.6, segments=1, cut=_cap_cuts)
+    fixed("EndCap", _cap, steel, 0.6, segments=1, cut=_cap_cuts)
     made("CockingTube", _tube, steel, 0.4, segments=1,
          cut=lambda bm: rifle.cocking_slot(bm, *SLOT, frame.TUBE_Z))
     made("CockingPiece", lambda bm: rifle.cocking_piece(bm, Y(590), Y(735), frame.TUBE_Z),

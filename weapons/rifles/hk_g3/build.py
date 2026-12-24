@@ -17,10 +17,10 @@ from weapon_kit.gun import Gun, mm
 from attachments import shading as attachment_shading
 from magazines import g3_20
 from magazines import shading as magazine_shading
-from g3 import (barrel, frame, furniture, lower, markings, receiver, review, shading, sights,
-                suppressor, texsets)
+from g3 import (barrel, frame, furniture, lower, markings, receiver, review, scope, shading,
+                sights, stock_slide, suppressor, texsets)
 
-PARTS = (receiver, barrel, sights, lower, furniture, suppressor)
+PARTS = (receiver, barrel, sights, lower, furniture, stock_slide, scope, suppressor)
 
 
 def build():
@@ -51,6 +51,9 @@ def measure(gun):
     lo, hi = gun.bounds()
     blo, bhi = kit.bounds_of([bpy.data.objects["G3A3_Barrel"]])
     hlo, hhi = kit.bounds_of([bpy.data.objects["G3A3_FlashHider"]])
+    _, stock_hi = kit.bounds_of([bpy.data.objects["G3A3_SlideStock"]])
+    options = [ob for col in (frame.STOCK_SLIDE, frame.SCOPE)
+               for ob in bpy.data.collections[col].objects if ob.type == "MESH"]
     return {
         "overall_mm": mm(hi.y - lo.y),
         "height_mm": mm(hi.z - lo.z),
@@ -61,8 +64,12 @@ def measure(gun):
         "sight_radius_mm": mm(sights.APERTURE_Y - frame.FRONT_POST_Y),
         "muzzle_y_mm": mm(lo.y),
         "bore_z_mm": mm(frame.BORE_Z),
-        "published": {"overall_mm": 1025, "barrel_mm": 450, "sight_radius_mm": 572,
-                      "height_mm": 220, "width_mm": 45, "hider_diameter_mm": 22},
+        "slide_extended_mm": mm(stock_hi.y - lo.y),
+        "collapsed_mm": mm(stock_hi.y - stock_slide.TRAVEL - lo.y),
+        "option_tris": kit.all_tris(options),
+        "published": {"overall_mm": 1025, "collapsed_mm": 840, "barrel_mm": 450,
+                      "sight_radius_mm": 572, "height_mm": 220, "width_mm": 45,
+                      "hider_diameter_mm": 22},
         **gun.tris(),
     }
 
@@ -79,8 +86,9 @@ STUDIO = {
 }
 
 
-GUN = Gun(build, texture, measure, review.REVIEW, frame.COLLECTIONS, (frame.SUPPRESSOR,), STUDIO,
-          live.out(frame.WEAPON, "blockout", "g3_blockout.blend"), outdir.master("g3_master.blend"))
+GUN = Gun(build, texture, measure, review.REVIEW, frame.COLLECTIONS, frame.OPTIONS, STUDIO,
+          live.out(frame.WEAPON, "blockout", "g3_blockout.blend"), outdir.master("g3_master.blend"),
+          replaces={frame.STOCK_SLIDE: frame.STOCK_FIXED})
 
 if __name__ == "__main__":
     GUN.main()

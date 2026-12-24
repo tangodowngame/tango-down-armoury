@@ -49,6 +49,10 @@ MAG_CATCH = (0.0, Y(1126), Z(249))
 MAG_TILT = -math.degrees(math.atan2(14.0, 191.0))
 
 SUPPRESSOR = "Suppressor"
-COLLECTIONS = ("Base", "Mag_20", SUPPRESSOR, "Cutters")
+STOCK_FIXED, STOCK_SLIDE = "Stock_Fixed", "Stock_Slide"
+SCOPE = "Scope_4x24"
+OPTIONS = (SUPPRESSOR, STOCK_SLIDE, SCOPE)
+COLLECTIONS = ("Base", "Mag_20", STOCK_FIXED, *OPTIONS, "Cutters")
 ROOT = "g3a3_master"
 made = Maker("G3A3")
+fixed, sliding = made.into(STOCK_FIXED), made.into(STOCK_SLIDE)

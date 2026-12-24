@@ -128,12 +128,16 @@ takes one has it in an option collection, hidden on the master:
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
+| 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
 flash hider up to 23.5 mm across), and `attachments.fit("RifleCan", prefix)` in the gun's
 `texsets.py`. `--options` on a gun's build shows its options in the saved file; name some
 (`--options Suppressor,Guard_G2`) to show only those.
+
+The G3A4 is the G3 with its sliding stock: `--options Stock_Slide,Scope_4x24` shows it with the
+scope. To collapse the stock, move `G3A3_SlideStock` 185 mm towards the muzzle.
 
 ## Equipment
 

@@ -1,7 +1,7 @@
 from weapon_kit.hk_rifle import furniture as rifle
 
 from . import shading
-from .frame import FRAME, made
+from .frame import FRAME, fixed, made
 
 FOREND = rifle.Forend(
     FRAME, 333.0, 994.0, 88.0, 153.0,
@@ -30,4 +30,4 @@ def _forend_cuts(bm):
 def build():
     made("Handguard", FOREND.build, shading.FURNITURE, 0.6, segments=1, cut=_forend_cuts)
     made("SlingStud", lambda bm: rifle.clip(bm, FRAME, CLIP_X), shading.STEEL, 0.3, segments=1)
-    STOCK.make(made, shading.FURNITURE, shading.BUTT, shading.STEEL)
+    STOCK.make(fixed, shading.FURNITURE, shading.BUTT, shading.STEEL)

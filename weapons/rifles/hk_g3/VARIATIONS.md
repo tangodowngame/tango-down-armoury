@@ -1,5 +1,8 @@
 # G3 variations: brief
 
+**Built so far: 1 and 2**, as the options `Stock_Slide` and `Scope_4x24`. What changed on the way is
+under "As built".
+
 The G3 build makes one rifle: the G3A3, with olive furniture, the wide handguard, a fixed stock
 and an optional suppressor. The real rifle was sold as a family, and most of that family differs
 by a stock, a barrel or something clamped on top. This brief covers a collapsible stock and a
@@ -77,6 +80,23 @@ the default.
 
 New texture sets: `StockSlide` for the G3, `ScopeMount` for the G3, and `Scope4x24` shared. The
 existing three sets do not change.
+
+## As built
+
+- The stock is an option that takes the fixed stock's place, not a variant. The parts in front of
+  the end cap are the same on both rifles, so a variants table would have had one line in it.
+- The stock and mount are the G3's own shapes, in `g3/stock_slide.py` and `g3/scope.py`. The photos
+  show a butt, end cap and mount that differ from the MP5's, so nothing moved to the shared package.
+- The struts look 14 to 16 mm tall in three photos, but the channel is 10 mm high. Each one is
+  modelled as a web in the channel with a taller flange outside it. That section is a guess.
+- The mount is a tall one that leaves the iron sights in view under it, as on the G3SG/1 in
+  `imfdb-15-G3-SG1-left-side.jpg` (in `refs/heckler-koch-g3`).
+- The scope's length (223 mm), tube (27 mm), ends (32.5 mm) and height over the bore (87.5 mm) are
+  the Z24's, from its manual and two dealers. We still have no picture we can use, so its turrets
+  and rings are guesses.
+- The three existing sets were baked again. The end cap moved to its own collection, which changes
+  the order the UVs are packed in. The meshes are the same.
+- The CCO on this mount (item 3) isn't built.
 
 ## Done means
 

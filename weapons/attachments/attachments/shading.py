@@ -28,6 +28,7 @@ FINISHES = {
 
 # Object properties the finishes read: how much hands rub a part, and which can it is.
 PROPERTIES = {"_SightM68": {"rub": 0.5}, "_M68Riser": {"rub": 0.4},
+              "_Scope4x24": {"rub": 0.5}, "_Scope4x24Rings": {"rub": 0.4},
               "_RifleCan": {"rub": 0.5, "can": 1}, "_PistolCan": {"rub": 0.5, "can": 2},
               "_PistolThread": {"rub": 0.3}, "_Foregrip": {"rub": 0.7},
               "_ForegripClamp": {"rub": 0.5}}
