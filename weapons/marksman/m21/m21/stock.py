@@ -36,7 +36,7 @@ SIDES = 36
 BUTT = [(300, 82), (345, 81), (400, 78), (480, 80), (560, 85), (660, 96), (760, 112), (800, 121), (838, 137), (850, 142)]
 PLATE_BACK = [(300, 48), (340, 48), (425, 50), (500, 52), (600, 58), (700, 68), (780, 85), (830, 106), (842, 127), (850, 134)]
 REST_BACK = [(420, 40), (432, 33), (450, 30), (500, 31), (600, 38), (700, 50), (780, 72), (825, 100), (838, 122), (850, 130)]
-PLATE_TOP, REST_TOP = 341.0, 426.0
+PLATE_TOP, REST_TOP, CROWN = 341.0, 426.0, 0.08
 HINGE = P(44, 437)
 STEP = (224.0, 343.5)  # where the wood is let down for the plate's tang
 
@@ -91,13 +91,14 @@ def _ring(c):
 
 def _end_ring(line, k=0.0, beyond=250.0, top=None, grow=0.0, flat=0.0):
     """A ring whose points lie on a curved end: k = 0 on `line` (row, column), 1 at `beyond`.
-    Nothing stands above the row `flat`."""
+    Above the row `flat` the section is pressed down to a slight crown: a dead flat top would put
+    its points in one line, and the strip that closes the end there would have no area."""
     ring = []
     for a in _angles():
         c = 100.0
         for _ in range(4):
             x, r = _point(max(c, 82.0), a, top, grow)
-            r = max(r, flat)
+            r = max(r, flat - (flat - r) * CROWN)
             c = lerp_line(line, r) * (1 - k) + beyond * k
         ring.append((mm(x), Y(c), Z(r)))
     return ring
