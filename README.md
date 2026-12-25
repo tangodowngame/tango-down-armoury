@@ -46,7 +46,7 @@ lib/
 weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope)
-  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs
+  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
   marksman/            hk_psg1, dragunov_svd
@@ -130,7 +130,7 @@ takes one has it in an option collection, hidden on the master:
 |---|---|---|
 | CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45, XM1014 (on its top rail) | `Sight_M68` |
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS, G36K, G36C (`Suppressor_C`) | `Suppressor` |
-| Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
+| Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), SIG P226, UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |

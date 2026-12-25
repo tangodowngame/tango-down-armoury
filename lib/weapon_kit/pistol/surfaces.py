@@ -48,3 +48,13 @@ def strap_lines(g, co, z0, z1, y_front, pitch, soft=0.002, prop="strap_lines"):
     lines = g.ramp(g.math("COSINE", g.math("MULTIPLY", w["X"], 2 * math.pi / pitch)), 0.2, 0.9)
     return g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", lines, faces),
                                      shading.band(g, w["Z"], z0, z1, soft)), g.attr(prop))
+
+
+def cross_ribs(g, co, z0, z1, pitch, facing, soft=0.001, prop="cross_ribs"):
+    """Fine grooves across a strap between two heights, on faces turned forward (facing -1) or
+    back (facing 1)."""
+    w, n = markings.world(g, co), markings.normal(g)
+    faces = g.ramp(g.math("MULTIPLY", n["Y"], float(facing)), 0.35, 0.6)
+    lines = g.ramp(g.math("COSINE", g.math("MULTIPLY", w["Z"], 2 * math.pi / pitch)), 0.2, 0.9)
+    return g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", lines, faces),
+                                     shading.band(g, w["Z"], z0, z1, soft)), g.attr(prop))
