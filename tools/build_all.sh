@@ -30,6 +30,7 @@ hk_33|weapons/rifles/hk_33|--bake --out MASTERS/hk33_master.blend|hk33_master.bl
 hk_g36|weapons/rifles/hk_g36|--bake --out MASTERS/hk_g36_master.blend|hk_g36_master.blend|weapon
 famas|weapons/rifles/famas|--bake --out MASTERS/famas_master.blend|famas_master.blend|weapon
 steyr_aug|weapons/rifles/steyr_aug|--bake --out MASTERS/aug_master.blend|aug_master.blend|weapon
+ak_47|weapons/rifles/ak_47|--bake --out MASTERS/ak_47_master.blend|ak_47_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon

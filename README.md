@@ -41,6 +41,7 @@ lib/
                        UV packing, baking, review renders (shotgun/ and pistol/ hold the
                        shapes the shotguns and the newer pistols share, belt_fed/ the linked
                        belt and the feed tray of a belt-fed gun)
+  weapon_kit/ak/       AK shapes (sights, gas system, cover, controls, wood) with their sizes as arguments
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
@@ -49,6 +50,7 @@ weapons/
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
+                       ak_47 (Type 3, slab-sided magazine as an option)
   marksman/            hk_psg1, dragunov_svd
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw
