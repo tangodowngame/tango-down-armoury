@@ -43,12 +43,12 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36)
-  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD)
+  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
-  marksman/            hk_psg1
+  marksman/            hk_psg1, dragunov_svd
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
@@ -131,6 +131,7 @@ takes one has it in an option collection, hidden on the master:
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
+| PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -144,6 +145,10 @@ scope. To collapse the stock, move `G3A3_SlideStock` 185 mm towards the muzzle.
 The G36C is the G36K with its front end, carry handle and stock replaced:
 `--options Front_C,Handle_C,Stock_C` shows it. To fold either stock, turn `G36_Stock` or
 `G36_StockC` 180 degrees about Z; its origin is on the hinge.
+
+The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
+the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
+fits it on another gun's left side.
 
 ## Equipment
 
