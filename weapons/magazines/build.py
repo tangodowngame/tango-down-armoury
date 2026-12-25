@@ -9,8 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
-from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, hk33_25, p90_50,
-                       stanag, stanag_window, ump45_25)
+from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, g36_30, hk33_25,
+                       p90_50, stanag, stanag_window, ump45_25)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
@@ -52,6 +52,10 @@ MAGAZINES.update({o.set_name: (o.prefix, o.collection, lambda m, o=o: o.place(m,
 MAGAZINES["FAMASMag25"] = ("FAMAS", famas_25.COLLECTION,
                            lambda m: famas_25.place(famas_25.COLLECTION, m.to_translation(),
                                                     mat("FAMASAlloy"), mat("Brass"), mat("Copper")))
+MAGAZINES["G36Mag30"] = ("G36MAG", g36_30.COLLECTION,
+                         lambda m: g36_30.place(g36_30.COLLECTION, m.to_translation(),
+                                                mat("G36Smoke"), mat("UMPPolymer"), mat("Brass"),
+                                                mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 
@@ -99,6 +103,7 @@ def preview(out):
         texture.loader(name)(obs)
     bake.apply_materials(ts, sets, shading.names(), shading.images())
     p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
+    g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
     uv.put_back(state)
     bpy.context.view_layer.update()
     for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.parent is not None
@@ -127,6 +132,8 @@ def main():
         bake.apply_materials(ts, baked, shading.names(), shading.images())
         if "P90Mag50" in baked:
             p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
+        if "G36Mag30" in baked:
+            g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, copy=True)
 
 

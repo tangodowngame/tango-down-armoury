@@ -22,6 +22,7 @@ SETS = {
     "FAL20": ("_Mag20", "_Follower", "_Rounds"),
     "AUG30": ("_Body", "_Plate", "_Rounds"),
     "UMP45Mag25": ("_Mag25", "_Rounds"),
+    "G36Mag30": ("_Mag30", "_Fittings", "_Rounds"),
 }
 SETS.update({o.set_name: ("_Mag30", "_Rounds") for o in ak_options.OPTIONS})
 

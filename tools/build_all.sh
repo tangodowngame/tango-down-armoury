@@ -27,6 +27,7 @@ ak_family|weapons/rifles/ak_family|--texture --out MASTERS/akm_master.blend|akm_
 fn_fal|weapons/rifles/fn_fal|--bake|fal_master.blend|weapon
 hk_g3|weapons/rifles/hk_g3|--bake --out MASTERS/g3_master.blend|g3_master.blend|weapon
 hk_33|weapons/rifles/hk_33|--bake --out MASTERS/hk33_master.blend|hk33_master.blend|weapon
+hk_g36|weapons/rifles/hk_g36|--bake --out MASTERS/hk_g36_master.blend|hk_g36_master.blend|weapon
 famas|weapons/rifles/famas|--bake --out MASTERS/famas_master.blend|famas_master.blend|weapon
 steyr_aug|weapons/rifles/steyr_aug|--bake --out MASTERS/aug_master.blend|aug_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon

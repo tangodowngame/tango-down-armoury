@@ -43,11 +43,11 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, famas, steyr_aug
+  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
   marksman/            hk_psg1
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
@@ -127,7 +127,7 @@ takes one has it in an option collection, hidden on the master:
 | Attachment | Fits | Collection |
 |---|---|---|
 | CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45, XM1014 (on its top rail) | `Sight_M68` |
-| Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS | `Suppressor` |
+| Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS, G36K, G36C (`Suppressor_C`) | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
@@ -140,6 +140,10 @@ flash hider up to 23.5 mm across), and `attachments.fit("RifleCan", prefix)` in 
 
 The G3A4 is the G3 with its sliding stock: `--options Stock_Slide,Scope_4x24` shows it with the
 scope. To collapse the stock, move `G3A3_SlideStock` 185 mm towards the muzzle.
+
+The G36C is the G36K with its front end, carry handle and stock replaced:
+`--options Front_C,Handle_C,Stock_C` shows it. To fold either stock, turn `G36_Stock` or
+`G36_StockC` 180 degrees about Z; its origin is on the hinge.
 
 ## Equipment
 
