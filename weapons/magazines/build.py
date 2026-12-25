@@ -10,7 +10,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
 from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, g36_30, hk33_25,
-                       p90_50, stanag, stanag_window, svd_10, ump45_25)
+                       m249_200, p90_50, stanag, stanag_window, svd_10, ump45_25)
 from magazines import ak_options, shading, texture
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
@@ -59,6 +59,10 @@ MAGAZINES["G36Mag30"] = ("G36MAG", g36_30.COLLECTION,
 MAGAZINES["SVDMag10"] = ("SVDMAG", svd_10.COLLECTION,
                          lambda m: svd_10.place(svd_10.COLLECTION, m.to_translation(),
                                                 mat("SVDSteel"), mat("Brass"), mat("Copper")))
+MAGAZINES["M249Box200"] = ("M249BOX", m249_200.COLLECTION,
+                           lambda m: m249_200.place(m249_200.COLLECTION, m.to_translation(),
+                                                    mat("BoxGreen"), mat("LinkSteel"), mat("Brass"),
+                                                    mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 

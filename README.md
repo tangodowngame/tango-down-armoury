@@ -39,17 +39,19 @@ Textures should live inside that folder and ideally a screenshot of a recent ren
 lib/
   weapon_kit/          shared by every gun: master frame, primitives, scene, finishes,
                        UV packing, baking, review renders (shotgun/ and pistol/ hold the
-                       shapes the shotguns and the newer pistols share)
+                       shapes the shotguns and the newer pistols share, belt_fed/ the linked
+                       belt and the feed tray of a belt-fed gun)
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
   marksman/            hk_psg1, dragunov_svd
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
+  lmgs/                m249_saw
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
@@ -149,6 +151,13 @@ The G36C is the G36K with its front end, carry handle and stock replaced:
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
 fits it on another gun's left side.
+
+The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
+`Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn
+`M249_FeedCover` 80 degrees about X; to fold the carry handle, turn `M249_CarryHandle` -105 degrees
+about Y. The heat shield, front sight and carry handle are children of `M249_Barrel` and come away
+with it. Another belt-fed gun lays its own belt with `weapon_kit.belt_fed`: give `belt.build` a path,
+a round and a `Link`.
 
 ## Equipment
 

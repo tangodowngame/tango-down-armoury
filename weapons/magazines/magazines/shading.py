@@ -68,6 +68,12 @@ FINISHES = {
                      wear_col=(0.075, 0.068, 0.060), wear_rough=0.50, wear=0.4,
                      grime=0.3, peel=0.1, micro="fine"),
     "SVDSteel": dict(kit.FINISHES["MagSteel"], base=(0.017, 0.0174, 0.0185), rough=(0.38, 0.52)),
+    "BoxGreen": dict(base=(0.052, 0.070, 0.050), rough=(0.54, 0.68), metal=0.0,
+                     wear_col=(0.105, 0.130, 0.100), wear_rough=0.46, wear=0.4,
+                     grime=0.5, peel=0.15, micro="stipple"),
+    "LinkSteel": dict(base=(0.026, 0.026, 0.027), rough=(0.48, 0.60), metal=0.3,
+                      wear_col=(0.16, 0.16, 0.165), wear_rough=0.36, wear=0.4,
+                      grime=0.4, peel=0.2, micro="fine"),
 }
 
 LIPS = (0.020, 0.026)
@@ -184,7 +190,8 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "AK762SLAB_Mag30": {"rub": 0.8}, "AK762WAF_Mag30": {"rub": 0.8},
               "AK545BAK_Mag30": {"rub": 0.6}, "UMP45_Mag25": {"rub": 0.6},
               "G36MAG_Mag30": {"rub": 0.6}, "G36MAG_Fittings": {"rub": 0.5},
-              "SVDMAG_Mag10": {"rub": 0.6}}
+              "SVDMAG_Mag10": {"rub": 0.6},
+              "M249BOX_Box200": {"rub": 0.5}, "M249BOX_Belt": {"rub": 0.4}}
 
 
 def sources():
