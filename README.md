@@ -48,7 +48,9 @@ weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box, the PKM's 100-round box)
                        the SG 550's clear 30-round magazine (sg550_30)
                        the Galil's 35-round steel magazine (galil_35)
+                       the M14's 20-round steel magazine (m14_20)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
+                       the 3-9x hunting scope with a one inch tube (scope_3x9)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
@@ -56,6 +58,7 @@ weapons/
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
                        imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
+                       m21 (M21; the plain M14 with its scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw, pkm
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
@@ -143,6 +146,7 @@ takes one has it in an option collection, hidden on the master:
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
+| 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -178,6 +182,12 @@ parent, 100 mm to the rear. To fit the scope to another gun, call `DAY56.place(c
 `at` on top of the rail, midway between the rings, and `attachments.texture.fit("DayScope56", prefix)`.
 `DayScope` in `attachments/day_scope.py` takes the tube, bells, length and ring spacing for a scope of another
 size, which is a texture set of its own.
+
+The M21 wears its scope by default; hide `Scope_M21`, which also holds the side mount, for a plain M14 with
+iron sights. To work the bolt, move `M21_OperatingRod` 80 mm to the rear; the bolt is its child. The scope
+is a size of `DayScope` with rings for a flat bar up to 19.2 mm wide: `SCOPE.place(collection, prefix, at)` in
+`attachments/scope_3x9.py` takes the top of the bar, midway between the rings. The butt plate's shoulder rest
+turns 90 degrees about X on its hinge.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn

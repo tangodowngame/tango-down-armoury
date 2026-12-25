@@ -85,6 +85,7 @@ FINISHES = {
                        grime=0.3, peel=0.1, micro="fine"),
     "GalilSteel": dict(kit.FINISHES["MagSteel"], base=(0.0215, 0.0218, 0.0225), rough=(0.42, 0.56)),
 }
+FINISHES["M14Steel"] = dict(kit.FINISHES["MagSteel"], base=(0.041, 0.0412, 0.0415), rough=(0.48, 0.62), metal=0.1)
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -104,6 +105,9 @@ UMP45_IN_WELL = (0.004, 0.024)
 SVD_LIPS = (0.022, 0.027)
 SVD_FLOOR = (-0.083, -0.072)
 SVD_IN_WELL = (0.004, 0.012)
+M14_LIPS = (0.041, 0.047)
+M14_FLOOR = (-0.095, -0.086)
+M14_IN_WELL = (0.004, 0.016)
 GALIL_LIPS = (0.019, 0.024)
 GALIL_FLOOR = (-0.180, -0.160)
 GALIL_IN_WELL = (0.003, 0.016)
@@ -189,6 +193,7 @@ EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
           "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
+EXTRAS["M14Steel"] = _rubbed(M14_LIPS, M14_FLOOR, M14_IN_WELL)
 HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
            "AKPlum": lambda g, co: ak_marks.stamped_height(g, co, ak545.MAGAZINE),
            "AKBlued": lambda g, co: ak_marks.stamped_height(g, co, ak762.SLAB_MAGAZINE),
@@ -210,6 +215,7 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
 PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "PKMBOX_Flap": {"rub": 1.0},
                    "PKMBOX_Strap": {"rub": 0.6}, "PKMBOX_Belt": {"rub": 0.4}})
 PROPERTIES["GALILMAG_Mag35"] = {"rub": 0.7}
+PROPERTIES["M14MAG_Mag20"] = {"rub": 0.7}
 
 
 def sources():
