@@ -83,6 +83,7 @@ FINISHES = {
     "SG550Smoke": dict(base=(0.036, 0.0265, 0.0195), rough=(0.24, 0.36), metal=0.0,
                        wear_col=(0.095, 0.075, 0.058), wear_rough=0.48, wear=0.4,
                        grime=0.3, peel=0.1, micro="fine"),
+    "GalilSteel": dict(kit.FINISHES["MagSteel"], base=(0.0215, 0.0218, 0.0225), rough=(0.42, 0.56)),
 }
 
 LIPS = (0.020, 0.026)
@@ -103,6 +104,9 @@ UMP45_IN_WELL = (0.004, 0.024)
 SVD_LIPS = (0.022, 0.027)
 SVD_FLOOR = (-0.083, -0.072)
 SVD_IN_WELL = (0.004, 0.012)
+GALIL_LIPS = (0.019, 0.024)
+GALIL_FLOOR = (-0.180, -0.160)
+GALIL_IN_WELL = (0.003, 0.016)
 
 
 def _rubbed(lips_at, floor_at, well_at):
@@ -181,6 +185,7 @@ EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "FAMASAlloy": _rubbed(FAMAS_LIPS, FAMAS_FLOOR, FAMAS_IN_WELL),
           "UMPPolymer": _rubbed(UMP45_LIPS, UMP45_FLOOR, UMP45_IN_WELL),
           "SVDSteel": _rubbed(SVD_LIPS, SVD_FLOOR, SVD_IN_WELL),
+          "GalilSteel": _rubbed(GALIL_LIPS, GALIL_FLOOR, GALIL_IN_WELL),
           "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
           "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
@@ -204,6 +209,7 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "SG550MAG_Mag30": {"rub": 0.6}, "SG550MAG_Fittings": {"rub": 0.5}}
 PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "PKMBOX_Flap": {"rub": 1.0},
                    "PKMBOX_Strap": {"rub": 0.6}, "PKMBOX_Belt": {"rub": 0.4}})
+PROPERTIES["GALILMAG_Mag35"] = {"rub": 0.7}
 
 
 def sources():

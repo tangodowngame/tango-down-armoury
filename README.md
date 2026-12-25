@@ -47,12 +47,14 @@ lib/
 weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box, the PKM's 100-round box)
                        the SG 550's clear 30-round magazine (sg550_30)
+                       the Galil's 35-round steel magazine (galil_35)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
+                       imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw, pkm
@@ -135,6 +137,7 @@ takes one has it in an option collection, hidden on the master:
 | CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45, XM1014 (on its top rail) | `Sight_M68` |
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS, G36K, G36C (`Suppressor_C`) | `Suppressor` |
 | Rifle suppressor | SG 552, SG 551 (`Suppressor_551`) | `Suppressor` |
+| Rifle suppressor | Galil SAR, its ARM front end (`Suppressor_ARM`) | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), SIG P226, UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
@@ -158,6 +161,12 @@ The SG 551 is the SG 552 with its front end replaced: `--options Front_551` show
 `--options Front_551,Suppressor_551` adds its suppressor. To fold the stock, turn `SG552_Stock` 180
 degrees about Z; its origin is on the hinge. To work the bolt, move `SG552_BoltCarrier` 100 mm to the
 rear. The magazine is curved, so it leaves the well along its own curve, not straight down.
+
+The Galil is the short SAR. `--options Front_ARM` shows it with the ARM's long barrel and wooden guard
+in place of its own front end, and `--options Front_ARM,Suppressor_ARM` adds the suppressor. To fold the
+stock, turn `GALIL_Stock` 180 degrees about Z; its origin is on the hinge. To work the bolt, turn
+`GALIL_Selector` 18 degrees about X, so that it uncovers the handle's slot, then move
+`GALIL_BoltCarrier` 86 mm to the rear.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that

@@ -13,6 +13,7 @@ from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, g36
                        m249_200, p90_50, sg550_30, stanag, stanag_window, svd_10, ump45_25)
 from magazines import ak_options, shading, texture
 from magazines import pkm_100
+from magazines import galil_35
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -72,6 +73,9 @@ MAGAZINES["SG550Mag30"] = ("SG550MAG", sg550_30.COLLECTION,
                            lambda m: sg550_30.place(sg550_30.COLLECTION, m.to_translation(),
                                                     mat("SG550Smoke"), mat("UMPPolymer"),
                                                     mat("Brass"), mat("Copper")))
+MAGAZINES["GalilMag35"] = ("GALILMAG", galil_35.COLLECTION,
+                           lambda m: galil_35.place(galil_35.COLLECTION, m.to_translation(),
+                                                    mat("GalilSteel"), mat("Brass"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 
