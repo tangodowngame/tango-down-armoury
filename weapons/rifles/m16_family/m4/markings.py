@@ -5,6 +5,7 @@ from .frame import mm
 SELECTOR = (mm(-10.0), mm(35.0))
 SERIAL = "W1234567"
 SERIAL_M16 = "W7654321"
+SERIAL_M16A2 = "W6543217"
 LETTER = mm(2.6)
 
 
@@ -61,6 +62,10 @@ def left_m16():
     return left("M4_MarkingsLeftM16", "M16A4", SERIAL_M16, "BURST")
 
 
+def left_m16a2():
+    return left("M4_MarkingsLeftM16A2", "M16A2", SERIAL_M16A2, "BURST")
+
+
 def right_m16():
     return right("M4_MarkingsRightM16", "BURST")
 
@@ -78,7 +83,7 @@ def kac():
 
 
 DECALS = {"left": left, "right": right, "left_m16": left_m16, "right_m16": right_m16,
-          "kac": kac}
+          "left_m16a2": left_m16a2, "right_m16a2": lambda: decal("right_m16"), "kac": kac}
 _made = {}
 
 
@@ -90,4 +95,4 @@ def decal(name):
 
 def names():
     return ["M4_MarkingsLeft", "M4_MarkingsRight", "M4_MarkingsLeftM16", "M4_MarkingsRightM16",
-            "M4_MarkingsKAC"]
+            "M4_MarkingsLeftM16A2", "M4_MarkingsKAC"]

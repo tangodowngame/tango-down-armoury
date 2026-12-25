@@ -19,8 +19,9 @@ from weapon_kit import build as kit
 from weapon_kit import live, scene, uv
 
 from m4 import (barrel, carry_handle, clearance, fitted, frame, grip, handguard,
-                inferred, kac_qd, lower, m16_barrel, m16_handguard, m16_lower, m16_stock, m68,
-                markings, shading, stock, studio, texsets, torch, trigger_group, upper, variants)
+                inferred, kac_qd, lower, m16_barrel, m16_handguard, m16_lower, m16_stock,
+                m16a2_copies, m16a2_receivers, m68, markings, shading, stock, studio, texsets,
+                torch, trigger_group, upper, variants)
 from m4.review import REVIEW, WINDOW_SHOTS, closeups, variant_review
 
 MASTER = outdir.master("m4_master.blend")
@@ -50,6 +51,10 @@ VARIANT_MODULES = {
     "M16 barrel": ("M16_Barrel", "M16_FlashHider", "M16_BarrelNut", "M16_FrontSightBase",
                    "M16_HandguardCap"),
     "M16 handguard": ("M16_HandguardTop", "M16_HandguardBottom"),
+    "M16A2 receivers": ("M16A2_Upper", "M16A2_Lower", "M16A2_Trigger",
+                        "M16A2_RearSight"),
+    "M16A2 copies": ("M16A2_PortCover", "M16A2_ChargingHandle", "M16A2_BarrelNut",
+                     "M16A2_HandguardCap"),
     "A2 stock": ("M16_Stock", "M16_ButtPlate", "M16_ButtScrews", "M16_SlingSwivel"),
 }
 OPTION_MODULES = {"Sight_CarryHandle": "carry handle", "Sight_M68": "M68",
@@ -190,6 +195,8 @@ def build(variant=variants.DEFAULT, passes=len(PASSES), rebake=False, textured=T
     m16_barrel.build()
     m16_handguard.build()
     m16_stock.build()
+    m16a2_receivers.build()
+    m16a2_copies.build()
     shading.set_properties()
     bpy.context.view_layer.update()
     texel = texture(rebake) if textured else untextured()
@@ -207,6 +214,7 @@ MARKINGS_BOOST = 1.6
 LINER_BOOST = 0.4
 BOOSTS = {"M4_Lower": (_on_lower_sides, MARKINGS_BOOST),
           "M16_Lower": (_on_lower_sides, MARKINGS_BOOST),
+          "M16A2_Lower": (_on_lower_sides, MARKINGS_BOOST),
           "M16_HandguardTop": (m16_handguard.inside, LINER_BOOST),
           "M16_HandguardBottom": (m16_handguard.inside, LINER_BOOST)}
 

@@ -22,6 +22,24 @@ VARIANTS = {
         # the clamp's band is cut to the carbine handguard, 5 mm fatter than the rifle's
         "without": ("Torch_Clamp",),
     },
+    "M16A2": {
+        "collections": ("Base_M16A4", "Stock_A2", "Base_M16A2"),
+        "replaces": {
+            "M4_Lower": "M16A2_Lower", "M4_Upper": "M16A2_Upper", "M4_Rail": None,
+            "M4_Trigger": "M16A2_Trigger", "M4_CarryHandle": "M16A2_RearSight",
+            "M4_CarryHandleKnobs": None,
+            "M4_Barrel": "M16_Barrel", "M4_FlashHider": "M16_FlashHider",
+            "M4_BarrelNut": "M16A2_BarrelNut", "M4_FrontSightBase": "M16_FrontSightBase",
+            "M4_HandguardCap": "M16A2_HandguardCap", "M4_HandguardTop": "M16_HandguardTop",
+            "M4_HandguardBottom": "M16_HandguardBottom",
+            "M4_PortCover": "M16A2_PortCover", "M4_ChargingHandle": "M16A2_ChargingHandle",
+            "M4_ReceiverExtension": None, "M16_Lower": None, "M16_BarrelNut": None,
+            "M16_HandguardCap": None,
+        },
+        "muzzle_shift": -0.1397,
+        # the handle is part of the receiver, so there is no rail for a sight or a handle
+        "without": ("Sight_CarryHandle", "Sight_M68", "Torch_Clamp"),
+    },
 }
 DEFAULT = "M4A1"
 COLLECTIONS = tuple(dict.fromkeys(c for v in VARIANTS.values() for c in v["collections"]))

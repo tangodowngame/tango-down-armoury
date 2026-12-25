@@ -31,6 +31,9 @@ VARIANTS = {
                  "M16_FrontSightBase", "M16_HandguardCap", "M16_ButtScrews",
                  "M16_SlingSwivel"),
     "M16Furniture": ("M16_HandguardTop", "M16_HandguardBottom", "M16_Stock", "M16_ButtPlate"),
+    "M16A2": ("M16A2_Upper", "M16A2_Lower", "M16A2_Trigger", "M16A2_RearSight",
+              "M16A2_PortCover", "M16A2_ChargingHandle", "M16A2_BarrelNut",
+              "M16A2_HandguardCap"),
 }
 MAGAZINES = {"STANAG30": "STANAG", "STANAG30Window": "STANAGW", "CMag100": "CMAG"}
 

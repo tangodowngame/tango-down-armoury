@@ -54,10 +54,12 @@ def _receiver_marks(g, co, channel="Red", above=0.0):
     outer_r = g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", g.math("SUBTRACT", 0.0, w["X"]), skin),
                                         mm(-0.3), mm(0.3)), on)
     m16 = g.ramp(g.attr("m16"), 0.4, 0.6)
+    m16a2 = g.ramp(g.attr("m16"), 1.4, 1.6)
 
     def side(name, y, gate):
-        return g.mixf(m16, _project(g, markings.decal(name), y, z, gate, channel),
-                      _project(g, markings.decal(name + "_m16"), y, z, gate, channel))
+        def mark(rifle):
+            return _project(g, markings.decal(name + rifle), y, z, gate, channel)
+        return g.mixf(m16a2, g.mixf(m16, mark(""), mark("_m16")), mark("_m16a2"))
     left = side("left", w["Y"], g.math("MULTIPLY", g.ramp(n["X"], 0.7, 0.85), outer_l))
     right = side("right", g.math("SUBTRACT", 0.0, w["Y"]),
                  g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", 0.0, n["X"]), 0.7, 0.85),
@@ -216,6 +218,11 @@ PROPERTIES = {
     "M16_HandguardBottom": {"rub": 0.8, "wear_shift": mm(139.7)},
     "M16_Stock": {"rub": 0.7, "wear_shift": mm(-71.5)},
     "M16_ButtPlate": {"rub": 0.8, "wear_shift": mm(-71.5), "chequer": 1},
+    "M16A2_Lower": {"rub": 0.8, "markings": 1, "m16": 2},
+    "M16A2_Upper": {"rub": 0.6, "markings": 2, "m16": 2}, "M16A2_RearSight": {"rub": 0.9},
+    "M16A2_Trigger": {"rub": 0.6}, "M16A2_PortCover": {"rub": 0.5},
+    "M16A2_ChargingHandle": {"rub": 1.0}, "M16A2_BarrelNut": {"rub": 0.5},
+    "M16A2_HandguardCap": {"rub": 0.4},
     "M16_ButtScrews": {"rub": 0.6}, "M16_SlingSwivel": {"rub": 0.7},
 }
 
