@@ -165,10 +165,10 @@ def _pockets(bm):
     foot = Z(425)
     shape = controls.ring((y, z), r, 0, 180, 8) + [(y - r, foot), (y + r, foot)]
     for side in (1, -1):
-        lo, hi = sorted((side * mm(10.1), side * mm(20)))
+        lo, hi = sorted((side * mm(9.4), side * mm(20)))
         mesh.prism(bm, shape, lo, hi)
         controls_y, controls_z = frame.HAMMER_PEG
-        mesh.cylinder(bm, (side * mm(9.0), controls_y, controls_z), (side * mm(20), controls_y, controls_z), PEG_POCKET, 14)
+        mesh.cylinder(bm, (side * mm(8.8), controls_y, controls_z), (side * mm(20), controls_y, controls_z), PEG_POCKET, 14)
         y1, z1 = frame.MAG_BUTTON
         mesh.cylinder(bm, (side * mm(8.6), y1, z1), (side * mm(20), y1, z1), CATCH_POCKET, 18)
 

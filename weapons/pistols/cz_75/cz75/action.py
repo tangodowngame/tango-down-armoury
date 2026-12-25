@@ -23,14 +23,14 @@ TRIGGER_HALF = 3.8
 STOP_PLATE = ((1040, 250, 0.4), (1148, 250, 0.8), (1159, 236.5, 0.8), (1262, 236.5, 1.0), (1287, 252, 2.5), (1307, 322, 0.8), (1298, 336, 1.0),
               (1064, 338, 3.5), (1040, 318, 5), (1023, 268, 1.2))
 STOP_PAD = ((1172, 269, 0.4), (1282, 272, 0.4), (1299, 331, 1.2), (1184, 335, 0.5))
-STOP_GROOVES = (277, 285, 293, 301)
+STOP_GROOVES = (277, 288, 299)
 STOP_LUG = ((1222, 258), (1280, 258), (1280, 292), (1222, 292))
 
 SAFETY_PLATE = ((1396, 284, 1.0), (1434, 264, 6), (1467, 250.5, 1.5), (1592, 253, 3.5), (1618, 270, 4), (1632, 292, 4), (1636, 313, 5), (1632, 336, 4), (1620, 358, 4),
                 (1600, 377, 3.5), (1424, 375, 2.4), (1405, 358, 2.0))
 # the pad's section: (row, how far out in mm)
 SAFETY_PAD = ((268, 14.2), (268, 15.4), (285, 16.6), (293, 17.6), (306, 18.0), (324, 18.0), (337, 17.6), (346, 16.6), (364, 15.4), (364, 14.2))
-SAFETY_GROOVES = (273, 280, 351, 358)
+SAFETY_GROOVES = (272, 283, 348, 359)
 SAFETY_ENDS = ((1407, 0.55), (1412, 1.0), (1508, 1.0), (1541, 0.12))
 
 PLATE_OUT = mm(15.1)
@@ -101,12 +101,12 @@ def _safety_pad(bm):
 def _pins(bm):
     """The slide stop's and the safety's ends on the right, the trigger pin and the hammer pin's peg."""
     x = SKIN
-    controls.dome(bm, frame.SLIDE_STOP_PIN, -1, x - mm(1.6), x + mm(0.7), mm(2.2), mm(0.4), 10)
-    controls.dome(bm, frame.SAFETY_PIN, -1, x - mm(1.6), x + mm(0.6), mm(2.4), mm(0.35), 10)
+    controls.dome(bm, frame.SLIDE_STOP_PIN, -1, x - mm(1.6), x + mm(1.1), mm(2.2), mm(0.7), 10)
+    controls.dome(bm, frame.SAFETY_PIN, -1, x - mm(1.6), x + mm(1.1), mm(2.4), mm(0.75), 10)
     for side in (1, -1):
         y, z = frame.TRIGGER_PIN
-        mesh.lathe(bm, [(0.0, mm(1.55)), (mm(1.4), mm(1.55)), (mm(1.4), mm(0.95)), (mm(0.95), mm(0.95)), (mm(0.95), 0.0)],
-                   (side * mm(9.6), y, z), (side, 0, 0), 10)
+        mesh.lathe(bm, [(0.0, mm(1.55)), (mm(2.0), mm(1.55)), (mm(2.0), mm(0.95)), (mm(1.55), mm(0.95)), (mm(1.55), 0.0)],
+                   (side * mm(9.0), y, z), (side, 0, 0), 10)
         controls.slotted_screw(bm, frame.HAMMER_PEG, side, mm(8.4), mm(9.9), mm(2.05), 88.0, mm(0.75), segs=6)
 
 

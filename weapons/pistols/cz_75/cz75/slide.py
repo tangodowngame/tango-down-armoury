@@ -92,7 +92,18 @@ def _body(bm):
     main = _section(MAIN, False)
     rings.append(_ring(main, [NOSE_END + 11] * len(main)))
     rings.append(_ring(main, [1690.0] * len(main)))
-    mesh.loft(bm, rings + _end(main, REAR, -1.0)[::-1])
+    loops = mesh.loft(bm, rings + _end(main, REAR, -1.0)[::-1], cap=False)
+    _close(bm, loops[0], len(main), -1)
+    _close(bm, loops[-1], main.index((MAIN, 251)) + 1, 1)
+
+
+def _close(bm, loop, rungs, way):
+    """Closes an end straight across, row by row, because its outline is not flat."""
+    faces = [(loop[i], loop[i + 1], loop[-2 - i], loop[-1 - i]) for i in range(rungs - 1)]
+    if rungs < len(loop) // 2:
+        faces.append(loop[rungs - 1:len(loop) - rungs + 1])
+    for verts in faces:
+        bm.faces.new(verts[::way]).smooth = True
 
 
 def _tunnel_bore(bm):
@@ -152,7 +163,7 @@ def _sight_scoop(bm):
 def _pin_holes(bm):
     y, z = ROLL_PIN
     for side in (1, -1):
-        mesh.cylinder(bm, (side * mm(9.9), y, z), (side * mm(13), y, z), mm(1.55), 10)
+        mesh.cylinder(bm, (side * mm(9.1), y, z), (side * mm(13), y, z), mm(1.55), 10)
     mesh.cylinder(bm, (0, Y(1150), frame.BORE_Z), (0, Y(1175), frame.BORE_Z), mm(1.1), 8)
 
 
@@ -208,8 +219,8 @@ def _sight_pin(bm):
 def _roll_pin(bm):
     y, z = ROLL_PIN
     for side in (1, -1):
-        mesh.lathe(bm, [(0.0, mm(1.0)), (mm(1.3), mm(1.0)), (mm(1.3), mm(0.6)), (mm(0.8), mm(0.6)), (mm(0.8), 0.0)],
-                   (side * mm(9.4), y, z), (side, 0, 0), 8)
+        mesh.lathe(bm, [(0.0, mm(1.0)), (mm(2.1), mm(1.0)), (mm(2.1), mm(0.6)), (mm(1.6), mm(0.6)), (mm(1.6), 0.0)],
+                   (side * mm(8.6), y, z), (side, 0, 0), 8)
 
 
 def build():
