@@ -80,6 +80,9 @@ FINISHES = {
     "Canvas": dict(base=(0.13, 0.11, 0.07), rough=(0.78, 0.92), metal=0.0,
                    wear_col=(0.20, 0.175, 0.12), wear_rough=0.85, wear=0.4,
                    grime=0.7, peel=0.1, micro="stipple"),
+    "SG550Smoke": dict(base=(0.036, 0.0265, 0.0195), rough=(0.24, 0.36), metal=0.0,
+                       wear_col=(0.095, 0.075, 0.058), wear_rough=0.48, wear=0.4,
+                       grime=0.3, peel=0.1, micro="fine"),
 }
 
 LIPS = (0.020, 0.026)
@@ -197,7 +200,8 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "AK545BAK_Mag30": {"rub": 0.6}, "UMP45_Mag25": {"rub": 0.6},
               "G36MAG_Mag30": {"rub": 0.6}, "G36MAG_Fittings": {"rub": 0.5},
               "SVDMAG_Mag10": {"rub": 0.6},
-              "M249BOX_Box200": {"rub": 0.5}, "M249BOX_Belt": {"rub": 0.4}}
+              "M249BOX_Box200": {"rub": 0.5}, "M249BOX_Belt": {"rub": 0.4},
+              "SG550MAG_Mag30": {"rub": 0.6}, "SG550MAG_Fittings": {"rub": 0.5}}
 PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "PKMBOX_Flap": {"rub": 1.0},
                    "PKMBOX_Strap": {"rub": 0.6}, "PKMBOX_Belt": {"rub": 0.4}})
 

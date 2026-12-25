@@ -10,7 +10,7 @@ REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
 from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, g36_30, hk33_25,
-                       m249_200, p90_50, stanag, stanag_window, svd_10, ump45_25)
+                       m249_200, p90_50, sg550_30, stanag, stanag_window, svd_10, ump45_25)
 from magazines import ak_options, shading, texture
 from magazines import pkm_100
 from weapon_kit import bake, scene, uv
@@ -68,6 +68,10 @@ MAGAZINES["PKMBox100"] = ("PKMBOX", pkm_100.COLLECTION,
                           lambda m: pkm_100.place(pkm_100.COLLECTION, m.to_translation(),
                                                   mat("BoxOlive"), mat("Canvas"), mat("LinkSteel"),
                                                   mat("Brass"), mat("Copper")))
+MAGAZINES["SG550Mag30"] = ("SG550MAG", sg550_30.COLLECTION,
+                           lambda m: sg550_30.place(sg550_30.COLLECTION, m.to_translation(),
+                                                    mat("SG550Smoke"), mat("UMPPolymer"),
+                                                    mat("Brass"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 
@@ -116,6 +120,7 @@ def preview(out):
     bake.apply_materials(ts, sets, shading.names(), shading.images())
     p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
     g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
+    sg550_30.translucent(bpy.data.objects["SG550MAG_Mag30"])
     uv.put_back(state)
     bpy.context.view_layer.update()
     for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.parent is not None
@@ -146,6 +151,8 @@ def main():
             p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
         if "G36Mag30" in baked:
             g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
+        if "SG550Mag30" in baked:
+            sg550_30.translucent(bpy.data.objects["SG550MAG_Mag30"])
         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, copy=True)
 
 
