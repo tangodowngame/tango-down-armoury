@@ -5,10 +5,10 @@ from mathutils import Matrix
 
 from weapon_kit import mesh
 from weapon_kit.maker import TURNED
+from weapon_kit.shapes import across, crease, side_slab, turned
 
 from . import frame, shading
 from .frame import BORE_Z, FRONT, GAS_Z, P, Y, made, mm, pts
-from .shapes import across, crease, side_slab, turned
 
 BORE = mm(3.96)
 MUZZLE = frame.BREECH_Y - frame.BARREL

@@ -1,9 +1,9 @@
 """The trigger and its guard, the safety and the magazine catch."""
 from weapon_kit import mesh
+from weapon_kit.shapes import crease, side_slab, stud
 
 from . import frame, shading
 from .frame import MIDDLE, P, REAR, Y, Z, made, mm, pts
-from .shapes import crease, side_slab, stud
 
 GUARD = MIDDLE([(384, 425, 0), (384, 446, 3), (360, 492, 8), (363, 548, 12), (382, 590, 14), (430, 601, 10),
                 (550, 601, 12), (607, 576, 14), (626, 535, 10), (630, 450, 3), (643, 437, 2), (830, 437, 0)])

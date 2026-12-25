@@ -3,11 +3,11 @@ piece."""
 from mathutils import Vector
 
 from weapon_kit import mesh
+from weapon_kit.shapes import (Contour, across, board, crease, inside, lerp_line, oval,
+                               shell, side_slab, smooth)
 
 from . import frame, shading
 from .frame import GUARD, P, STOCK, Y, Z, made, mm, pts
-from .shapes import (Contour, across, board, crease, inside, lerp_line, oval, shell, side_slab,
-                     smooth)
 
 # handguard: column, top row, bottom row, half width in mm
 HAND = [(909.5, 121.4, 217.2, 24.2), (945, 116.6, 215.4, 24.0),

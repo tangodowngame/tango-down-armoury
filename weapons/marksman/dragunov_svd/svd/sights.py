@@ -1,9 +1,9 @@
 """The iron sights: a hooded post over the muzzle and a sliding notch over the breech."""
 from weapon_kit import mesh
+from weapon_kit.shapes import across, turned
 
 from . import frame, shading
 from .frame import BORE_Z, FRONT, GUARD, P, SIGHT_Z, Y, Z, made, mm, pts
-from .shapes import across, turned
 
 SLEEVE = [(1800.5, 8.6), (1801.6, 9.4), (1862.6, 9.4), (1863.6, 8.9)]
 TOWER = FRONT([(1318, 250, 0), (1322, 215, 2), (1338, 178, 3), (1344, 128, 0), (1438, 128, 0), (1438, 168, 1),

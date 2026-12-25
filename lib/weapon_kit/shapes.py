@@ -1,12 +1,12 @@
-"""Shapes the rifle's parts share."""
+"""Shapes that parts of any gun are made from. Metres; a side view point is (y, z)."""
 import math
 
 import bmesh
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 
-from weapon_kit import mesh
-from weapon_kit.mesh import mm_ as mm
+from . import mesh
+from .mesh import mm_ as mm
 
 
 def side_slab(bm, side, points, x0, x1, r=0.0, steps=1, segs=3):

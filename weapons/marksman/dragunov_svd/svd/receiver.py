@@ -1,11 +1,11 @@
 """The milled receiver, its pressed top cover and the bolt carrier under it."""
 from weapon_kit import mesh
+from weapon_kit.shapes import across, crease, lerp_line, oval, side_slab, smooth, stud, turned
 
 from attachments import pso1
 
 from . import frame, shading
 from .frame import REAR, Y, Z, made, mm, pts
-from .shapes import across, crease, lerp_line, oval, side_slab, smooth, stud, turned
 
 TOP = frame.RECEIVER_TOP
 BODY = [(407, 176.8, 0.5), (603, 176.3, 0.5), (608, TOP, 1), (886.5, TOP, 0.5), (886.5, 213, 0.5),
