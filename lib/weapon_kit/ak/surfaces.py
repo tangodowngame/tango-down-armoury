@@ -74,11 +74,21 @@ class Birch:
         return g.math("MULTIPLY", g.math("ADD", g.math("MULTIPLY", pores, 0.14), worn_in), -1.0)
 
 
-def worn(g, co, m, wear, col, rough, bare=(0.135, 0.132, 0.125), most=0.5):
-    """Blueing rubbed thin over the flats that are handled: patches of greyer steel with fine
-    scratches along the gun."""
-    patch = g.ramp(g.noise(co, 34.0, detail=4.0, rough=0.6), 0.46, 0.72)
-    lines = g.ramp(g.noise(shading._stretched(g, co, (1.0, 0.05, 1.0)), 900.0, detail=3.0), 0.40, 0.70)
-    thin = g.math("MULTIPLY", g.math("MULTIPLY", patch, g.math("ADD", 0.35, g.math("MULTIPLY", lines, 0.65))),
-                  shading.handled(g, most))
-    return g.mixc(thin, col, bare), g.mixf(thin, rough, 0.40)
+def worn(g, co, m, wear, col, rough, satin=(0.038, 0.0376, 0.0365), bare=0.85, keen=1.5):
+    """Old blueing: the flats an even satin with faint strokes along the gun, and the steel rubbed
+    bright along the edges, more in some places than others. `keen` above 1 brings out blunt edges.
+    Returns the wear with those edges added."""
+    slow = g.noise(shading._stretched(g, co, (1.0, 0.4, 1.0)), 11.0, detail=1.0)
+    strokes = g.noise(shading._stretched(g, co, (1.0, 0.035, 1.0)), 1500.0, detail=3.0)
+    tone = g.math("ADD", g.math("MULTIPLY", g.ramp(slow, 0.25, 0.75), 0.16),
+                  g.math("MULTIPLY", g.ramp(strokes, 0.30, 0.70), 0.22))
+    col = g.mixc(g.math("ADD", tone, 0.10), col, satin)
+    rough = g.math("ADD", rough, g.math("MULTIPLY", g.math("SUBTRACT", strokes, 0.5), 0.08))
+    chips = g.noise(co, 420.0, detail=5.0, rough=0.65)
+    broken = g.ramp(g.noise(co, 24.0, detail=3.0), 0.38, 0.62)
+    line = g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", m["edge"], keen, clamp=True),
+                                      g.ramp(m["ao"], 0.85, 0.98)),
+                  g.math("MULTIPLY", g.ramp(g.attr("rub"), 0.0, 1.0),
+                         g.math("ADD", 0.42, g.math("MULTIPLY", broken, 0.58))))
+    line = g.ramp(g.math("SUBTRACT", line, g.math("MULTIPLY", chips, 0.55)), 0.06, 0.42)
+    return col, rough, g.math("MAXIMUM", wear, g.math("MULTIPLY", line, bare))
