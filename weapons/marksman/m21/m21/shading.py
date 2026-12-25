@@ -3,7 +3,7 @@ from magazines import shading as magazines
 from weapon_kit import markings as kit_markings
 from weapon_kit import shading as kit
 
-from . import markings
+from . import markings, paint
 from .frame import PREFIX, mm
 
 PHOSPHATED = dict(kit.FINISHES["Blued"], base=(0.0205, 0.0210, 0.0215), rough=(0.50, 0.62), metal=0.3, wear=0.55)
@@ -22,13 +22,18 @@ FINISHES = {
                    peel=0.08),
     "Fibreglass": dict(base=(0.0300, 0.0205, 0.0180), rough=(0.50, 0.62), metal=0.0, wear_col=(0.070, 0.054, 0.047), wear_rough=0.46, wear=0.5,
                        grime=0.6, peel=0.25, micro="mottle"),
+    # black anodised aluminium, rubbed grey
+    "Can": dict(base=(0.0165, 0.0165, 0.0175), rough=(0.46, 0.60), metal=0.0, wear_col=(0.115, 0.115, 0.118), wear_rough=0.40, wear=0.6, grime=0.5,
+                peel=0.15, micro="fine"),
+    "CanBore": dict(base=(0.008, 0.008, 0.008), rough=(0.85, 0.95), metal=0.0, wear_col=(0.008, 0.008, 0.008), wear_rough=0.9, wear=0.0, grime=0.0,
+                    peel=0.0),
 }
-PHOSPHATE, RECEIVER, STEEL, KNURLED, KNOB, BOLT, MOUNT, WOOD, FIBREGLASS = (PREFIX + "_" + n for n in FINISHES)
+PHOSPHATE, RECEIVER, STEEL, KNURLED, KNOB, BOLT, MOUNT, WOOD, FIBREGLASS, CAN, CAN_BORE = (PREFIX + "_" + n for n in FINISHES)
 
 RUB = {"Stock": 0.8, "StockLiner": 0.5, "ButtPlate": 0.9, "ShoulderRest": 0.9, "SlingSwivels": 0.8, "Handguard": 0.6, "HandguardClip": 0.6,
        "Receiver": 0.7, "OperatingRod": 1.0, "Bolt": 0.8, "BoltLock": 0.9, "Barrel": 0.4, "FrontBand": 0.8, "GasCylinder": 0.6, "GasLock": 0.7,
        "GasPlug": 0.8, "GasValve": 0.8, "FlashHider": 0.8, "HiderNut": 0.8, "FrontSight": 0.8, "TriggerHousing": 0.8, "Trigger": 0.9, "Safety": 1.0,
-       "MagLatch": 1.0, "SelectorLock": 0.8, "RearAperture": 0.7, "WindageKnob": 0.9, "ElevationKnob": 0.9, "ScopeMount": 0.7, "MountKnob": 1.0}
+       "MagLatch": 1.0, "SelectorLock": 0.8, "RearAperture": 0.7, "WindageKnob": 0.9, "ElevationKnob": 0.9, "ScopeMount": 0.7, "MountKnob": 1.0, "Suppressor": 0.5}
 
 DARK, FIGURE, PALE = (0.0170, 0.0078, 0.0046), (0.0265, 0.0118, 0.0063), (0.0780, 0.0405, 0.0222)
 OLD = (0.0210, 0.0105, 0.0064)
@@ -84,7 +89,8 @@ def _ribbed(g, co):
     return g.math("MULTIPLY", g.math("MULTIPLY", ridges, g.ramp(g.math("ABSOLUTE", n["X"]), 0.5, 0.3)), 0.6)
 
 
-EXTRAS = {"Receiver": markings.paint, "Walnut": _walnut}
+OWN = {"Receiver": markings.paint, "Walnut": _walnut}
+EXTRAS = {f: paint.over(OWN.get(f), green=f in ("Walnut", "Fibreglass")) for f in FINISHES if f != "CanBore"}
 HEIGHTS = {"Receiver": markings.height, "Walnut": _walnut_height, "Knurled": _knurled, "Knob": _ribbed}
 
 
@@ -100,3 +106,4 @@ def set_properties():
     for name, rub in RUB.items():
         bpy.data.objects[PREFIX + "_" + name]["rub"] = rub
     bpy.data.objects[PREFIX + "_Receiver"]["markings"] = 1
+    paint.set_properties()

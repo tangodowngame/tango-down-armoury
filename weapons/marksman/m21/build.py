@@ -16,9 +16,9 @@ from weapon_kit.gun import Gun, mm
 
 from attachments import shading as attachment_shading
 from attachments.scope_3x9 import SCOPE
-from m21 import action, barrel, controls, frame, magazine, markings, review, scope_mount, shading, sights, stock, texsets
+from m21 import action, barrel, controls, frame, magazine, markings, paint, review, scope_mount, shading, sights, stock, suppressor, texsets
 
-PARTS = (stock, action, barrel, controls, sights, magazine, scope_mount)
+PARTS = (stock, action, barrel, controls, sights, magazine, scope_mount, suppressor)
 
 
 def build():
@@ -28,13 +28,17 @@ def build():
     shading.set_properties()
     attachment_shading.set_properties()
     bpy.data.objects[frame.PREFIX + "_Mag20"]["rub"] = 0.7
+    GUN.show_options()
     bpy.context.view_layer.update()
 
 
 def texture():
     boosts = {frame.PREFIX + "_Receiver": (markings.on_markings, markings.BOOST)}
-    return kit.texture(texsets.TEXSETS, boosts, True, None, shading.names() + attachment_shading.names(),
+    texel = kit.texture(texsets.TEXSETS, boosts, True, paint.recolour, shading.names() + attachment_shading.names(),
                        markings.names() + attachment_shading.images())
+    argv = sys.argv
+    paint.wear(texsets.TEXSETS, argv[argv.index("--finish") + 1] if "--finish" in argv else "walnut")
+    return texel
 
 
 def measure(gun):
@@ -64,7 +68,17 @@ STUDIO = {
     "studio_three_quarter": (review.THREEQ[0], (-1.6, -1.35, 0.7), 50),
     "studio_receiver": ((0.0, frame.Y(1850), frame.Z(170)), (-0.42, -0.18, 0.16), 50),
 }
-GUN = Gun(build, texture, measure, review.REVIEW, frame.COLLECTIONS, (), STUDIO,
+
+
+class M21(Gun):
+    """The silencer goes on where the flash hider and front sight were."""
+
+    def show_options(self, *names):
+        super().show_options(*names)
+        suppressor.fit(frame.SUPPRESSOR in names)
+
+
+GUN = M21(build, texture, measure, review.REVIEW, frame.COLLECTIONS, frame.OPTIONS, STUDIO,
           live.out(frame.WEAPON, "blockout", "m21_blockout.blend"),
           outdir.master("m21_sws_master.blend"))
 

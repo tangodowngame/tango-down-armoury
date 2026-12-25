@@ -29,8 +29,9 @@ RIGHT, LEFT = mm(17.3), mm(17.5)  # the receiver's half widths
 MAG_AT = (0.0, *P(1826, 425))
 SCOPE_AT = (0.0, Y(1997), BORE_Z + mm(35.0))  # the top of the mount's rail, midway between the rings
 
-MAG, SCOPE = "Mag_M14_20", "Scope_M21"
-COLLECTIONS = ("Base", MAG, SCOPE, "Cutters")
+MAG, SCOPE, SUPPRESSOR = "Mag_M14_20", "Scope_M21", "Suppressor"
+COLLECTIONS = ("Base", MAG, SCOPE, SUPPRESSOR, "Cutters")
+OPTIONS = (SUPPRESSOR,)
 ROOT = "m21_master"
 PREFIX = "M21"
 made = Maker(PREFIX)

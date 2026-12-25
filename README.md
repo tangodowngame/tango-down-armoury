@@ -147,6 +147,7 @@ takes one has it in an option collection, hidden on the master:
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
+| Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -188,6 +189,11 @@ iron sights. To work the bolt, move `M21_OperatingRod` 80 mm to the rear; the bo
 is a size of `DayScope` with rings for a flat bar up to 19.2 mm wide: `SCOPE.place(collection, prefix, at)` in
 `attachments/scope_3x9.py` takes the top of the bar, midway between the rings. The butt plate's shoulder rest
 turns 90 degrees about X on its hinge.
+
+The M21 comes in three finishes on the same meshes and UVs: walnut, an olive drab stock (`--finish od`) and white
+snow paint sprayed over the green stock and the metal (`--finish snow`). Every master holds the materials for all
+three, so a game can swap them: `M21_StockOD`, or `M21_StockSnow` with `M21_MetalSnow` and `M21_SuppressorSnow`. The
+scope and magazine stay black, as they are shared with other guns. `--options Suppressor` fits the silencer.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn
