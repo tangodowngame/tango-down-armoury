@@ -45,7 +45,7 @@ lib/
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
-  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box)
+  magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box, the PKM's 100-round box)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
@@ -53,7 +53,7 @@ weapons/
                        ak_47 (Type 3, slab-sided magazine as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
-  lmgs/                m249_saw
+  lmgs/                m249_saw, pkm
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
@@ -168,6 +168,12 @@ The M249 is belt-fed. Its box is a shared magazine whose belt is an object of it
 about Y. The heat shield, front sight and carry handle are children of `M249_Barrel` and come away
 with it. Another belt-fed gun lays its own belt with `weapon_kit.belt_fed`: give `belt.build` a path,
 a round and a `Link`.
+
+The PKM is fed from its right side by a belt that does not come apart, laid with `belt_fed.pocket`.
+Its box is a shared magazine and its belt is in `Belt_PKM`. To open the feed cover, first turn
+`PKM_CarryHandle` 70 degrees about Y, out of the way, then `PKM_FeedCover` 75 degrees about X. The
+flash hider, front sight, gas block and carry handle are children of `PKM_Barrel` and come away with
+it. `weapon_kit.laminate` is the glued veneer of its stock and grip, for other guns to use.
 
 ## Equipment
 

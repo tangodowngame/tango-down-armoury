@@ -48,6 +48,7 @@ remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
 benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon
 m249_saw|weapons/lmgs/m249_saw|--bake --out MASTERS/m249_saw_master.blend|m249_saw_master.blend|weapon
+pkm|weapons/lmgs/pkm|--bake --out MASTERS/pkm_master.blend|pkm_master.blend|weapon
 rpg_7|weapons/launchers/rpg_7|--bake --out MASTERS/rpg_7_master.blend|rpg_7_master.blend|weapon
 EOF
 )
