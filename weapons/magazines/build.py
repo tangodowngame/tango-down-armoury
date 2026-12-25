@@ -12,6 +12,7 @@ sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 from magazines import (ak545, ak762, aug30, cmag556, fal20, famas_25, g3_20, g36_30, hk33_25,
                        m249_200, p90_50, stanag, stanag_window, svd_10, ump45_25)
 from magazines import ak_options, shading, texture
+from magazines import pkm_100
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -63,6 +64,10 @@ MAGAZINES["M249Box200"] = ("M249BOX", m249_200.COLLECTION,
                            lambda m: m249_200.place(m249_200.COLLECTION, m.to_translation(),
                                                     mat("BoxGreen"), mat("LinkSteel"), mat("Brass"),
                                                     mat("Copper")))
+MAGAZINES["PKMBox100"] = ("PKMBOX", pkm_100.COLLECTION,
+                          lambda m: pkm_100.place(pkm_100.COLLECTION, m.to_translation(),
+                                                  mat("BoxOlive"), mat("Canvas"), mat("LinkSteel"),
+                                                  mat("Brass"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 

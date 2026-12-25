@@ -74,6 +74,12 @@ FINISHES = {
     "LinkSteel": dict(base=(0.026, 0.026, 0.027), rough=(0.48, 0.60), metal=0.3,
                       wear_col=(0.16, 0.16, 0.165), wear_rough=0.36, wear=0.4,
                       grime=0.4, peel=0.2, micro="fine"),
+    "BoxOlive": dict(base=(0.118, 0.124, 0.038), rough=(0.50, 0.64), metal=0.0,
+                     wear_col=(0.34, 0.34, 0.29), wear_rough=0.40, wear=1.0,
+                     grime=0.5, peel=0.2, micro="peel"),
+    "Canvas": dict(base=(0.13, 0.11, 0.07), rough=(0.78, 0.92), metal=0.0,
+                   wear_col=(0.20, 0.175, 0.12), wear_rough=0.85, wear=0.4,
+                   grime=0.7, peel=0.1, micro="stipple"),
 }
 
 LIPS = (0.020, 0.026)
@@ -192,6 +198,8 @@ PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "G36MAG_Mag30": {"rub": 0.6}, "G36MAG_Fittings": {"rub": 0.5},
               "SVDMAG_Mag10": {"rub": 0.6},
               "M249BOX_Box200": {"rub": 0.5}, "M249BOX_Belt": {"rub": 0.4}}
+PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "PKMBOX_Flap": {"rub": 1.0},
+                   "PKMBOX_Strap": {"rub": 0.6}, "PKMBOX_Belt": {"rub": 0.4}})
 
 
 def sources():

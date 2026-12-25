@@ -25,6 +25,7 @@ SETS = {
     "G36Mag30": ("_Mag30", "_Fittings", "_Rounds"),
     "SVDMag10": ("_Mag10", "_Rounds"),
     "M249Box200": ("_Box200", "_Belt"),
+    "PKMBox100": ("_Box100", "_Lid", "_Flap", "_Strap", "_Belt"),
 }
 SETS.update({o.set_name: ("_Mag30", "_Rounds") for o in ak_options.OPTIONS})
 
