@@ -37,14 +37,14 @@ def crown(col, row):
 def _edge():
     pts = []
     for c, r, reach, drop in [*TOP, *BACK_EDGE, *FOOT, *FRONT_EDGE]:
-        x = crown(c, r) - (1.9 if r < 470 else 0.0) - (0.9 if r > 1325 else 0.0)
+        x = crown(c, r) - 1.9 * max(0.0, min(1.0, (508 - r) / 50)) - (0.9 if r > 1325 else 0.0)
         pts.append((c, r, x, reach, min(drop, x - 12.85)))
     return relief.Edge(relief.inset(pts), 2)
 
 
 def _lines():
     thumb = spline(THUMB)
-    lines = [[(c, r, crown(c, r)) for c, r in thumb],
+    lines = [[(c, r, crown(c, r) - max(0.0, (c - 1600) * 0.03)) for c, r in thumb],
              [(c, r - 9, crown(c, r) - 1.0) for c, r in thumb[1:-3]],
              [(c, r - 24, crown(c, r) - 1.75) for c, r in thumb[4:-6]],
              [(c, r, crown(c, r)) for c, r in HEEL],
