@@ -1,4 +1,6 @@
 """Hammer, trigger, thumb safety, grip safety, slide stop, magazine catch and pins."""
+import bmesh
+
 from weapon_kit import mesh
 from weapon_kit.pistol import TURNED, controls, fuse
 
@@ -7,11 +9,11 @@ from .frame import P, Y, Z, curve, left, left_outline, made, mm, outline
 
 HAMMER_FRONT = ((304, 91), (295, 113), (286, 139), (282, 160), (280, 205), (281, 255))
 HAMMER_HUB = ((300, 272), (320, 298), (305, 334), (268, 330), (249, 285))
-HAMMER_BACK = ((253, 258), (255, 235), (255, 212), (252, 196), (243, 180), (230, 165), (213, 152), (195, 142))
+HAMMER_BACK = ((253, 258), (255, 235), (255, 212), (252, 196), (243, 180), (230, 165), (212, 149), (199, 130))
 HAMMER = curve(HAMMER_FRONT, 1) + curve(HAMMER_HUB, 1) + curve(HAMMER_BACK, 2) + \
     curve(((195, 118), (210, 101), (225, 105.5), (241, 107), (257, 106), (273, 102), (290, 95.5)), 1)
 SPUR = curve(((207, 101), (197, 95), (186, 89.5), (172, 85), (158, 83), (147, 86), (139, 94), (138, 104), (146, 116),
-              (159, 125), (176, 133), (195, 142.5), (207, 149.5)))
+              (159, 125), (176, 133), (195, 142.5), (211, 151)))
 HAMMER_HALF, SPUR_HALF = mm(3.7), mm(4.5)
 
 TRIGGER = curve(((866, 416), (848, 416), (824, 425), (804, 445), (792, 478), (788, 515), (792, 550), (804, 580),
@@ -107,9 +109,21 @@ def _catch(bm):
     controls.side_slab(bm, outline(receiver.CATCH_END), -1, mm(7.0), mm(9.6), mm(0.15), steps=1, segs=1)
 
 
+def _clear_slivers(ob):
+    """The union leaves some where the spur meets the hammer, and the bevel would grow them."""
+    ob.modifiers.remove(ob.modifiers["Bevel"])
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=mm(0.06))
+    bmesh.ops.dissolve_degenerate(bm, dist=mm(0.02), edges=bm.edges)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def build():
     steel = shading.STEEL
-    made("Hammer", fuse(_hammer, _spur), steel, 0.2, (0.0, *frame.HAMMER_PIN), angle=TURNED, segments=1)
+    hammer = made("Hammer", fuse(_hammer, _spur), steel, 0.2, (0.0, *frame.HAMMER_PIN), angle=TURNED, segments=1)
+    _clear_slivers(hammer)
     made("Trigger", _trigger, steel, 0.2, (0.0, *P(800, 515)), angle=TURNED, segments=1)
     made("GripSafety", _grip_safety, steel, 0.2, (0.0, *frame.SAFETY_PIN), angle=TURNED, segments=1)
     made("SlideStop", fuse(_stop_plate, _stop_pad, _stop_lug), steel, 0.2, (0.0, *frame.SLIDE_STOP_PIN), angle=TURNED,
