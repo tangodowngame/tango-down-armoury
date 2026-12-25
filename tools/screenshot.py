@@ -79,6 +79,9 @@ def main():
     r.image_settings.color_mode = "RGB"
     r.film_transparent = False
     r.use_stamp = False
+    # Blender writes each of these fields into the PNG even with the stamp off, the blend file's path among them
+    for field in [p.identifier for p in r.bl_rna.properties if p.identifier.startswith("use_stamp_")]:
+        setattr(r, field, False)
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
     scene.eevee.taa_render_samples = 64
