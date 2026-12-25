@@ -2,6 +2,7 @@ import math
 
 import bmesh
 import bpy
+from mathutils.geometry import intersect_tri_tri_2d
 
 RES = 2048
 PAD_PX = 12
@@ -87,6 +88,62 @@ def _islands(bm, uv):
     return out
 
 
+def _shrunk(tri, share=0.003):
+    c = (tri[0] + tri[1] + tri[2]) / 3
+    return [p.lerp(c, share) for p in tri]
+
+
+def _pull_apart(ob):
+    """Where an island folds over itself, moves the faces that lie on others to islands of their
+    own, so that one part of the surface is not painted with another's marks."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    uv = bm.loops.layers.uv.active
+    tris = {}
+    for loops in bm.calc_loop_triangles():
+        tri = [loop[uv].uv.copy() for loop in loops]
+        if abs((tri[1] - tri[0]).cross(tri[2] - tri[0])) > 1e-12:
+            tris.setdefault(loops[0].face, []).append(_shrunk(tri))
+
+    def box(tri):
+        return min(p.x for p in tri), min(p.y for p in tri), max(p.x for p in tri), max(p.y for p in tri)
+
+    def clear(face, placed):
+        for tri in tris.get(face, ()):
+            a = box(tri)
+            for b, other in placed:
+                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3] and \
+                        intersect_tri_tri_2d(*tri, *other):
+                    return False
+        return True
+    moved = 0
+    for isl in _islands(bm, uv):
+        left = set(isl)
+        while left:
+            first = max(left, key=lambda f: (f.calc_area(), -f.index))
+            placed, stack, own = [], [first], []
+            left.discard(first)
+            while stack:
+                cur = stack.pop(0)
+                if not clear(cur, placed):
+                    left.add(cur)
+                    continue
+                own.append(cur)
+                placed += [(box(tri), tri) for tri in tris.get(cur, ())]
+                for loop in cur.loops:
+                    other = loop.link_loop_radial_next.face
+                    if other in left:
+                        left.discard(other)
+                        stack.append(other)
+            if left or len(own) < len(isl):
+                moved += 1
+                for f in own:
+                    for loop in f.loops:
+                        loop[uv].uv.x += 10.0 * moved
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def _boost(ob, wants, factor):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
@@ -142,7 +199,8 @@ def _fit(objects):
             d.uv = ((d.uv[0] - lo[0]) / size, (d.uv[1] - lo[1]) / size)
 
 
-def unwrap(objects, boosts=None):
+def unwrap(objects, boosts=None, apart=False):
+    """`apart` splits the islands that smart project leaves lying over themselves."""
     for ob in objects:
         if not ob.data.uv_layers:
             ob.data.uv_layers.new(name="UVMap")
@@ -150,6 +208,11 @@ def unwrap(objects, boosts=None):
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(ANGLE), island_margin=0.0,
                              area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+    if apart:
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for ob in objects:
+            _pull_apart(ob)
+        _edit(objects)
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -209,9 +272,9 @@ def rescale(objects, factor):
         bm.free()
 
 
-def unwrap_sets(sets, boosts=None, ceiling=None):
+def unwrap_sets(sets, boosts=None, ceiling=None, apart=False):
     for objects in sets.values():
-        unwrap(objects, boosts)
+        unwrap(objects, boosts, apart)
     dens = {name: density(objects) for name, objects in sets.items()}
     low = min(list(dens.values()) + ([ceiling] if ceiling else []))
     for name, objects in sets.items():

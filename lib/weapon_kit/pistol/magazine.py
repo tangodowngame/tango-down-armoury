@@ -48,12 +48,13 @@ def throat(bm, column, z_top, drop, lip):
 
 
 def rounds(bm, column, z, count=2, rise=3.0, offset=mm(3.2), drop=mm(9.5), case=0, bullet=1,
-           back=mm(1.9), segs=12):
-    """The top round, centred at height z, and the staggered ones below it."""
+           back=mm(1.9), segs=12, cartridge=round9.build):
+    """The top round, centred at height z, and the staggered ones below it (in one line with an
+    offset of 0). `cartridge` builds a round and takes what round9.build does."""
     for i in range(count):
         x = 0.0 if i == 0 else offset * (1 if i % 2 else -1)
         h = z - i * drop
-        round9.build(bm, (x, column.back(h) - back, h), rise, case, bullet, segs)
+        cartridge(bm, (x, column.back(h) - back, h), rise, case, bullet, segs)
 
 
 def floorplate(bm, y_front, y_back, half, top, bottom, r_front, r_back, edge=mm(1.0), corner=5):

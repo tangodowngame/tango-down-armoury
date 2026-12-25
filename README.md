@@ -49,7 +49,7 @@ weapons/
                        the SG 550's clear 30-round magazine (sg550_30)
                        the Galil's 35-round steel magazine (galil_35)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
-  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
+  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
@@ -191,6 +191,12 @@ Its box is a shared magazine and its belt is in `Belt_PKM`. To open the feed cov
 `PKM_CarryHandle` 70 degrees about Y, out of the way, then `PKM_FeedCover` 75 degrees about X. The
 flash hider, front sight, gas block and carry handle are children of `PKM_Barrel` and come away with
 it. `weapon_kit.laminate` is the glued veneer of its stock and grip, for other guns to use.
+
+The M1911A1's moving parts sit on their own pivots and move along or about X, Y and Z. To lock the
+slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring plug follow), turn
+`M1911A1_Hammer` -58 degrees and `M1911A1_SlideStop` -4.6 degrees about X. The magazine leaves along
+the handle: 37 mm back for every 120 mm down. A gun whose unwrapped surface folds over itself can pass
+`apart=True` to `weapon_kit.build.texture`, as this one does.
 
 ## Equipment
 

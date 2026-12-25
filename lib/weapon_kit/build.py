@@ -4,7 +4,7 @@ from mathutils import Vector
 from . import bake, scene, uv
 
 
-def texture(textures, boosts=None, rebake=False, recolour=None, sources=(), images=()):
+def texture(textures, boosts=None, rebake=False, recolour=None, sources=(), images=(), apart=False):
     state = uv.shown_all()
     meshes = [ob for ob in bpy.data.objects
               if ob.type == "MESH" and not ob.name.startswith(scene.CUT_PREFIX)]
@@ -18,10 +18,10 @@ def texture(textures, boosts=None, rebake=False, recolour=None, sources=(), imag
         load(sets[name])
     own = {n: obs for n, obs in sets.items() if n not in textures.shipped}
     base = {n: obs for n, obs in own.items() if n not in textures.variant_sets}
-    texel = uv.unwrap_sets(base, boosts)
+    texel = uv.unwrap_sets(base, boosts, apart=apart)
     low = min(d["px_per_m"] for d in texel.values())
     for name in (n for n in textures.variant_sets if n in own):
-        texel.update(uv.unwrap_sets({name: sets[name]}, boosts, ceiling=low))
+        texel.update(uv.unwrap_sets({name: sets[name]}, boosts, ceiling=low, apart=apart))
     if rebake or not textures.images_present():
         bake.bake_all(textures, own, recolour)
     bake.apply_materials(textures, sets, sources, images)
