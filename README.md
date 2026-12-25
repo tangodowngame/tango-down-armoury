@@ -46,12 +46,12 @@ lib/
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
   magazines/           the shared magazines (STANAG, C-Mag, G3, HK33, P90, FAL, AK 7.62 and 5.45 and options, AUG, FAMAS, UMP45, G36, SVD, the M249's 200-round box)
-  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope)
+  attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
-  marksman/            hk_psg1, dragunov_svd
+  marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
@@ -136,6 +136,7 @@ takes one has it in an option collection, hidden on the master:
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
+| 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -153,6 +154,13 @@ The G36C is the G36K with its front end, carry handle and stock replaced:
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
 fits it on another gun's left side.
+
+The Arctic Warfare wears its day scope by default; hide `Scope_Day56` for the bare rail (the rifle has no
+iron sights). To work the bolt, turn `AW_Bolt` 60 degrees about Y, then move `AW_BoltShroud`, its
+parent, 100 mm to the rear. To fit the scope to another gun, call `DAY56.place(collection, prefix, at)` with
+`at` on top of the rail, midway between the rings, and `attachments.texture.fit("DayScope56", prefix)`.
+`DayScope` in `attachments/day_scope.py` takes the tube, bells, length and ring spacing for a scope of another
+size, which is a texture set of its own.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn
