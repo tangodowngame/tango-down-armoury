@@ -51,7 +51,8 @@ weapons/
                        the M14's 20-round steel magazine (m14_20)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
-  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1
+  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
+                       cz_75
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
@@ -213,6 +214,11 @@ slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring pl
 `M1911A1_Hammer` -58 degrees and `M1911A1_SlideStop` -4.6 degrees about X. The magazine leaves along
 the handle: 37 mm back for every 120 mm down. A gun whose unwrapped surface folds over itself can pass
 `apart=True` to `weapon_kit.build.texture`, as this one does.
+
+The CZ 75B is posed in the same way. To lock its slide open, move `CZ75_Slide` 46 mm back (its sights
+and pins follow), turn `CZ75_Hammer` -58 degrees and `CZ75_SlideStop` -3 degrees about X, and move
+`CZ75_Barrel` 3 mm back and 0.15 mm down and turn it -0.85 degrees about X. The magazine leaves along
+the handle: 35.5 mm back for every 120 mm down.
 
 ## Equipment
 
