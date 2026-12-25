@@ -64,9 +64,9 @@ FINISHES = {
     "UMPPolymer": dict(base=(0.022, 0.0225, 0.024), rough=(0.50, 0.66), metal=0.0,
                        wear_col=(0.055, 0.055, 0.057), wear_rough=0.42, wear=0.5,
                        grime=0.6, peel=0.3, micro="stipple"),
-    "G36Smoke": dict(base=(0.040, 0.050, 0.046), rough=(0.20, 0.34), metal=0.0,
-                     wear_col=(0.12, 0.13, 0.125), wear_rough=0.45, wear=0.4,
-                     grime=0.2, peel=0.1, micro="fine"),
+    "G36Smoke": dict(base=(0.024, 0.0215, 0.019), rough=(0.30, 0.44), metal=0.0,
+                     wear_col=(0.075, 0.068, 0.060), wear_rough=0.50, wear=0.4,
+                     grime=0.3, peel=0.1, micro="fine"),
 }
 
 LIPS = (0.020, 0.026)
