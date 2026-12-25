@@ -10,6 +10,7 @@ sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
 from attachments import cco, foregrip, pso1, scope, shading, texture
 from attachments.cans import PistolCan, RifleCan
+from attachments.day_scope import DAY56
 from weapon_kit import bake, scene, studio, uv
 from weapon_kit import build as kit
 from weapon_kit.texsets import TextureSets
@@ -23,6 +24,7 @@ ATTACHMENTS = {
     # a row lower than its turn, clear of the foregrip
     "PSO1": lambda at: pso1.place("PSO1", "ATT", (at[0] + pso1.AXIS_IN, at[1] - pso1.FRONT,
                                                   at[2] - pso1.AXIS_UP - SPACING)),
+    "DayScope56": lambda at: DAY56.place("DayScope56", "ATT", (at[0], at[1] + 0.234, at[2] - 0.20)),
 }
 SPACING = 0.12
 CEILING = 3277
@@ -77,6 +79,8 @@ SHOTS = {
     "foregrip": ((0.0, 0.0, -4 * SPACING - 0.05), (0.22, -0.27, 0.11)),
     "pso1": ((0.0, 0.14, -6 * SPACING - 0.03), (0.34, -0.36, 0.17)),
     "pso1_right": ((0.0, 0.14, -6 * SPACING - 0.03), (-0.34, 0.36, 0.17)),
+    "day_scope": ((0.0, 0.21, -6 * SPACING - 0.17), (-0.62, -0.50, 0.26)),
+    "day_scope_rear": ((0.0, 0.25, -6 * SPACING - 0.17), (0.40, 0.62, 0.24)),
     "scope": ((0.0, 0.11, -3 * SPACING), (0.26, -0.30, 0.15)),
     "scope_rear": ((0.0, 0.11, -3 * SPACING), (-0.26, 0.30, 0.13)),
 }
