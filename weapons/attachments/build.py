@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [HERE, os.path.join(REPO, "lib")]
 
-from attachments import cco, foregrip, scope, shading, texture
+from attachments import cco, foregrip, pso1, scope, shading, texture
 from attachments.cans import PistolCan, RifleCan
 from weapon_kit import bake, scene, studio, uv
 from weapon_kit import build as kit
@@ -20,6 +20,9 @@ ATTACHMENTS = {
     "PistolCan": lambda at: PistolCan.place("PistolCan", "ATT", at, 0.0042),
     "Scope4x24": lambda at: scope.place("Scope4x24", "ATT", at),
     "Foregrip": lambda at: foregrip.place("Foregrip", "ATT", at),
+    # a row lower than its turn, clear of the foregrip
+    "PSO1": lambda at: pso1.place("PSO1", "ATT", (at[0] + pso1.AXIS_IN, at[1] - pso1.FRONT,
+                                                  at[2] - pso1.AXIS_UP - SPACING)),
 }
 SPACING = 0.12
 CEILING = 3277
@@ -72,6 +75,8 @@ SHOTS = {
     "pistol_can_front": ((0.0, -0.085, -2 * SPACING), (0.24, -0.27, 0.11)),
     "pistol_can_rear": ((0.0, -0.075, -2 * SPACING), (0.22, 0.27, 0.11)),
     "foregrip": ((0.0, 0.0, -4 * SPACING - 0.05), (0.22, -0.27, 0.11)),
+    "pso1": ((0.0, 0.14, -6 * SPACING - 0.03), (0.34, -0.36, 0.17)),
+    "pso1_right": ((0.0, 0.14, -6 * SPACING - 0.03), (-0.34, 0.36, 0.17)),
     "scope": ((0.0, 0.11, -3 * SPACING), (0.26, -0.30, 0.15)),
     "scope_rear": ((0.0, 0.11, -3 * SPACING), (-0.26, 0.30, 0.13)),
 }

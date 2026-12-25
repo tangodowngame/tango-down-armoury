@@ -1,6 +1,8 @@
 from weapon_kit import markings as marks
 from weapon_kit import shading as kit
 
+from . import pso1_marks
+
 mm = marks.mm
 
 PREFIX = "ATT"
@@ -24,6 +26,7 @@ FINISHES = {
     "Bore": dict(base=(0.008, 0.008, 0.008), rough=(0.85, 0.95), metal=0.0,
                  wear_col=(0.008, 0.008, 0.008), wear_rough=0.9, wear=0.0, grime=0.0,
                  peel=0.0),
+    **pso1_marks.FINISHES,
 }
 
 # Object properties the finishes read: how much hands rub a part, and which can it is.
@@ -31,7 +34,7 @@ PROPERTIES = {"_SightM68": {"rub": 0.5}, "_M68Riser": {"rub": 0.4},
               "_Scope4x24": {"rub": 0.5}, "_Scope4x24Rings": {"rub": 0.4},
               "_RifleCan": {"rub": 0.5, "can": 1}, "_PistolCan": {"rub": 0.5, "can": 2},
               "_PistolThread": {"rub": 0.3}, "_Foregrip": {"rub": 0.7},
-              "_ForegripClamp": {"rub": 0.5}}
+              "_ForegripClamp": {"rub": 0.5}, **pso1_marks.PROPERTIES}
 SOOT = (0.008, 0.0075, 0.007)
 MARKS = {}
 
@@ -87,8 +90,8 @@ def _can_height(g, co):
     return g.math("MULTIPLY", _marked(g, co), -0.6)
 
 
-EXTRAS = {"CanBlack": _can}
-HEIGHTS = {"CanBlack": _can_height}
+EXTRAS = {"CanBlack": _can, **pso1_marks.EXTRAS}
+HEIGHTS = {"CanBlack": _can_height, **pso1_marks.HEIGHTS}
 
 
 def material(finish):
@@ -97,6 +100,7 @@ def material(finish):
 
 def sources():
     MARKS.clear()
+    pso1_marks.clear()
     return kit.sources(PREFIX, FINISHES, EXTRAS, HEIGHTS)
 
 
@@ -105,7 +109,7 @@ def names():
 
 
 def images():
-    return [d.name for d, _ in MARKS.values()]
+    return [d.name for d, _ in MARKS.values()] + pso1_marks.images()
 
 
 def set_properties():

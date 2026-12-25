@@ -13,6 +13,7 @@ SETS = {
     "PistolCan": ("_PistolCan", "_PistolThread"),
     "Scope4x24": ("_Scope4x24", "_Scope4x24Rings"),
     "Foregrip": ("_Foregrip", "_ForegripClamp"),
+    "PSO1": ("_PSO1", "_PSO1Mount", "_PSO1Dials", "_PSO1Fittings", "_PSO1Eyecup"),
 }
 BAKE = "blender -b --factory-startup --python weapons/attachments/build.py -- %s"
 
