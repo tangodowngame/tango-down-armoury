@@ -96,7 +96,7 @@ def _band(bm):
         ring = oval(Y(c), mm(half), Z(foot), Z(foot) + 2 * (Z(150) - Z(foot)), 2.5, 32)
         # the flat top narrows a little towards the middle, so that no two points of it meet
         return [(x * (1 - max(0.0, z - Z(top)) * 2.0), y, min(z, Z(top))) for x, y, z in ring]
-    mesh.loft(bm, [cup(3602, 18.6, 311), cup(3598, 20.0, 316), cup(3567, 20.4, 317.5), cup(3563, 20.4, 317.5, 196), cup(3552, 20.8, 317, 196), cup(3550, 20.4, 315, 196)])
+    mesh.loft(bm, [cup(3602, 18.6, 311), cup(3598, 20.0, 316), cup(3567, 20.4, 317.5), cup(3563, 20.4, 317.5, 196), cup(3552, 19.5, 316, 196), cup(3548, 19.0, 314, 196)])
     # the lip under the stock's nose
     mesh.slab(bm, pts([(3549, 318, 1), (3558, 326, 1.5), (3578, 326, 2), (3596, 319, 2), (3604, 306, 1), (3560, 306, 0)]), -mm(9.5), mm(9.5), mm(1.4),
               steps=2)
