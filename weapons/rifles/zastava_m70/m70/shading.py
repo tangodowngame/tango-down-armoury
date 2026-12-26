@@ -26,12 +26,12 @@ STEEL, BLUED, PINS, BRIGHT, WOOD, GRIP = (PREFIX + "_" + n for n in FINISHES)
 ENGRAVING = Engraving(markings.decal("Receiver"), RECEIVER - mm(1.0), -1.0)
 COVER_NUMBER = Engraving(markings.decal("TopCover"), RECEIVER - mm(2.0), -1.0)
 CARRIER_NUMBER = Engraving(markings.decal("BoltCarrier"), mm(12.4), -1.0)
-RUB = {"Receiver": 0.8, "Rivets": 0.6, "TopCover": 0.9, "CoverCatch": 0.9, "BoltCarrier": 0.8, "TriggerGuard": 0.9,
+RUB = {"Receiver": 0.8, "Rivets": 0.6, "TopCover": 0.9, "CoverCatch": 0.9, "BoltCarrier": 0.8, "TriggerGuard": 0.6,
        "Trigger": 0.9, "MagCatch": 1.0, "Selector": 1.0, "SelectorAxle": 0.7, "Barrel": 0.4, "MuzzlePiece": 0.6,
        "GasBlock": 0.8, "SightPivot": 0.9, "SlingRing": 0.8, "GasTube": 0.6, "FrontSight": 0.7, "RearSightBlock": 0.6,
        "GasTubeLever": 0.9, "RearSightLeaf": 0.7, "RearSightSlider": 0.9, "RearSightNotch": 0.9, "GrenadeSight": 0.65,
-       "HandguardLower": 0.7, "HandguardUpper": 0.7, "HandguardRing": 0.6, "HandguardCap": 0.6, "UpperFerrules": 0.6,
-       "Grip": 0.8, "GripMount": 0.7, "StockHinge": 0.6, "StockButton": 0.8, "StockArms": 0.55, "StockRivets": 0.6,
+       "HandguardLower": 0.5, "HandguardUpper": 0.5, "HandguardRing": 0.6, "HandguardCap": 0.6, "UpperFerrules": 0.6,
+       "Grip": 0.8, "GripMount": 0.7, "StockHinge": 0.6, "StockButton": 0.8, "StockArms": 0.35, "StockRivets": 0.6,
        "ButtPlate": 0.7}
 MARKED = ("Receiver", "TopCover", "BoltCarrier")
 
@@ -134,8 +134,7 @@ def _wood(g, co, m, col, rough, wear):
 
 
 def _wood_height(g, co):
-    _, lines, pores = _wood_lines(g, co)
-    return g.math("MULTIPLY", g.math("ADD", g.ramp(pores, 0.52, 0.72), g.math("MULTIPLY", g.ramp(lines, 0.5, 0.7), 0.5)), -0.12)
+    return g.math("MULTIPLY", g.ramp(_wood_lines(g, co)[2], 0.52, 0.72), -0.08)
 
 
 def _ribs(g, co):

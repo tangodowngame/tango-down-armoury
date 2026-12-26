@@ -84,8 +84,8 @@ def _path():
     downs = [-23.0, -21.6, -16.0, -EAR, -6.6, -3.6, 0.0, 3.6, 6.6, EAR, 15.7, 28.0, 41.4, 54.9]
     side = [(MIDDLE, d, (1.0, 0.0)) for d in downs]
     turn = []
-    for k in range(13):
-        c, s = math.cos(math.pi * k / 12), math.sin(math.pi * k / 12)
+    for k in range(17):
+        c, s = math.cos(math.pi * k / 16), math.sin(math.pi * k / 16)
         n = math.hypot(ROUND * c, MIDDLE * s)
         turn.append((MIDDLE * c, TURN + ROUND * s, (ROUND * c / n, MIDDLE * s / n)))
     return side + turn + [(-x, d, (-o[0], o[1])) for x, d, o in reversed(side)]

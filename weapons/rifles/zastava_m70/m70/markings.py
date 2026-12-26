@@ -1,4 +1,4 @@
-"""Stamps: the selector's positions, the model and calibre on the trunnion, and one invented number on
+"""Stamps, of which only the cover's shows bare steel: the selector's positions, the model and calibre on the trunnion, and one invented number on
 the receiver, the top cover and the bolt carrier."""
 from weapon_kit.engraving import SIGN
 from weapon_kit.markings import Decal
@@ -10,7 +10,7 @@ BOOST = 2.7  # how much more of the texture the stamped faces get
 # part: side: ((first column, last column, top row, foot row), (text, column, row of its middle, height in mm))
 STAMPS = {
     "Receiver": {
-        "left": ((425.0, 498.0, 94.0, 122.0), (("M70 AB2", 446, 99.0, 3.0), (NUMBER, 482, 99.0, 3.0), ("7,62 x 39", 470, 118.4, 2.8))),
+        "left": ((425.0, 498.0, 94.0, 122.0), (("M70 AB2", 446, 99.4, 3.4), (NUMBER, 483, 99.4, 3.4), ("7,62 x 39", 470, 118.6, 3.2))),
         "right": ((351.0, 377.0, 104.0, 125.0), (("R", 357, 109.2, 3.6), ("J", 368.6, 119.4, 3.6)))},
     "TopCover": {
         "left": ((272.0, 296.0, 82.4, 89.0), ()),
@@ -29,7 +29,7 @@ def _decal(part, side):
     u0, u1 = sorted((s * Y(c0), s * Y(c1)))
     d = Decal("%s_%sStamps%s" % (PREFIX, part, side.title()), (u0, Z(foot), u1 - u0, Z(top) - Z(foot)))
     for text, col, row, size in texts:
-        d.text([text], s * Y(col), Z(row) + mm(size) / 2, height=mm(size), spacing=1.12)
+        d.text([text], s * Y(col), Z(row) + mm(size) / 2, height=mm(size), spacing=1.12, filled=part == "TopCover")
     return d
 
 
