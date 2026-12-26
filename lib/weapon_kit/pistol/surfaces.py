@@ -58,3 +58,16 @@ def cross_ribs(g, co, z0, z1, pitch, facing, soft=0.001, prop="cross_ribs"):
     lines = g.ramp(g.math("COSINE", g.math("MULTIPLY", w["Z"], 2 * math.pi / pitch)), 0.2, 0.9)
     return g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", lines, faces),
                                      shading.band(g, w["Z"], z0, z1, soft)), g.attr(prop))
+
+
+def lattice(g, y, z, along, down, ridge=1.0):
+    """Chequering whose two rows of grooves lie at any angles: 1 at each point and 0 in the grooves.
+    `along` and `down` are the steps, (y, z), from one point to the next in each row, and `ridge`
+    above 1 draws each point out into a ridge down its column."""
+    area = along[0] * down[1] - along[1] * down[0]
+    low = 1.0
+    for a, b, steep in ((down[1], -down[0], 1.0), (-along[1], along[0], ridge)):
+        u = g.math("ADD", g.math("MULTIPLY", y, a / area), g.math("MULTIPLY", z, b / area))
+        off = g.math("ABSOLUTE", g.math("SUBTRACT", g.math("FRACT", g.math("ADD", u, 500.0)), 0.5))
+        low = g.math("MINIMUM", g.math("MULTIPLY", g.math("SUBTRACT", 1.0, g.math("MULTIPLY", off, 2.0)), steep), low)
+    return low

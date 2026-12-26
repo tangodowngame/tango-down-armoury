@@ -55,7 +55,7 @@ weapons/
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
-                       cz_75, hk_mk23
+                       cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4, M16A2), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
@@ -264,6 +264,11 @@ sights follow), turn `MK23_Hammer` -49 degrees and `MK23_SlideStop` 4.5 degrees 
 `MK23_Barrel` 3 mm back and turn it -0.8 degrees about X (the suppressor follows it). `MK23_Safety`
 turns -25 degrees to safe and `MK23_Decocker` 18 degrees to drop the hammer. The magazine leaves along
 the handle: 38.1 mm back for every 120 mm down.
+
+The Browning Hi-Power is posed in the same way. To lock its slide open, move `HP35_Slide` 45 mm back
+(its rear sight and extractor follow), turn `HP35_Hammer` -54 degrees about X, and move `HP35_Barrel`
+2.5 mm back and turn it -0.72 degrees about X. -45 degrees cocks the hammer with the slide shut. The
+magazine leaves along the handle: 26.8 mm back for every 120 mm down.
 
 ## Equipment
 

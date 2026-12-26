@@ -66,6 +66,14 @@ class Relief:
         for a, b in zip(self._side(bm, edges, lines, 1), self._side(bm, edges, lines, -1)):
             _band(bm, a, b)
 
+    def one(self, bm, edges, lines, side, back):
+        """One side alone, such as a grip, closed behind by a flat face `back` mm from the middle."""
+        outer = self._side(bm, edges, lines, side)
+        base = [[bm.verts.new((side * mm(back), v.co.y, v.co.z)) for v in ring] for ring in outer]
+        for a, b in zip(outer, base):
+            _band(bm, a, b)
+        self._face(bm, base, (), side)
+
     def _side(self, bm, edges, lines, side):
         loops, outer = [], []
         for edge in edges:
