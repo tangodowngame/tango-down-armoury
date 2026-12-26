@@ -115,6 +115,7 @@ equipment/
                        objective_bomb (a film-prop time bomb in an open carry case, for the team to defuse)
                        ballistic_shield (police entry shield with a laminated window; a white POLICE panel as an option)
                        battering_ram (a one-man steel door ram with a swinging front handle)
+                       flexi_cuffs (disposable double-loop restraints: open, closed on the wrists, and folded for the vest)
   pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 armour/
   helmets/             pasgt
@@ -510,6 +511,22 @@ along -Z (Blender's +Y) and its origin is in the strong hand, at `socket.hand`. 
   where it lies when nobody holds it, and -20 degrees to its front ones. `socket.hand_front` is its child
   and swings with it, with -Z towards the plate and +Y up while the handle is upright.
 - `socket.strike` is in the middle of the striking face with +Z out of it, along the blow.
+
+The flexi-cuffs are two nylon straps, each 9 mm wide, 1.6 mm thick and 356 mm long, through one 30 x 25 x 12.6 mm
+locking block. A glb cannot hide a part, so each form has a file of its own; all three share one 1024 set. In the
+`.blend` they are in the collections `Open`, `Closed` and `Folded`, and only `Open` shows.
+
+- `flexi_cuffs_open.glb` (`FlexiCuffs_Open`, 1,156 triangles) has both loops 104 mm across. `socket.hand` and the
+  origin are in the middle of the block, with -Z ahead towards the wrists and +Y up. The tails point back to the hand.
+- `flexi_cuffs_closed.glb` (`FlexiCuffs_Closed`, 1,076 triangles) is drawn in round wrists of 48 x 60 mm and lies the
+  same way about the same origin, so it can replace the open pair on the spot. `socket.wrist_left` is 42 mm along -X and
+  `socket.wrist_right` 42 mm along +X, 84 mm apart. Each has +Y down the forearm to the hand and +Z out of the palm,
+  away from the other wrist. The forearms run along the file's Y, and the tails stick out behind the wearer along +Z.
+- `flexi_cuffs_folded.glb` (`FlexiCuffs_Folded`, 1,292 triangles) hangs with the block at the bottom, 47 x 111 mm.
+  `socket.attach` and the origin are on its flat back at the height of the rubber band, with +Z out of the vest and
+  +Y up.
+
+`--out FILE.blend` makes the meshes again with the tracked textures.
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
