@@ -24,6 +24,7 @@ FRONT_RIBS = ((470, 254), (507.5, 257), (516, 288), (525.5, 325), (537.5, 368), 
 BACK_RIBS = ((640, 208), (609, 208), (620, 230), (633, 262), (645, 290), (655, 320), (664, 352), (671, 385), (671.5, 396), (705, 396), (705, 330),
              (670, 250))
 PLAQUE = (("HK", 570, 600, 357, 377), (".45", 611, 635, 363, 377))
+PLAQUE_MID = 602.5
 
 _made = {}
 
@@ -59,8 +60,10 @@ def _panel(side):
     d = PanelDecal(PREFIX + "_Panel" + side.title(), _window(s, (468.0, 706.0), (400.0, 140.0)))
     for points, paint in ((STIPPLE, "white"), (FRONT_RIBS, "red"), (BACK_RIBS, "red")):
         d.shape([(s * y, z) for y, z in (P(*p) for p in points)], cut=False, paint=paint)
-    for entry in PLAQUE:
-        d._add(_fitted(*entry, s), True, None)
+    for text, c0, c1, *rows in PLAQUE:
+        if s < 0:  # the right side reads from the back to the front
+            c0, c1 = 2 * PLAQUE_MID - c1, 2 * PLAQUE_MID - c0
+        d._add(_fitted(text, c0, c1, *rows, s), True, None)
     return d
 
 

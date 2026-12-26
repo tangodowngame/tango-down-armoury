@@ -154,7 +154,7 @@ def _plate_room(bm):
 
 def _mount_hole(bm):
     row, r = MOUNT_HOLE
-    mesh.lathe(bm, [(0.0, r + mm(1.7)), (mm(2.0), r), (mm(9.5), r)], (0, Y(279), Z(row)), (0, 1, 0), 14)
+    mesh.lathe(bm, [(0.0, r + mm(1.7)), (mm(2.0), r), (mm(5.0), r)], (0, Y(279), Z(row)), (0, 1, 0), 14)
 
 
 def _hook_grooves(bm):

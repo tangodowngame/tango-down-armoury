@@ -44,7 +44,7 @@ def _cartridge(bm, base, rise, case, bullet, segs):
 
 
 def _rounds(bm):
-    box.rounds(bm, COLUMN, Z(ROUND_ROW), rise=4.0, offset=mm(4.4), drop=mm(10.6), back=mm(2.0), segs=14, cartridge=_cartridge)
+    box.rounds(bm, COLUMN, Z(ROUND_ROW), rise=4.0, offset=mm(3.0), drop=mm(11.8), back=mm(2.0), segs=14, cartridge=_cartridge)
 
 
 def build():

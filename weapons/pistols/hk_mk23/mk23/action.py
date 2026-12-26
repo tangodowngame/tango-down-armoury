@@ -22,10 +22,10 @@ TRIGGER = [(409.5, 160)] + spline(((411.5, 167), (413.8, 176), (414.6, 186), (41
 TRIGGER_HALF = 3.9
 
 STOP_PLATE = ((368, 118, 3), (375.5, 111, 1.2), (404, 111.6, 0.6), (437, 116, 0.6), (505, 121.5, 0.8), (505, 139.3, 0.8), (381, 139.3, 5.2), (367.5, 132, 5))
-STOP_IN, STOP_OUT, STOP_PAD_OUT = 13.6, 16.5, 18.4
+STOP_IN, STOP_OUT, STOP_PAD_OUT = 13.8, 16.5, 18.4
 # the pad's section, from its ribbed top edge to its foot: (row, how far out in mm)
 STOP_PAD = ((121.0, 16.2), (121.0, 16.9), (126.6, 18.4), (138.6, 18.4), (139.0, 16.2))
-STOP_LUG = ((469.5, 112.2), (476, 112.2), (477, 121), (463, 121))
+STOP_LUG = ((472.5, 111.9), (477.5, 121), (463, 121))
 
 LEVER_BAR = ((534.6, 114.6, 1.6), (577, 126.2, 0.8), (597, 131.5, 0), (606, 137, 3), (609, 147, 4), (603, 160.6, 3), (593, 162, 1.5), (530.6, 132.6, 1.2))
 LEVER_IN, LEVER_OUT, LEVER_PAD_OUT = 14.1, 16.6, 18.4
@@ -39,7 +39,7 @@ SHELF = ((125.4, 17.4), (125.4, 18.6), (127.4, 19.3), (130, 19.55), (132.6, 19.3
 SHELF_ENDS = ((612.6, 0.55), (614.4, 1.0), (638, 1.0), (645, 0.75), (650, 0.15))
 
 # the magazine catch, a paddle under the back of the trigger guard on each side
-CATCH = ((451.4, 236.3, 0.6), (467.6, 233.3, 0), (482.4, 230.9, 0.5), (485, 238, 0), (485.6, 241.5, 0.6), (481.6, 249.2, 0.8), (475.5, 248.6, 0), (467, 245.4, 0),
+CATCH = ((451.4, 236.3, 0.6), (467.6, 233.3, 0), (482.4, 230.9, 0.5), (484, 238, 0), (485.6, 241.5, 0.6), (481.6, 249.2, 0.8), (475.5, 248.6, 0), (467, 245.4, 0),
          (459, 244.6, 0), (452, 245.6, 0.6))
 CATCH_HALF = 13.4
 
@@ -88,7 +88,8 @@ def _stop_ribs(bm):
         row, x = 122.4 + 1.6 * k, 17.25 + 0.43 * k
         y0, y1 = Y(446), Y(510)
         z = Z(row)
-        mesh.loft(bm, [[(mm(x + 1.0), y, z + mm(0.65)), (mm(x + 1.1), y, z - mm(0.05)), (mm(x - 0.42), y, z)] for y in (y0, y1)])
+        foot = z + mm(0.12 * (k % 2))  # the middle groove leans, so that no two close flanks lie parallel
+        mesh.loft(bm, [[(mm(x + 1.0), y, z + mm(0.65)), (mm(x + 1.1), y, z - mm(0.15)), (mm(x - 0.42), y, foot)] for y in (y0, y1)])
 
 
 def _lever_pad(bm):
@@ -109,7 +110,7 @@ def _lever_ribs(bm):
         for y, z, e in ((y0, z0, -1), (y1, z1, 1)):
             y, z = y + u[0] * e * mm(2), z + u[1] * e * mm(2)
             rings.append([(mm(x), y + v[0] * h, z + v[1] * h) for x, h in ((LEVER_PAD_OUT + 0.4, mm(0.52)), (LEVER_PAD_OUT + 0.4, -mm(0.52)),
-                                                                           (LEVER_PAD_OUT - 0.55, 0.0))])
+                                                                           (LEVER_PAD_OUT - 0.48 - 0.26 * (k % 2), 0.0))])
         mesh.loft(bm, rings)
 
 
@@ -140,7 +141,7 @@ def _sweep(bm):
     """The plate's front is thinned from behind, so that it swings over the end of the decocking lever."""
     y0, y1, y2 = Y(608), Y(622), Y(637)
     for s in (1, -1):
-        plan = ((SAFETY_IN - 1, y0), (16.95, y0), (16.95, y1), (SAFETY_IN - 0.05, y2), (SAFETY_IN - 1, y2))
+        plan = ((13, y0), (16.95, y0), (16.95, y1), (SAFETY_IN - 0.05, y2), (13, y2))
         mesh.loft(bm, [[(s * mm(x), y, Z(row)) for x, y in plan] for row in (156, 124)])
 
 
@@ -158,7 +159,7 @@ def _pins(bm):
     for s in (1, -1):
         controls.dome(bm, P(675.3, 399.7), s, mm(13.4), mm(16.0), mm(1.2), mm(0.4), 10)
         with mesh.material(1):
-            mesh.lathe(bm, [(0.0, mm(1.4)), (mm(1.0), mm(1.4)), (mm(1.0), mm(0.8)), (mm(0.5), mm(0.8)), (mm(0.5), 0.0)],
+            mesh.lathe(bm, [(0.0, mm(1.4)), (mm(1.35), mm(1.4)), (mm(1.35), mm(0.9)), (mm(0.8), 0.0)],
                        (s * mm(9.2), y, z), (s, 0, 0), 12)
 
 

@@ -8,9 +8,10 @@ from .frame import Y, Z, made, mm
 BORE_R, CHAMBER_R, CHAMBER = mm(5.75), mm(6.05), mm(22.8)
 # the outside, from the muzzle back: (column, radius in mm)
 NOSE = ((7.3, 6.1), (9.6, 6.9), (16.6, 6.9), (17.2, 6.4), (19.2, 6.4), (19.8, 7.35))
-THREAD = (19.8, 33.6, 1.0, 7.35, 6.75)  # start and end column, pitch in mm, radii
+# start and end column, pitch in mm, outer radius, and the grooves' two depths, which differ so that no two close flanks lie parallel
+THREAD = (19.8, 33.6, 1.0, 7.35, (6.75, 6.6))
 SHOULDER = ((34.4, 6.7), (36.8, 6.7), (37.4, 7.5), (74, 7.5), (78, 6.7), (360, 6.7))
-RING = ((58.0, 7.3), (59.2, 7.85), (61.2, 8.02), (63.2, 7.85), (64.4, 7.3))
+RING = ((58.0, 6.95), (59.2, 7.85), (61.2, 8.02), (63.2, 7.85), (64.4, 6.95))
 # the hood that fills the port, its end tucked under the slide: (column, top row)
 HOOD = ((332, 38.0), (334, 36.0), (412.5, 36.0), (413.2, 46.5), (424.0, 46.5))
 LUG = (356, 106.0, mm(6.4))
@@ -21,10 +22,10 @@ ROD, ROD_STEP = (47.5, 326), 68
 def _tube(bm):
     line = [(Y(c), mm(r)) for c, r in NOSE]
     c0, c1, pitch, out, root = THREAD
-    y, end = Y(c0), Y(c1)
+    y, end, k = Y(c0), Y(c1), 0
     while y + mm(pitch) < end:
-        line += [(y + mm(pitch * 0.5), mm(root)), (y + mm(pitch), mm(out))]
-        y += mm(pitch)
+        line += [(y + mm(pitch * 0.5), mm(root[k % 2])), (y + mm(pitch), mm(out))]
+        y, k = y + mm(pitch), k + 1
     line += [(Y(c), mm(r)) for c, r in SHOULDER]
     mesh.lathe(bm, [(at - frame.MUZZLE_Y, r) for at, r in line], (0, frame.MUZZLE_Y, frame.BORE_Z), (0, 1, 0), 24)
 
