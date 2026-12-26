@@ -133,8 +133,11 @@ def main():
         build()
         print("ATTACHMENT TRIS", json.dumps(kit.all_tris(meshes())))
     else:
-        named = [a for a in argv if a in ATTACHMENTS]
-        run(named or ([] if "--preview" in argv else list(ATTACHMENTS)))
+        named = list(ATTACHMENTS) if "--all" in argv else [a for a in argv if a in ATTACHMENTS]
+        if not named and not any(values):
+            raise SystemExit("attachments: name the sets to bake, or --all to bake every one over "
+                             "its tracked textures (sets: %s)" % ", ".join(ATTACHMENTS))
+        run(named)
     if "--shots" in argv:
         shots(arg("--shots"))
     if "--preview" in argv:

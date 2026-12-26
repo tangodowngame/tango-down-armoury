@@ -183,11 +183,14 @@ def main():
         preview(argv[argv.index("--preview") + 1])
         return
     out = argv[argv.index("--out") + 1] if "--out" in argv else None
-    names = [a for a in argv if a in MAGAZINES] or list(MAGAZINES)
+    names = list(MAGAZINES) if "--all" in argv else [a for a in argv if a in MAGAZINES]
     unknown = [a for a in argv if not a.startswith("--") and a != out and a not in MAGAZINES]
     if unknown:
-        raise SystemExit("magazines/bake.py: no magazine set %s (sets: %s)"
+        raise SystemExit("magazines/build.py: no magazine set %s (sets: %s)"
                          % (unknown, ", ".join(MAGAZINES)))
+    if not names:
+        raise SystemExit("magazines/build.py: name the sets to bake, or --all to bake every one "
+                         "over its tracked textures (sets: %s)" % ", ".join(MAGAZINES))
     ts, sets, texel = run(names)
     print("MAGAZINES BAKED", json.dumps(texel))
     if out:

@@ -183,7 +183,8 @@ writes them into the weapon's `textures/`; a build without it loads what is ther
 baking build should write a master, since UV packing can differ from run to run.
 
 The shared magazines are models of their own: only `weapons/magazines/build.py` bakes their
-sets (and saves each one's UV layout beside it), and a gun loads them without baking.
+sets (and saves each one's UV layout beside it), and a gun loads them without baking. Name the
+sets to bake after the `--`; `--all` bakes every one.
 
 The shared attachments work the same way (`weapons/attachments/build.py`), and every gun that
 takes one has it in an option collection, hidden on the master:
