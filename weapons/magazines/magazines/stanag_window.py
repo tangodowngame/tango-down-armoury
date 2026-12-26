@@ -71,6 +71,9 @@ def place(matrix, body_mat, follower_mat, brass_mat, copper_mat, collection=COLL
     body = part(prefix + "_Mag30", collection, lambda bm: None, body_mat)
     stanag._swap(body, stanag._mesh(prefix + "_Mag30", *groups["Body"], matrix))
     finish(body, mm(0.3), segments=1, angle=50, cut=stanag.built(_windows(tree), matrix))
+    # With self-intersection on, the cut splits the slots' walls further and returns the pieces in
+    # an order that varies from run to run, so the saved UVs fit only some builds.
+    body.modifiers["Cut"].use_self = False
     body.modifiers.remove(body.modifiers["Bevel"])
     f = part(prefix + "_Follower", collection, lambda bm: None, follower_mat, parent=body)
     stanag._swap(f, stanag._mesh(prefix + "_Follower", *groups["Follower"], matrix))
