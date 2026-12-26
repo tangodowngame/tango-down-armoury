@@ -111,6 +111,7 @@ weapons/
                        smoke_nato_red, _green, _yellow and _white (smoke_nato's build with --colour)
 equipment/
   optics/              binoculars, goggles
+                       an_pvs7 (AN/PVS-7B pattern night vision goggles on a mount for the PASGT helmet)
   devices/             heartbeat_sensor, breaching_charge, door_camera
                        objective_bomb (a film-prop time bomb in an open carry case, for the team to defuse)
                        ballistic_shield (police entry shield with a laminated window; a white POLICE panel as an option)
@@ -540,6 +541,29 @@ towards the bearer. The build bakes one 2K set and writes two glbs: `ballistic_s
 `ballistic_shield_police.glb` with the `ballistic_shield.police` panel, which stays hidden in the collection
 `Panel_Police` of the `.blend` and of the copy in `out/masters/`. `--out FILE.blend` makes the plain meshes again with the
 tracked textures.
+
+The night vision goggles (`equipment/optics/an_pvs7`) come with their helmet mount: a bracket that clamps under the
+front rim of the PASGT helmet, a strap over the crown to a hook on the back rim, and an arm that swings at the brow. The
+goggles are 150 mm long, 155 mm wide over the battery cap and 101 mm tall over the latch; with the mount they come to
+about 6,500 triangles on one 2K set, and the glass has a 256 picture of its own. The bracket is the root, the arm hangs
+from it and the goggles from the arm, each with its origin on its pivot or in its middle:
+
+- `an_pvs7.arm` is down at rest. Turn it 115 degrees about its own +X (the same axis in Blender and in the game) to stow
+  the goggles above the brow. Past 120 degrees the shoe meets the bracket.
+- `an_pvs7.focus_ring` and `an_pvs7.battery_cap` turn on their own middles. `an_pvs7.switch` points at OFF; turn it 35
+  degrees about the game's +Z for ON and 70 for IR. `an_pvs7.eyecup_left` and `an_pvs7.eyecup_right` are named for the
+  wearer's eyes.
+- `an_pvs7.glass_front` (objective and infra-red lamp) and `an_pvs7.glass_rear` (both eyepieces) have a material of their
+  own. For a faint green glow, load `an_pvs7_glow.glb`, hang its one part, `an_pvs7.glass_rear_on`, from
+  `an_pvs7.glass_rear` with no offset, and hide the latter. Off is the default. The glow alone is the picture
+  `textures/an_pvs7_glow.png`, laid out like `an_pvs7_glass.png`, for the material's emission.
+
+The glb's origin and axes are the helmet's: load both at the same place and it fits. `socket.mount` meets the helmet's
+`socket.goggles`, as the other goggles' does; it is at (0, 12.5, 1.6) mm and pitched back 28.6 degrees, so mate the two
+sockets and do not lay the glb's origin on `socket.goggles`. `socket.head`, on the goggles, is the wearer's own when they are
+down. The eyepieces are 20.5 mm in front of the eyes, which are 87.2 mm in front of the wearer's `socket.head`, 64 mm apart,
+with the helmet seated 22 mm above and 6 mm behind that point and pitched 6 degrees front down. `--helmet FILE.glb` adds
+the helmet to the copy in `out/masters/`, hidden, for pictures; it is never in the glbs.
 
 ## Armour
 

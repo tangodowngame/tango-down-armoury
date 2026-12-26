@@ -90,6 +90,7 @@ flashbang|weapons/grenades/flashbang|flashbang.glb|build.py
 smoke_nato|weapons/grenades/smoke_nato|smoke_nato.glb|build.py
 binoculars|equipment/optics/binoculars|binoculars.glb|build.py
 goggles|equipment/optics/goggles|goggles.glb|build.py
+an_pvs7|equipment/optics/an_pvs7|an_pvs7.glb|build.py
 heartbeat_sensor|equipment/devices/heartbeat_sensor|heartbeat_sensor.glb|build.py
 pouch_medkit|equipment/pouches/pouch_medkit|pouch_medkit.glb|build.py
 pouch_electronics|equipment/pouches/pouch_electronics|pouch_electronics.glb|build.py
