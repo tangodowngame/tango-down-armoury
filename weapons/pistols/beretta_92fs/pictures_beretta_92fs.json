@@ -1,0 +1,26 @@
+{
+ "states": [
+  {"name": "hammer_cocked_safe", "move": {"M92FS_Hammer": {"turn": [[1, 0, 0], -62]}, "M92FS_Safety": {"turn": [[1, 0, 0], 73]}}},
+  {"name": "slide_back", "move": {"M92FS_Slide": {"slide_mm": [0, 45, 0]}, "M92FS_Barrel": {"slide_mm": [0, 5, 0]}, "M92FS_Hammer": {"turn": [[1, 0, 0], -80]}, "M92FS_SlideRelease": {"turn": [[1, 0, 0], 6]}}},
+  {"name": "slide_back_empty", "hide": ["Mag_15"], "move": {"M92FS_Slide": {"slide_mm": [0, 45, 0]}, "M92FS_Barrel": {"slide_mm": [0, 5, 0]}, "M92FS_Hammer": {"turn": [[1, 0, 0], -80]}, "M92FS_SlideRelease": {"turn": [[1, 0, 0], 6]}}},
+  {"name": "magazine_out", "move": {"M92FS_Magazine": {"slide_mm": [0, 30, -125]}}},
+  {"name": "no_magazine", "hide": ["Mag_15"]}
+ ],
+ "closeups": [
+  {"name": "receiver_left", "objects": ["M92FS_SlideRelease", "M92FS_TakedownLever", "M92FS_Trigger"], "dir": [0.95, -0.25, 0.2], "zoom": 1.0},
+  {"name": "receiver_right", "objects": ["M92FS_TriggerBar", "M92FS_Trigger", "M92FS_Extractor"], "dir": [-0.95, -0.25, 0.25], "zoom": 1.0},
+  {"name": "muzzle", "objects": ["M92FS_RecoilRod", "M92FS_Barrel"], "dir": [0.55, -0.95, 0.25], "zoom": 0.6},
+  {"name": "grip_and_trigger", "objects": ["M92FS_PanelLeft", "M92FS_Trigger"], "dir": [1, -0.15, 0.05], "zoom": 1.0},
+  {"name": "grip_right", "objects": ["M92FS_PanelRight", "M92FS_Trigger"], "dir": [-1, -0.15, 0.05], "zoom": 1.0},
+  {"name": "grip_back", "objects": ["M92FS_PanelLeft", "M92FS_PanelRight", "M92FS_Hammer"], "dir": [0.6, 0.9, 0.15], "zoom": 1.0},
+  {"name": "rear_sight_and_hammer", "objects": ["M92FS_RearSight", "M92FS_Hammer", "M92FS_Safety"], "dir": [0.45, 0.85, 0.55], "zoom": 1.0},
+  {"name": "sights_from_behind", "objects": ["M92FS_RearSight", "M92FS_Hammer"], "dir": [0, 1, 0.12], "zoom": 0.8},
+  {"name": "safety", "objects": ["M92FS_Safety", "M92FS_RearSight"], "dir": [0.9, 0.1, 0.3], "zoom": 0.9},
+  {"name": "open_breech", "objects": ["M92FS_Extractor", "M92FS_Hammer", "M92FS_SlideRelease"], "dir": [-0.6, -0.1, 0.8], "zoom": 1.1, "move": {"M92FS_Slide": {"slide_mm": [0, 45, 0]}, "M92FS_Barrel": {"slide_mm": [0, 5, 0]}, "M92FS_Hammer": {"turn": [[1, 0, 0], -80]}, "M92FS_SlideRelease": {"turn": [[1, 0, 0], 6]}}},
+  {"name": "open_slide_top_round", "objects": ["M92FS_Extractor", "M92FS_SlideRelease"], "dir": [0.35, 0.1, 1], "zoom": 0.9, "move": {"M92FS_Slide": {"slide_mm": [0, 45, 0]}, "M92FS_Barrel": {"slide_mm": [0, 5, 0]}, "M92FS_Hammer": {"turn": [[1, 0, 0], -80]}, "M92FS_SlideRelease": {"turn": [[1, 0, 0], 6]}}},
+  {"name": "open_muzzle", "objects": ["M92FS_RecoilRod", "M92FS_TakedownLever"], "dir": [0.7, -0.8, 0.35], "zoom": 1.0, "move": {"M92FS_Slide": {"slide_mm": [0, 45, 0]}, "M92FS_Barrel": {"slide_mm": [0, 5, 0]}, "M92FS_Hammer": {"turn": [[1, 0, 0], -80]}, "M92FS_SlideRelease": {"turn": [[1, 0, 0], 6]}}},
+  {"name": "magazine", "objects": ["M92FS_Magazine", "M92FS_Floorplate", "M92FS_Rounds"], "dir": [0.8, -0.5, 0.35], "zoom": 1.0, "move": {"M92FS_Magazine": {"slide_mm": [0, 30, -160]}}},
+  {"name": "magazine_lips", "objects": ["M92FS_Rounds"], "dir": [0.6, -0.4, 0.8], "zoom": 0.5, "move": {"M92FS_Magazine": {"slide_mm": [0, 30, -160]}}},
+  {"name": "magazine_well", "objects": ["M92FS_LanyardLoop", "M92FS_MagazineCatch"], "dir": [0.3, -0.4, -0.9], "zoom": 0.8, "hide": ["Mag_15"]}
+ ]
+}

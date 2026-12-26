@@ -1,0 +1,9 @@
+{
+ "states": [
+  {"name": "red_dot", "show": ["Sight_M68"], "hide": []},
+  {"name": "suppressed", "show": ["Suppressor"], "hide": []},
+  {"name": "foregrip", "show": ["Rails", "Foregrip"], "hide": []},
+  {"name": "all", "show": ["Rails", "Foregrip", "Sight_M68", "Suppressor"], "hide": []}
+ ],
+ "closeups": []
+}

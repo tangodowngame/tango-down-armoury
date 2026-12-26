@@ -1,0 +1,35 @@
+{
+ "states": [
+  {"name": "iron_sights_left", "hide": ["Scope_PSO1"], "dir": [1, 0, 0]},
+  {"name": "iron_sights_right", "hide": ["Scope_PSO1"], "dir": [-1, 0, 0]},
+  {"name": "iron_sights_hero", "hide": ["Scope_PSO1"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "iron_sights_rear", "hide": ["Scope_PSO1"], "dir": [-0.5, 1, 0.3]},
+  {"name": "bolt_back", "move": {"VSS_BoltCarrier": {"slide_mm": [0, 85, 0]}, "VSS_Safety": {"turn": [[1, 0, 0], 14]}}, "dir": [-0.85, -0.38, 0.32], "zoom": 2.2},
+  {"name": "magazine_out", "move": {"VSSMAG10_Mag10": {"slide_mm": [0, -21, -110]}, "VSS_MagCatch": {"turn": [[1, 0, 0], 8]}}},
+  {"name": "controls_worked", "move": {"VSS_Safety": {"turn": [[1, 0, 0], 14]}, "VSS_Trigger": {"turn": [[1, 0, 0], 8]}, "VSS_FireSelector": {"slide_mm": [-3, 0, 0]}, "VSS_MagCatch": {"turn": [[1, 0, 0], 8]}}, "dir": [-1, 0.1, 0.2], "zoom": 2.8},
+  {"name": "rear_sight_raised", "hide": ["Scope_PSO1"], "move": {"VSS_RearSightLeaf": {"turn": [[1, 0, 0], 8]}}, "dir": [-1, -0.2, 0.2], "zoom": 2.8}
+ ],
+ "closeups": [
+  {"name": "stock_right", "objects": ["VSS_Stock", "VSS_ButtPad"], "dir": [-0.95, 0.25, 0.15]},
+  {"name": "stock_left", "objects": ["VSS_Stock", "VSS_ButtPad"], "dir": [0.75, -0.6, 0.3]},
+  {"name": "stock_top", "objects": ["VSS_Stock", "VSS_ButtPad"], "dir": [-0.35, 0.2, 0.9], "hide": ["Scope_PSO1"]},
+  {"name": "grip_grooves", "objects": ["VSS_GripFrame"], "dir": [0.35, -0.9, -0.1], "zoom": 0.45, "hide": ["Mag_Vss10"]},
+  {"name": "openings", "objects": ["VSS_Stock"], "dir": [-0.6, -0.55, 0.35], "zoom": 1.5},
+  {"name": "butt_pad", "objects": ["VSS_ButtPad"], "dir": [-0.75, 0.65, 0.15]},
+  {"name": "butt_pad_left", "objects": ["VSS_ButtPad", "VSS_ButtSwivel"], "dir": [0.85, 0.45, 0.1]},
+  {"name": "bracket_right", "objects": ["VSS_StockBracket"], "dir": [-0.95, 0.2, 0.25], "zoom": 0.8},
+  {"name": "bracket_left", "objects": ["VSS_StockBracket"], "dir": [0.9, 0.35, 0.25], "zoom": 0.8},
+  {"name": "stock_foot", "objects": ["VSS_Stock"], "dir": [-0.3, -0.3, -0.9]},
+  {"name": "receiver_right", "objects": ["VSS_Receiver"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "receiver_left", "objects": ["VSS_Receiver"], "dir": [0.95, -0.2, 0.25], "hide": ["Scope_PSO1"]},
+  {"name": "receiver_top", "objects": ["VSS_TopCover", "VSS_BoltCarrier"], "dir": [-0.5, 0.2, 0.85], "hide": ["Scope_PSO1"]},
+  {"name": "scope_left", "objects": ["VSS_PSO1", "VSS_PSO1Mount"], "dir": [0.85, 0.3, 0.3]},
+  {"name": "scope_right", "objects": ["VSS_PSO1", "VSS_PSO1Mount"], "dir": [-0.85, -0.3, 0.3]},
+  {"name": "muzzle", "objects": ["VSS_FrontSight"], "dir": [-0.75, -0.65, 0.2], "zoom": 0.5},
+  {"name": "suppressor", "objects": ["VSS_Suppressor"], "dir": [-0.9, -0.3, 0.25]},
+  {"name": "rear_sight", "objects": ["VSS_RearSight", "VSS_RearSightLeaf"], "dir": [-0.7, 0.6, 0.5]},
+  {"name": "handguard", "objects": ["VSS_Handguard", "VSS_Collar"], "dir": [-0.9, -0.35, 0.2]},
+  {"name": "magazine", "objects": ["VSSMAG10_Mag10", "VSSMAG10_Rounds"], "dir": [-0.85, -0.38, 0.45], "hide": ["Base", "Scope_PSO1"]},
+  {"name": "magazine_left", "objects": ["VSSMAG10_Mag10", "VSSMAG10_Rounds"], "dir": [0.9, 0.3, 0.2], "hide": ["Base", "Scope_PSO1"]}
+ ]
+}

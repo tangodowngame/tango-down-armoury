@@ -1,0 +1,30 @@
+{
+ "states": [
+  {"name": "drum", "show": ["Mag_AK762_Drum"], "hide": ["Mag_AK762_40"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "drum_right", "show": ["Mag_AK762_Drum"], "hide": ["Mag_AK762_40"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "carrier_back_selector_down", "move": {"RPK_BoltCarrier": {"slide_mm": [0, 86, 0]}, "RPK_Selector": {"turn": [[1, 0, 0], 20.7]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"AK762RPK_Mag40": {"turn": [[1, 0, 0], -20], "slide_mm": [0, -30, -110]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "drum_out", "show": ["Mag_AK762_Drum"], "hide": ["Mag_AK762_40"], "move": {"AK762DRUM_Mag75": {"turn": [[1, 0, 0], -20], "slide_mm": [0, -30, -110]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "rear_sight_up", "move": {"RPK_RearSightLeaf": {"turn": [[1, 0, 0], 60]}}, "dir": [-0.85, 0.38, 0.32]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["RPK_Receiver", "RPK_TopCover"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["RPK_Receiver", "RPK_TopCover"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "trunnion", "objects": ["RPK_RearSightBlock", "RPK_HandguardRing"], "dir": [0.8, 0.35, 0.3], "zoom": 1.0},
+  {"name": "selector", "objects": ["RPK_Selector"], "dir": [-0.95, 0.15, 0.25], "zoom": 1.2},
+  {"name": "muzzle", "objects": ["RPK_MuzzleNut", "RPK_FrontSight"], "dir": [-0.75, -0.65, 0.25]},
+  {"name": "gas_block", "objects": ["RPK_GasBlock", "RPK_GasTube"], "dir": [-0.75, -0.6, 0.3]},
+  {"name": "barrel_band", "objects": ["RPK_BarrelBand"], "dir": [0.75, -0.6, 0.2], "zoom": 0.6},
+  {"name": "rear_sight", "objects": ["RPK_RearSightLeaf", "RPK_RearSightBlock"], "dir": [-0.6, 0.7, 0.45], "zoom": 1.3},
+  {"name": "handguard", "objects": ["RPK_HandguardLower", "RPK_HandguardUpper"], "dir": [-0.7, -0.5, 0.4]},
+  {"name": "handguard_left", "objects": ["RPK_HandguardLower", "RPK_HandguardUpper"], "dir": [0.85, 0.2, 0.15]},
+  {"name": "grip_and_trigger", "objects": ["RPK_Grip", "RPK_TriggerGuard"], "dir": [-0.95, -0.25, 0.1]},
+  {"name": "stock_right", "objects": ["RPK_Stock"], "dir": [-0.75, 0.35, 0.3]},
+  {"name": "stock_left", "objects": ["RPK_Stock"], "dir": [0.75, 0.35, 0.3]},
+  {"name": "tang", "objects": ["RPK_Tang", "RPK_CoverCatch"], "dir": [-0.5, 0.6, 0.65], "zoom": 1.2},
+  {"name": "sling_loop", "objects": ["RPK_SlingLoop"], "dir": [0.85, 0.3, 0.2], "zoom": 1.0},
+  {"name": "magazine", "objects": ["AK762RPK_Mag40", "AK762RPK_Rounds"], "dir": [-0.75, 0.45, 0.5], "hide": ["Base"]},
+  {"name": "magazine_drum", "objects": ["AK762DRUM_Mag75", "AK762DRUM_Rounds"], "dir": [0.6, -0.75, 0.3], "hide": ["Base", "Mag_AK762_40"], "show": ["Mag_AK762_Drum"]},
+  {"name": "magazine_drum_top", "objects": ["AK762DRUM_Mag75", "AK762DRUM_Rounds"], "dir": [-0.65, 0.65, 0.55], "hide": ["Base", "Mag_AK762_40"], "show": ["Mag_AK762_Drum"]}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "states": [
+  {"name": "sliding_stock", "show": ["Stock_Slide"], "hide": ["Stock_Fixed"]},
+  {"name": "torch", "show": ["Handguard_Light"], "hide": ["MP5_Handguard"]},
+  {"name": "red_dot", "show": ["Sight_Dot"], "hide": []},
+  {"name": "cco", "show": ["Sight_M68"], "hide": []},
+  {"name": "suppressed", "show": ["Suppressor"], "hide": []},
+  {"name": "window_magazine", "show": ["Mag_Window"], "hide": ["Mag_30"]},
+  {"name": "cmag", "show": ["Mag_CMag"], "hide": ["Mag_30"]},
+  {"name": "sd", "show": ["Suppressor_SD", "Handguard_SD"], "hide": ["MP5_Barrel", "MP5_FrontSight", "MP5_Handguard"]},
+  {"name": "sd_sliding", "show": ["Suppressor_SD", "Handguard_SD", "Stock_Slide"], "hide": ["MP5_Barrel", "MP5_FrontSight", "MP5_Handguard", "Stock_Fixed"]},
+  {"name": "k", "show": ["Receiver_K", "Foregrip_K", "Plain_K"], "hide": ["MP5_Receiver", "MP5_CockingTube", "MP5_CockingHandle", "MP5_Barrel", "MP5_FrontSight", "MP5_Handguard", "MP5_TriggerHousing", "Stock_Fixed", "MP5K_Barrel"]},
+  {"name": "pdw", "show": ["Receiver_K", "Foregrip_K", "Stock_PDW"], "hide": ["MP5_Receiver", "MP5_CockingTube", "MP5_CockingHandle", "MP5_Barrel", "MP5_FrontSight", "MP5_Handguard", "MP5_TriggerHousing", "Stock_Fixed"]}
+ ],
+ "closeups": []
+}

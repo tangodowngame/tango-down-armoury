@@ -1,0 +1,42 @@
+{
+ "states": [
+  {"name": "suppressed", "show": ["Suppressor"]},
+  {"name": "suppressed_right", "show": ["Suppressor"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "suppressed_slide_back", "show": ["Suppressor"], "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}},
+  {"name": "slide_locked_back", "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}},
+  {"name": "slide_locked_back_right", "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}, "dir": [-0.85, -0.38, 0.45]},
+  {"name": "slide_back_no_magazine", "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}, "hide": ["Mag_12"], "dir": [-0.6, -0.3, 0.8]},
+  {"name": "cocked_and_safe", "move": {"MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_Safety": {"turn": [[1, 0, 0], -25]}}},
+  {"name": "decocking", "move": {"MK23_Hammer": {"turn": [[1, 0, 0], -20]}, "MK23_Decocker": {"turn": [[1, 0, 0], 18]}}},
+  {"name": "trigger_pulled", "move": {"MK23_Hammer": {"turn": [[1, 0, 0], -44]}, "MK23_Trigger": {"turn": [[1, 0, 0], 12]}}},
+  {"name": "magazine_out", "move": {"MK23_Magazine": {"slide_mm": [0, 38.1, -120]}, "MK23_MagazineCatch": {"turn": [[1, 0, 0], 6]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_left", "objects": ["MK23_SlideStop", "MK23_Safety", "MK23_Trigger"], "dir": [0.95, -0.2, 0.2], "zoom": 1.0},
+  {"name": "controls_left", "objects": ["MK23_Decocker", "MK23_Safety"], "dir": [0.9, 0.2, 0.4], "zoom": 0.7},
+  {"name": "slide_stop", "objects": ["MK23_SlideStop"], "dir": [0.9, -0.3, 0.45], "zoom": 0.8},
+  {"name": "markings_left", "objects": ["MK23_FrontSight", "MK23_SlideStop"], "dir": [1, -0.1, 0.1], "zoom": 1.0},
+  {"name": "receiver_right", "objects": ["MK23_RearSight", "MK23_Trigger", "MK23_Safety"], "dir": [-0.95, -0.2, 0.2], "zoom": 0.9},
+  {"name": "ejection_port", "objects": ["MK23_RearSight", "MK23_Trigger"], "dir": [-0.6, -0.1, 0.75], "zoom": 1.1},
+  {"name": "muzzle", "objects": ["MK23_FrontSight", "MK23_RecoilRod"], "dir": [0.6, -0.95, 0.3], "zoom": 1.6},
+  {"name": "muzzle_front", "objects": ["MK23_FrontSight", "MK23_SerialPlate"], "dir": [0.12, -1, 0.05], "zoom": 0.5},
+  {"name": "dust_cover", "objects": ["MK23_FrontSight", "MK23_Trigger"], "dir": [0.95, -0.5, -0.15], "zoom": 1.0},
+  {"name": "under_dust_cover", "objects": ["MK23_SerialPlate", "MK23_Trigger"], "dir": [0.35, -0.35, -1], "zoom": 0.8},
+  {"name": "trigger_guard_front", "objects": ["MK23_Trigger", "MK23_MagazineCatch"], "dir": [0.6, -0.95, 0.05], "zoom": 0.5},
+  {"name": "grip_and_trigger", "objects": ["MK23_Magazine", "MK23_Trigger"], "dir": [1, -0.15, 0.05], "zoom": 1.0},
+  {"name": "grip_right", "objects": ["MK23_Magazine", "MK23_Trigger"], "dir": [-1, -0.1, 0.05], "zoom": 1.0},
+  {"name": "grip_back", "objects": ["MK23_Magazine", "MK23_Hammer"], "dir": [0.45, 0.95, 0.1], "zoom": 1.0},
+  {"name": "front_strap", "objects": ["MK23_Magazine", "MK23_Trigger"], "dir": [0.6, -0.95, 0.1], "zoom": 1.0},
+  {"name": "magazine_catch", "objects": ["MK23_MagazineCatch"], "dir": [0.8, -0.5, -0.2], "zoom": 0.4},
+  {"name": "hammer", "objects": ["MK23_Hammer", "MK23_RearSight"], "dir": [0.7, 0.7, 0.35], "zoom": 0.8},
+  {"name": "hammer_cocked", "objects": ["MK23_Hammer", "MK23_RearSight"], "dir": [0.6, 0.8, 0.4], "zoom": 0.8, "move": {"MK23_Hammer": {"turn": [[1, 0, 0], -49]}}},
+  {"name": "sights_from_behind", "objects": ["MK23_RearSight", "MK23_Hammer"], "dir": [0, 1, 0.12], "zoom": 0.8},
+  {"name": "open_breech", "objects": ["MK23_Safety", "MK23_SlideStop"], "dir": [-0.6, -0.1, 0.8], "zoom": 0.8, "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}},
+  {"name": "open_muzzle", "objects": ["MK23_SlideStop", "MK23_Trigger"], "dir": [0.6, -0.8, 0.35], "zoom": 0.6, "move": {"MK23_Slide": {"slide_mm": [0, 53.2, 0]}, "MK23_Barrel": {"turn": [[1, 0, 0], -0.8], "slide_mm": [0, 3, 0]}, "MK23_Hammer": {"turn": [[1, 0, 0], -49]}, "MK23_SlideStop": {"turn": [[1, 0, 0], 4.5]}}},
+  {"name": "suppressor_joint", "objects": ["MK23_FrontSight", "MK23_BarrelRing"], "dir": [0.8, -0.5, 0.3], "zoom": 0.7, "show": ["Suppressor"]},
+  {"name": "magazine", "objects": ["MK23_Magazine", "MK23_Rounds", "MK23_Floorplate"], "dir": [0.8, -0.5, 0.35], "zoom": 1.0, "move": {"MK23_Magazine": {"slide_mm": [0, 38.1, -120]}}},
+  {"name": "magazine_lips", "objects": ["MK23_Rounds"], "dir": [0.6, -0.6, 0.6], "zoom": 0.9, "move": {"MK23_Magazine": {"slide_mm": [0, 38.1, -120]}}},
+  {"name": "magazine_well", "objects": ["MK23_Floorplate", "MK23_MagazineCatch"], "dir": [0.4, -0.3, -1], "zoom": 0.7, "hide": ["Mag_12"]},
+  {"name": "heel_and_foot", "objects": ["MK23_Floorplate"], "dir": [0.7, 0.6, -0.5], "zoom": 0.9}
+ ]
+}

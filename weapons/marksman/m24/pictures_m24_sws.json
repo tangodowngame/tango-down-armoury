@@ -1,0 +1,30 @@
+{
+ "states": [
+  {"name": "without_scope", "hide": ["Scope_10x"]},
+  {"name": "without_scope_right", "hide": ["Scope_10x"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_handle_up", "move": {"M24_Bolt": {"turn": [[0, 1, 0], 80]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_open", "move": {"M24_BoltShroud": {"slide_mm": [0, 108, 0]}, "M24_Bolt": {"turn": [[0, 1, 0], 80]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "butt_pad_out", "move": {"M24_ButtPad": {"slide_mm": [0, 56.6, -6.5]}}, "dir": [-1, 0, 0]},
+  {"name": "floorplate_open", "move": {"M24_Floorplate": {"turn": [[1, 0, 0], -90]}}, "dir": [-0.85, -0.3, -0.35]},
+  {"name": "trigger_pulled", "move": {"M24_Trigger": {"turn": [[1, 0, 0], -8]}}, "dir": [-1, 0, 0]},
+  {"name": "safety_forward", "move": {"M24_Safety": {"turn": [[1, 0, 0], 14]}}, "dir": [-0.8, 0.45, 0.4]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["M24_Receiver"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["M24_Receiver"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_no_scope", "objects": ["M24_Receiver"], "dir": [-0.7, -0.3, 0.65], "hide": ["Scope_10x"]},
+  {"name": "bolt_and_safety", "objects": ["M24_Bolt", "M24_BoltShroud", "M24_Safety"], "dir": [-0.75, 0.55, 0.35]},
+  {"name": "bolt_open", "objects": ["M24_Receiver"], "dir": [-0.75, 0.2, 0.75], "hide": ["Scope_10x"], "move": {"M24_BoltShroud": {"slide_mm": [0, 108, 0]}, "M24_Bolt": {"turn": [[0, 1, 0], 80]}}},
+  {"name": "muzzle", "objects": ["M24_FrontSightBase"], "dir": [-0.75, -0.65, 0.25], "zoom": 0.3},
+  {"name": "grip_and_trigger", "objects": ["M24_TriggerGuard"], "dir": [-0.95, -0.15, 0.1], "zoom": 0.45},
+  {"name": "grip_and_comb", "objects": ["M24_Tang"], "dir": [-0.75, 0.5, 0.25], "zoom": 0.2},
+  {"name": "floorplate", "objects": ["M24_TriggerGuard", "M24_Floorplate"], "dir": [-0.6, -0.3, -0.75]},
+  {"name": "magazine_from_below", "objects": ["M24_Floorplate"], "dir": [-0.35, 0.25, -1], "zoom": 0.7, "move": {"M24_Floorplate": {"turn": [[1, 0, 0], -90]}}},
+  {"name": "butt_pad", "objects": ["M24_ButtPad"], "dir": [-0.75, -0.45, 0.3]},
+  {"name": "butt_pad_out", "objects": ["M24_ButtPad", "M24_LengthWheel"], "dir": [-0.8, -0.4, 0.3], "move": {"M24_ButtPad": {"slide_mm": [0, 56.6, -6.5]}}},
+  {"name": "fore_end", "objects": ["M24_SlingStuds"], "dir": [-0.75, -0.6, 0.25], "zoom": 1.2},
+  {"name": "sights_left", "objects": ["M24_Scope10x", "M24_Scope10xRings", "M24_Scope10xDials"], "dir": [0.75, 0.55, 0.3]},
+  {"name": "sights_right", "objects": ["M24_Scope10x", "M24_Scope10xRings", "M24_Scope10xDials"], "dir": [-0.75, -0.55, 0.35]},
+  {"name": "scope_rings_and_bases", "objects": ["M24_FrontBase", "M24_RearBase"], "dir": [-0.9, -0.3, 0.15]}
+ ]
+}

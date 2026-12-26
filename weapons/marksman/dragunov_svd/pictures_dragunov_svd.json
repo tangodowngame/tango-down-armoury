@@ -1,0 +1,27 @@
+{
+ "states": [
+  {"name": "without_scope", "hide": ["Scope_PSO1"]},
+  {"name": "without_scope_right", "hide": ["Scope_PSO1"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "carrier_back", "move": {"SVD_BoltCarrier": {"slide_mm": [0, 94, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "safety_on", "move": {"SVD_Safety": {"turn": [[1, 0, 0], -14]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"SVDMAG_Mag10": {"slide_mm": [0, -6, -130]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["SVD_Receiver"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver", "objects": ["SVD_Receiver"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_no_scope", "objects": ["SVD_Receiver"], "hide": ["Scope_PSO1"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "scope", "objects": ["SVD_PSO1Mount", "SVD_PSO1", "SVD_PSO1Eyecup"], "dir": [0.75, 0.55, 0.3]},
+  {"name": "scope_right", "objects": ["SVD_PSO1Mount", "SVD_PSO1", "SVD_PSO1Eyecup"], "dir": [-0.75, -0.55, 0.35]},
+  {"name": "scope_dials", "objects": ["SVD_PSO1Dials"], "dir": [-0.6, 0.5, 0.45], "zoom": 1.6},
+  {"name": "scope_clamp", "objects": ["SVD_PSO1Mount"], "dir": [0.95, -0.1, 0.2]},
+  {"name": "sight_line", "objects": ["SVD_TopCover", "SVD_PSO1Eyecup"], "dir": [0.0, 1.0, 0.05]},
+  {"name": "muzzle", "objects": ["SVD_FlashHider", "SVD_FrontSight"], "dir": [-0.75, -0.65, 0.25]},
+  {"name": "rear_sight", "objects": ["SVD_RearSightLeaf", "SVD_RearSightBase"], "dir": [-0.6, 0.7, 0.45], "zoom": 1.4},
+  {"name": "gas_block", "objects": ["SVD_GasBlock", "SVD_HandguardCap"], "dir": [0.75, -0.6, 0.25]},
+  {"name": "handguard", "objects": ["SVD_Handguard"], "dir": [-0.7, -0.5, 0.4]},
+  {"name": "grip_and_trigger", "objects": ["SVD_TriggerGuard", "SVD_Trigger"], "dir": [-0.95, -0.25, 0.1], "zoom": 1.4},
+  {"name": "stock_right", "objects": ["SVD_Stock"], "dir": [-0.75, 0.35, 0.3]},
+  {"name": "stock_left", "objects": ["SVD_Stock"], "dir": [0.75, 0.35, 0.3]},
+  {"name": "magazine", "objects": ["SVDMAG_Mag10", "SVDMAG_Rounds"], "dir": [-0.75, 0.45, 0.5], "hide": ["Base", "Scope_PSO1"]}
+ ]
+}

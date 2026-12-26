@@ -1,0 +1,35 @@
+{
+ "states": [
+  {"name": "stock_folded_left", "move": {"ASVAL_Stock": {"turn": [[0, 0, 1], -180]}, "ASVAL_SlingLoop": {"turn": [[1, 0, 0], -80]}}, "dir": [1, 0, 0]},
+  {"name": "stock_folded_right", "move": {"ASVAL_Stock": {"turn": [[0, 0, 1], -180]}, "ASVAL_SlingLoop": {"turn": [[1, 0, 0], -80]}}, "dir": [-1, 0, 0]},
+  {"name": "stock_folded_hero", "move": {"ASVAL_Stock": {"turn": [[0, 0, 1], -180]}, "ASVAL_SlingLoop": {"turn": [[1, 0, 0], -80]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "stock_folded_top", "move": {"ASVAL_Stock": {"turn": [[0, 0, 1], -180]}, "ASVAL_SlingLoop": {"turn": [[1, 0, 0], -80]}}, "dir": [0.02, 0, 1]},
+  {"name": "scope_left", "show": ["Scope_PSO1"], "dir": [1, 0, 0]},
+  {"name": "scope_right", "show": ["Scope_PSO1"], "dir": [-1, 0, 0]},
+  {"name": "scope_hero", "show": ["Scope_PSO1"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "scope_rear", "show": ["Scope_PSO1"], "dir": [0.5, 1, 0.3]},
+  {"name": "bolt_back", "move": {"ASVAL_BoltCarrier": {"slide_mm": [0, 85, 0]}, "ASVAL_Safety": {"turn": [[1, 0, 0], 14]}}, "dir": [-0.85, -0.38, 0.32], "zoom": 2.2},
+  {"name": "magazine_out", "move": {"VSSMAG20_Mag20": {"slide_mm": [0, -29, -150]}, "ASVAL_MagCatch": {"turn": [[1, 0, 0], 8]}}},
+  {"name": "controls_worked", "move": {"ASVAL_Safety": {"turn": [[1, 0, 0], 14]}, "ASVAL_Trigger": {"turn": [[1, 0, 0], 8]}, "ASVAL_FireSelector": {"slide_mm": [-3, 0, 0]}, "ASVAL_MagCatch": {"turn": [[1, 0, 0], 8]}}, "dir": [-1, 0.1, 0.2], "zoom": 2.8},
+  {"name": "rear_sight_raised", "move": {"ASVAL_RearSightLeaf": {"turn": [[1, 0, 0], 8]}}, "dir": [-1, -0.2, 0.2], "zoom": 2.8}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["ASVAL_Receiver"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "receiver_left", "objects": ["ASVAL_Receiver"], "dir": [0.95, -0.2, 0.25]},
+  {"name": "receiver_top", "objects": ["ASVAL_TopCover", "ASVAL_BoltCarrier"], "dir": [-0.5, 0.2, 0.85]},
+  {"name": "grip_and_trigger", "objects": ["ASVAL_Grip", "ASVAL_TriggerGuard"], "dir": [-1, -0.15, 0.1]},
+  {"name": "muzzle", "objects": ["ASVAL_FrontSight"], "dir": [-0.75, -0.65, 0.2], "zoom": 0.5},
+  {"name": "front_sight_left", "objects": ["ASVAL_FrontSight"], "dir": [0.8, 0.5, 0.35]},
+  {"name": "suppressor", "objects": ["ASVAL_Suppressor"], "dir": [-0.9, -0.3, 0.25]},
+  {"name": "rear_sight", "objects": ["ASVAL_RearSight", "ASVAL_RearSightLeaf"], "dir": [-0.7, 0.6, 0.5]},
+  {"name": "handguard", "objects": ["ASVAL_Handguard", "ASVAL_Collar"], "dir": [-0.9, -0.35, 0.2]},
+  {"name": "sling_eye", "objects": ["ASVAL_Collar", "ASVAL_SlingEye"], "dir": [0.8, -0.5, 0.2], "zoom": 0.7},
+  {"name": "stock", "objects": ["ASVAL_Stock", "ASVAL_ButtPlate"], "dir": [-0.95, 0.35, 0.15]},
+  {"name": "hinge_right", "objects": ["ASVAL_StockBracket", "ASVAL_SlingLoop"], "dir": [-0.8, 0.4, 0.4]},
+  {"name": "hinge_left", "objects": ["ASVAL_StockBracket", "ASVAL_HingePin"], "dir": [0.9, 0.3, 0.3]},
+  {"name": "magazine", "objects": ["VSSMAG20_Mag20", "VSSMAG20_Rounds"], "dir": [-0.85, -0.38, 0.45], "hide": ["Base"]},
+  {"name": "magazine_left", "objects": ["VSSMAG20_Mag20", "VSSMAG20_Rounds"], "dir": [0.9, 0.3, 0.2], "hide": ["Base"]},
+  {"name": "well_from_below", "objects": ["ASVAL_TriggerGuard", "ASVAL_MagCatch"], "dir": [0.15, -0.25, -1], "hide": ["Mag_AsVal20"], "zoom": 0.5},
+  {"name": "scope", "objects": ["ASVAL_PSO1", "ASVAL_PSO1Mount"], "dir": [0.85, 0.3, 0.3], "show": ["Scope_PSO1"]}
+ ]
+}

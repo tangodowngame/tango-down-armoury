@@ -17,5 +17,7 @@ to the others.
   other armour are then built as kit (`equipment/kit-authoring`).
 - `qa/blender-asset-qa/`: the mesh QA the baked equipment builds run (`scripts/qa_check.py`)
   and the review sheets.
+- `publishing/armoury-page/`: putting an approved model on the website's armoury page, with
+  its pictures (`tools/proof.py`), specs, history and options.
 
 Exporting to the game (variants, rigs, clips, shipping) lives in the game repository.

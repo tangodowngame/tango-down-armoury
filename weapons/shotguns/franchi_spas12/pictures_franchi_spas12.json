@@ -1,0 +1,6 @@
+{
+ "states": [
+  {"name": "fixed_stock", "show": ["Stock_Fixed"], "hide": ["Stock_Folding"]}
+ ],
+ "closeups": []
+}

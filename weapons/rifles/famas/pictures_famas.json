@@ -1,0 +1,8 @@
+{
+ "states": [
+  {"name": "red_dot", "show": ["Sight_M68"], "hide": []},
+  {"name": "suppressed", "show": ["Suppressor"], "hide": []},
+  {"name": "g2_guard", "show": ["Guard_G2"], "hide": ["Guard_F1"]}
+ ],
+ "closeups": []
+}

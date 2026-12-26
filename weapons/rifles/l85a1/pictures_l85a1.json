@@ -1,0 +1,33 @@
+{
+ "states": [
+  {"name": "susat", "show": ["Sight_SUSAT"], "hide": ["Sight_Irons"]},
+  {"name": "susat_right", "show": ["Sight_SUSAT"], "hide": ["Sight_Irons"], "dir": [-1, 0, 0]},
+  {"name": "susat_right_hero", "show": ["Sight_SUSAT"], "hide": ["Sight_Irons"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_back", "move": {"L85A1_BoltCarrier": {"slide_mm": [0, 85, 0]}, "L85A1_DustCover": {"turn": [[0, 1, 0], -150]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "cover_open", "move": {"L85A1_TopCover": {"turn": [[0, 1, 0], 110]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "cover_open_left", "move": {"L85A1_TopCover": {"turn": [[0, 1, 0], 110]}}, "dir": [0.85, -0.38, 0.5]},
+  {"name": "magazine_out", "move": {"STANAG_Mag30": {"slide_mm": [0, 0, -190]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "controls_worked", "move": {"L85A1_ChangeLever": {"turn": [[1, 0, 0], -40]}, "L85A1_Trigger": {"turn": [[1, 0, 0], 8]}, "L85A1_Safety": {"slide_mm": [4, 0, 0]}, "L85A1_MagRelease": {"turn": [[0, 0, 1], 5]}}, "dir": [-0.85, -0.38, 0.32]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["L85A1_Upper"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "receiver_left", "objects": ["L85A1_Upper"], "dir": [0.95, -0.2, 0.25]},
+  {"name": "port", "objects": ["L85A1_DustCover", "L85A1_CockingHandle"], "dir": [-0.95, -0.15, 0.2], "zoom": 0.8},
+  {"name": "handguard_right", "objects": ["L85A1_Handguard"], "dir": [-0.95, -0.3, 0.25]},
+  {"name": "handguard_left", "objects": ["L85A1_Handguard"], "dir": [0.95, -0.3, 0.25]},
+  {"name": "muzzle", "objects": ["L85A1_FlashHider", "L85A1_GrenadeCollar"], "dir": [-0.75, -0.65, 0.2]},
+  {"name": "grip_and_trigger", "objects": ["L85A1_Grip", "L85A1_TriggerGuard"], "dir": [-1, -0.15, 0.1]},
+  {"name": "carry_handle", "objects": ["L85A1_CarryHandle"], "dir": [-0.75, 0.65, 0.4]},
+  {"name": "front_sight", "objects": ["L85A1_FrontSight"], "dir": [-0.6, 0.75, 0.35]},
+  {"name": "butt", "objects": ["L85A1_Butt", "L85A1_CheekPiece"], "dir": [0.8, 0.65, 0.3]},
+  {"name": "controls_left", "objects": ["L85A1_MagRelease", "L85A1_CheekPiece"], "dir": [0.95, -0.2, 0.15], "zoom": 0.7},
+  {"name": "magazine", "objects": ["STANAG_Mag30"], "dir": [-0.85, -0.38, 0.45], "hide": ["Base", "Sight_Irons"]},
+  {"name": "well_from_below", "objects": ["L85A1_TriggerGuard", "L85A1_MagRelease"], "dir": [0.15, -0.25, -1], "hide": ["Mag_STANAG"], "zoom": 0.8},
+  {"name": "susat_right", "objects": ["L85A1_SusatMount", "L85A1_SusatBody"], "dir": [-0.85, -0.45, 0.3], "show": ["Sight_SUSAT"], "hide": ["Sight_Irons"]},
+  {"name": "susat_left", "objects": ["L85A1_SusatMount", "L85A1_SusatBody"], "dir": [0.75, 0.6, 0.35], "show": ["Sight_SUSAT"], "hide": ["Sight_Irons"]},
+  {"name": "bolt_back", "objects": ["L85A1_Upper"], "dir": [-0.95, -0.15, 0.2], "zoom": 1.5, "move": {"L85A1_BoltCarrier": {"slide_mm": [0, 85, 0]}, "L85A1_DustCover": {"turn": [[0, 1, 0], -150]}}},
+  {"name": "controls_worked", "objects": ["L85A1_Lower"], "dir": [-0.95, -0.1, 0.1], "zoom": 1.2, "move": {"L85A1_ChangeLever": {"turn": [[1, 0, 0], -40]}, "L85A1_Trigger": {"turn": [[1, 0, 0], 8]}, "L85A1_Safety": {"slide_mm": [4, 0, 0]}, "L85A1_MagRelease": {"turn": [[0, 0, 1], 5]}}},
+  {"name": "cover_open", "objects": ["L85A1_Handguard"], "dir": [-0.7, -0.3, 0.65], "move": {"L85A1_TopCover": {"turn": [[0, 1, 0], 110]}}},
+  {"name": "aperture", "objects": ["L85A1_RearSightDrum"], "dir": [0.25, 1, 0.15], "zoom": 0.35}
+ ]
+}

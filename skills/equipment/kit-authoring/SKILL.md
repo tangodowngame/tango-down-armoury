@@ -15,7 +15,8 @@ plain gadgets (`lib/gadget_primitives.py`, the breaching charge, the door camera
 `build_primitive.py` of the first frag and flashbang) are primitives with no bake.
 
 A new item gets its own folder in the right class with `build.py`, `textures/` and
-`screenshot.png`, and a line in `tools/build_all.sh`.
+`screenshot.png`, and a line in `tools/build_all.sh`. Once the owner approves it, it goes on the
+website's armoury page (`skills/publishing/armoury-page`), and again whenever its looks change.
 
 ## The loop
 

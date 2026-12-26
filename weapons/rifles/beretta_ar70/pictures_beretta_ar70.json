@@ -1,0 +1,31 @@
+{
+ "states": [
+  {"name": "skeleton", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"]},
+  {"name": "skeleton_right", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"], "dir": [-1, 0, 0]},
+  {"name": "folded_right", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"], "move": {"AR70_SkeletonStock": {"turn": [[0, 0, 1], 180]}}, "dir": [-1, 0, 0]},
+  {"name": "folded_right_hero", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"], "move": {"AR70_SkeletonStock": {"turn": [[0, 0, 1], 180]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "folded_left", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"], "move": {"AR70_SkeletonStock": {"turn": [[0, 0, 1], 180]}}},
+  {"name": "folded_top", "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"], "move": {"AR70_SkeletonStock": {"turn": [[0, 0, 1], 180]}}, "dir": [0.02, 0, 1]},
+  {"name": "bolt_back", "move": {"AR70_BoltCarrier": {"slide_mm": [0, 72, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"STANAG_Mag30": {"slide_mm": [0, -30, -190], "turn": [[1, 0, 0], -10]}}},
+  {"name": "controls_worked", "move": {"AR70_Selector": {"turn": [[1, 0, 0], -60]}, "AR70_Trigger": {"turn": [[1, 0, 0], 8]}, "AR70_MagRelease": {"slide_mm": [2.5, 0, 0]}}, "dir": [1, -0.1, 0.2], "zoom": 2.4}
+ ],
+ "closeups": [
+  {"name": "receiver_left", "objects": ["AR70_Lower"], "dir": [0.95, -0.2, 0.25]},
+  {"name": "receiver_right", "objects": ["AR70_Lower"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "port", "objects": ["AR70_BoltCarrier", "AR70_SlotPanel"], "dir": [-0.7, -0.45, 0.55], "zoom": 0.8},
+  {"name": "muzzle", "objects": ["AR70_FlashHider", "AR70_GasBlock", "AR70_FrontSight"], "dir": [0.75, -0.65, 0.2]},
+  {"name": "muzzle_right", "objects": ["AR70_FlashHider", "AR70_GasBlock", "AR70_FrontSight"], "dir": [-0.7, -0.5, 0.5]},
+  {"name": "handguard", "objects": ["AR70_Handguard"], "dir": [0.95, -0.3, 0.2]},
+  {"name": "handguard_under", "objects": ["AR70_Handguard"], "dir": [-0.7, -0.4, -0.7]},
+  {"name": "grip_and_trigger", "objects": ["AR70_Grip", "AR70_TriggerGuard"], "dir": [1, -0.15, 0.1]},
+  {"name": "carry_handle", "objects": ["AR70_CarryHandle"], "dir": [0.6, -0.5, 0.6]},
+  {"name": "rear_sight", "objects": ["AR70_RearSight", "AR70_SightLeaf"], "dir": [0.5, 0.8, 0.45], "zoom": 0.7},
+  {"name": "sight_picture", "objects": ["AR70_RearSight"], "dir": [0, 1, 0.03], "zoom": 0.8},
+  {"name": "stock", "objects": ["AR70_Stock"], "dir": [0.8, 0.5, 0.25]},
+  {"name": "hinge_right", "objects": ["AR70_HingeBlock"], "dir": [-0.8, 0.6, 0.35], "zoom": 0.6, "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"]},
+  {"name": "hinge_left", "objects": ["AR70_HingeBlock"], "dir": [0.8, 0.5, 0.35], "zoom": 0.6, "show": ["Stock_Skeleton"], "hide": ["Stock_Fixed"]},
+  {"name": "magazine", "objects": ["STANAG_Mag30", "STANAG_Rounds"], "dir": [0.85, -0.38, 0.45], "hide": ["Base", "Stock_Fixed"]},
+  {"name": "well_from_below", "objects": ["AR70_TriggerGuard", "AR70_CatchSeat"], "dir": [0.2, -0.3, -1], "hide": ["Mag_STANAG"], "zoom": 0.7}
+ ]
+}

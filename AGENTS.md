@@ -11,6 +11,7 @@ Read each relevant `SKILL.md` file directly. Installation is not required:
 - Helmets, vests and plates (`armour/`): kit authoring, with `kc.category("armour")`. Rebuilding from a reference model: [model study](skills/armour/model-study/SKILL.md).
 - To show a build in the owner's open Blender: `python3 tools/live_preview.py <file.blend|glb>`.
 - Reference measurements and silhouette comparisons: [reference measuring](skills/weapons/reference-measuring/SKILL.md).
+- An approved item, a new option or changed looks, for the website: [armoury page](skills/publishing/armoury-page/SKILL.md).
 - Any created or changed mesh: [asset QA](skills/qa/blender-asset-qa/SKILL.md). Run the checks and inspect the review images.
 
 [skills/README.md](skills/README.md) describes the game repository boundary.

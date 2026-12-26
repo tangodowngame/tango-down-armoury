@@ -1,0 +1,7 @@
+{
+ "states": [
+  {"name": "fixed_stock", "show": ["Stock_Fixed"], "hide": ["Stock_Collapsible"]},
+  {"name": "red_dot", "show": ["Sight_M68"], "hide": []}
+ ],
+ "closeups": []
+}

@@ -1,0 +1,31 @@
+{
+ "states": [
+  {"name": "without_scope", "hide": ["Scope_Day56"]},
+  {"name": "without_scope_right", "hide": ["Scope_Day56"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_handle_up", "move": {"AW_Bolt": {"turn": [[0, 1, 0], 60]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_open", "move": {"AW_BoltShroud": {"slide_mm": [0, 100, 0]}, "AW_Bolt": {"turn": [[0, 1, 0], 60]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "safety_swung_out", "move": {"AW_Safety": {"turn": [[0, 0, 1], 60]}}, "dir": [-0.75, 0.5, 0.4], "zoom": 1.0},
+  {"name": "trigger_pulled", "move": {"AW_Trigger": {"turn": [[1, 0, 0], -12]}}, "dir": [-1, 0, 0]},
+  {"name": "catch_pressed", "move": {"AW_MagCatch": {"turn": [[1, 0, 0], 12]}}, "dir": [-1, 0, 0]},
+  {"name": "cheek_piece_raised", "move": {"AW_CheekPiece": {"slide_mm": [0, 0, 20]}}},
+  {"name": "magazine_out", "move": {"AW_Magazine": {"slide_mm": [0, 0, -120]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["AW_Receiver"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["AW_Receiver"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_no_scope", "objects": ["AW_Receiver"], "dir": [-0.7, -0.3, 0.65], "hide": ["Scope_Day56"]},
+  {"name": "bolt_and_safety", "objects": ["AW_Bolt", "AW_BoltShroud", "AW_Safety"], "dir": [-0.75, 0.55, 0.3]},
+  {"name": "bolt_open", "objects": ["AW_Receiver", "AW_BoltShroud"], "dir": [-0.75, 0.25, 0.55], "move": {"AW_BoltShroud": {"slide_mm": [0, 100, 0]}, "AW_Bolt": {"turn": [[0, 1, 0], 60]}}},
+  {"name": "muzzle", "objects": ["AW_MuzzleBrake", "AW_SightBlock"], "dir": [-0.75, -0.65, 0.25]},
+  {"name": "grip_and_trigger", "objects": ["AW_Trigger", "AW_MagCatch"], "dir": [-0.95, -0.25, 0.1], "zoom": 0.45},
+  {"name": "thumbhole", "objects": ["AW_Stock"], "dir": [0.75, 0.45, 0.25], "zoom": 1.0},
+  {"name": "butt", "objects": ["AW_ButtPad", "AW_CheekPiece"], "dir": [-0.75, 0.6, 0.3]},
+  {"name": "fore_end", "objects": ["AW_ForeRail", "AW_BipodSocketCap"], "dir": [-0.7, -0.55, -0.3]},
+  {"name": "scope_left", "objects": ["AW_DayScope56", "AW_DayScope56Mount", "AW_DayScope56Dials"], "dir": [0.75, 0.55, 0.3]},
+  {"name": "scope_right", "objects": ["AW_DayScope56", "AW_DayScope56Mount", "AW_DayScope56Dials"], "dir": [-0.75, -0.55, 0.35]},
+  {"name": "scope_dials", "objects": ["AW_DayScope56Dials"], "dir": [-0.6, 0.5, 0.45], "zoom": 1.4},
+  {"name": "scope_mount", "objects": ["AW_DayScope56Mount"], "dir": [-0.9, -0.3, 0.1]},
+  {"name": "magazine", "objects": ["AW_Magazine", "AW_Rounds"], "dir": [-0.75, 0.45, 0.5], "hide": ["Base", "Scope_Day56"]},
+  {"name": "magazine_well", "objects": ["AW_Magazine"], "dir": [-0.35, -0.2, -1], "hide": ["Mag_AW10"], "zoom": 0.7}
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "states": [
+  {"name": "carry_handle", "show": ["Handle_Carry"], "hide": []},
+  {"name": "folding_stock", "show": ["Stock_Folder"], "hide": ["Stock_Fixed"]}
+ ],
+ "closeups": []
+}

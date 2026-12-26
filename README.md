@@ -94,6 +94,7 @@ armour/
 tools/
   build_all.sh         builds everything into out/ and renders every screenshot
   screenshot.py        the product still of one built model
+  proof.py             review pictures of a built model from every side, with its options and moving parts
   modelstudy.py        measures a reference model (sections, parts, views) and compares a build with it
   live_preview.py      shows a build in the Blender you have open (Blender MCP add-on)
 tests/                 checks for the build tools

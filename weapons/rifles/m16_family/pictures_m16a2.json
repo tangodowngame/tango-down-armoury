@@ -1,0 +1,26 @@
+{
+ "states": [
+  {"name": "suppressor", "show": ["Muzzle_KAC_QD"], "hide": ["M16_FlashHider"]},
+  {"name": "cmag", "show": ["Mag_CMag"], "hide": ["Mag_STANAG"]},
+  {"name": "window_magazine", "show": ["Mag_STANAG_Window"], "hide": ["Mag_STANAG"]},
+  {"name": "magazine_out", "move": {"STANAG_Mag30": {"slide_mm": [0, 0, -150]}}},
+  {"name": "trigger_pulled", "move": {"M16A2_Trigger": {"turn": [[1, 0, 0], -12]}}},
+  {"name": "bolt_back", "move": {"M4_BoltCarrier": {"slide_mm": [0, 60, 0]}}},
+  {"name": "charging_handle_back", "move": {"M16A2_ChargingHandle": {"slide_mm": [0, 60, 0]}}},
+  {"name": "selector_burst", "move": {"M4_Selector": {"turn": [[1, 0, 0], 180]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["M16A2_Upper", "M16A2_Lower"], "dir": [-1, 0.05, 0.12], "zoom": 1.0},
+  {"name": "receiver_left", "objects": ["M16A2_Upper", "M16A2_Lower"], "dir": [1, -0.05, 0.12], "zoom": 1.0},
+  {"name": "carry_handle", "objects": ["M16A2_Upper"], "dir": [0.7, -0.7, 0.5], "zoom": 1.0},
+  {"name": "rear_sight_right", "objects": ["M16A2_RearSight"], "dir": [-0.6, 0.9, 0.5], "zoom": 0.8},
+  {"name": "rear_sight_left", "objects": ["M16A2_RearSight"], "dir": [0.8, 0.7, 0.3], "zoom": 0.8},
+  {"name": "sight_picture", "objects": ["M16A2_RearSight"], "dir": [0.0, 1, 0.1], "zoom": 0.8},
+  {"name": "front_sight", "objects": ["M16_FrontSightBase"], "dir": [-0.8, -0.5, 0.25], "zoom": 0.9},
+  {"name": "muzzle", "objects": ["M16_FlashHider"], "dir": [0.6, -0.8, 0.2], "zoom": 0.8},
+  {"name": "grip_and_trigger", "objects": ["M4_Grip", "M16A2_Trigger"], "dir": [0.9, -0.3, 0.1], "zoom": 0.9},
+  {"name": "handguard_rear", "objects": ["M16A2_BarrelNut"], "dir": [-0.8, 0.5, 0.4], "zoom": 0.5},
+  {"name": "butt", "objects": ["M16_ButtPlate"], "dir": [0.5, 0.9, 0.2], "zoom": 0.9},
+  {"name": "magazine", "objects": ["STANAG_Mag30"], "dir": [0.7, -0.6, 0.5], "zoom": 1.0}
+ ]
+}

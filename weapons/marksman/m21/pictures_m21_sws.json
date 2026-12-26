@@ -1,0 +1,33 @@
+{
+ "states": [
+  {"name": "plain_m14_left", "hide": ["Scope_M21"]},
+  {"name": "plain_m14_right", "hide": ["Scope_M21"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_open", "hide": ["Scope_M21"], "move": {"M21_OperatingRod": {"slide_mm": [0, 80, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_open_scope_on", "move": {"M21_OperatingRod": {"slide_mm": [0, 80, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"M21_Mag20": {"slide_mm": [0, -10.4, -119.6]}}},
+  {"name": "shoulder_rest_up", "move": {"M21_ShoulderRest": {"turn": [[1, 0, 0], 90]}}, "dir": [-0.6, 0.7, 0.3]},
+  {"name": "silenced", "show": ["Suppressor"], "hide": ["M21_FlashHider", "M21_HiderNut", "M21_FrontSight"]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["M21_Receiver"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["M21_Receiver"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_no_scope", "objects": ["M21_Receiver"], "dir": [-0.6, 0.3, 0.75], "hide": ["Scope_M21"]},
+  {"name": "receiver_left_no_scope", "objects": ["M21_Receiver"], "dir": [0.8, 0.2, 0.5], "hide": ["Scope_M21"]},
+  {"name": "bolt_open", "objects": ["M21_Receiver"], "dir": [-0.7, -0.2, 0.65], "hide": ["Scope_M21"], "move": {"M21_OperatingRod": {"slide_mm": [0, 80, 0]}}},
+  {"name": "rear_sight", "objects": ["M21_RearAperture", "M21_WindageKnob", "M21_ElevationKnob"], "dir": [-0.5, 0.75, 0.45], "hide": ["Scope_M21"]},
+  {"name": "front_sight", "objects": ["M21_FrontSight"], "dir": [-0.7, 0.55, 0.35]},
+  {"name": "muzzle", "objects": ["M21_FlashHider", "M21_FrontSight"], "dir": [-0.75, -0.65, 0.25]},
+  {"name": "gas_cylinder", "objects": ["M21_GasCylinder", "M21_GasLock", "M21_GasPlug", "M21_FrontBand"], "dir": [-0.75, -0.6, -0.1]},
+  {"name": "grip_and_trigger", "objects": ["M21_TriggerHousing"], "dir": [-0.95, -0.25, 0.1]},
+  {"name": "trigger_pulled_safety_on", "objects": ["M21_TriggerHousing"], "dir": [-1, 0, 0], "move": {"M21_Trigger": {"turn": [[1, 0, 0], 8]}, "M21_Safety": {"turn": [[1, 0, 0], 8]}}},
+  {"name": "latch_pressed", "objects": ["M21_MagLatch", "M21_TriggerHousing"], "dir": [-0.7, 0.5, -0.5], "move": {"M21_MagLatch": {"turn": [[1, 0, 0], -10]}}},
+  {"name": "bolt_lock_up", "objects": ["M21_BoltLock"], "dir": [0.85, -0.3, 0.3], "zoom": 0.4, "move": {"M21_BoltLock": {"slide_mm": [0, 0, 4]}}},
+  {"name": "handguard", "objects": ["M21_Handguard"], "dir": [0.7, -0.4, 0.6]},
+  {"name": "butt", "objects": ["M21_ButtPlate"], "dir": [-0.7, 0.75, 0.35]},
+  {"name": "scope_left", "objects": ["M21_Scope3x9", "M21_ScopeMount"], "dir": [0.75, -0.5, 0.3]},
+  {"name": "scope_right", "objects": ["M21_Scope3x9", "M21_ScopeMount"], "dir": [-0.75, 0.5, 0.35]},
+  {"name": "scope_mount", "objects": ["M21_ScopeMount", "M21_MountKnob"], "dir": [0.9, 0.3, 0.15]},
+  {"name": "magazine", "objects": ["M21_Mag20", "M21_Rounds"], "dir": [-0.75, 0.45, 0.5], "hide": ["Base", "Scope_M21"]},
+  {"name": "magazine_well", "objects": ["M21_MagLatch", "M21_TriggerHousing"], "dir": [-0.35, -0.3, -1], "hide": ["Mag_M14_20"], "zoom": 0.7}
+ ]
+}

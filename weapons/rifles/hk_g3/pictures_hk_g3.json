@@ -1,0 +1,9 @@
+{
+ "states": [
+  {"name": "sliding_stock", "show": ["Stock_Slide"], "hide": ["Stock_Fixed"]},
+  {"name": "scope", "show": ["Scope_4x24"], "hide": []},
+  {"name": "g3a4", "show": ["Stock_Slide", "Scope_4x24"], "hide": ["Stock_Fixed"]},
+  {"name": "suppressed", "show": ["Suppressor"], "hide": []}
+ ],
+ "closeups": []
+}

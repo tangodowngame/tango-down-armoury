@@ -1,0 +1,33 @@
+{
+ "states": [
+  {"name": "arm_front", "show": ["Front_ARM"], "hide": ["Front_SAR"]},
+  {"name": "arm_front_right", "show": ["Front_ARM"], "hide": ["Front_SAR"], "dir": [-1, 0, 0]},
+  {"name": "arm_front_right_hero", "show": ["Front_ARM"], "hide": ["Front_SAR"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "stock_folded", "move": {"GALIL_Stock": {"turn": [[0, 0, 1], 180]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "stock_folded_left", "move": {"GALIL_Stock": {"turn": [[0, 0, 1], 180]}}},
+  {"name": "arm_stock_folded", "show": ["Front_ARM"], "hide": ["Front_SAR"], "move": {"GALIL_Stock": {"turn": [[0, 0, 1], 180]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "suppressed", "show": ["Suppressor"]},
+  {"name": "arm_suppressed", "show": ["Front_ARM", "Suppressor_ARM"], "hide": ["Front_SAR"]},
+  {"name": "bolt_back", "move": {"GALIL_BoltCarrier": {"slide_mm": [0, 86, 0]}, "GALIL_Selector": {"turn": [[1, 0, 0], 18]}}, "dir": [-0.85, -0.38, 0.32], "zoom": 1.8},
+  {"name": "magazine_out", "move": {"GALILMAG_Mag35": {"turn": [[1, 0, 0], -14], "slide_mm": [0, -45, -190]}}},
+  {"name": "controls_worked", "move": {"GALIL_Selector": {"turn": [[1, 0, 0], 18]}, "GALIL_Trigger": {"turn": [[1, 0, 0], 9]}, "GALIL_MagCatch": {"turn": [[1, 0, 0], -8]}, "GALIL_RearSightAperture": {"turn": [[1, 0, 0], -90]}, "GALIL_RearSightNight": {"turn": [[1, 0, 0], 90]}}, "dir": [-1, 0.1, 0.25], "zoom": 2.6}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["GALIL_Receiver"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "receiver_left", "objects": ["GALIL_Receiver"], "dir": [0.95, -0.2, 0.25]},
+  {"name": "grip_and_trigger", "objects": ["GALIL_Grip", "GALIL_TriggerGuard"], "dir": [-1, -0.15, 0.1]},
+  {"name": "grip_left", "objects": ["GALIL_Grip", "GALIL_SelectorThumb"], "dir": [0.9, 0.3, 0.1]},
+  {"name": "muzzle", "objects": ["GALIL_FlashHider", "GALIL_GasBlock", "GALIL_FrontSight"], "dir": [-0.75, -0.65, 0.2]},
+  {"name": "handguard", "objects": ["GALIL_Handguard", "GALIL_GuardCollars"], "dir": [-0.95, -0.3, 0.2]},
+  {"name": "rear_sight", "objects": ["GALIL_RearSight", "GALIL_RearSightAperture"], "dir": [-0.6, 0.8, 0.6]},
+  {"name": "handle", "objects": ["GALIL_ChargingHandle"], "dir": [-0.8, -0.3, 0.5], "zoom": 0.5},
+  {"name": "hinge", "objects": ["GALIL_StockHinge"], "dir": [-0.7, 0.7, 0.35], "zoom": 0.8},
+  {"name": "hinge_left", "objects": ["GALIL_StockHinge"], "dir": [0.8, 0.5, 0.35], "zoom": 0.8},
+  {"name": "butt", "objects": ["GALIL_StockButt"], "dir": [-0.8, 0.7, 0.1]},
+  {"name": "magazine", "objects": ["GALILMAG_Mag35", "GALILMAG_Rounds"], "dir": [-0.85, -0.38, 0.45], "hide": ["Base", "Front_SAR"]},
+  {"name": "magazine_left", "objects": ["GALILMAG_Mag35", "GALILMAG_Rounds"], "dir": [0.9, -0.3, 0.2], "hide": ["Base", "Front_SAR"]},
+  {"name": "well_from_below", "objects": ["GALIL_TriggerGuard", "GALIL_MagCatch"], "dir": [0.15, -0.25, -1], "hide": ["Mag_Galil35"], "zoom": 0.6},
+  {"name": "arm_guard", "objects": ["GALIL_HandguardARM", "GALIL_GuardCollarsARM"], "dir": [-0.9, -0.4, 0.15], "show": ["Front_ARM"], "hide": ["Front_SAR"]},
+  {"name": "arm_muzzle", "objects": ["GALIL_FlashHiderARM", "GALIL_GasBlockARM"], "dir": [-0.75, -0.65, 0.2], "show": ["Front_ARM"], "hide": ["Front_SAR"]}
+ ]
+}

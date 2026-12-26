@@ -39,7 +39,8 @@ lacks is added to the kit. Read `weapon-research` first for the references.
 
 - A new gun gets its own folder in its class, `weapons/<class>/<gun>/`, holding `build.py`,
   its package (`<gun>/`, a module per part), `textures/` and `screenshot.png`, and a line in
-  `tools/build_all.sh`. The build writes `out/masters/<gun>_master.blend`, headless:
+  `tools/build_all.sh`. A `pictures_<gun>.json` there lists its options, moving parts and
+  close-ups for `tools/proof.py`, which takes the review pictures. The build writes `out/masters/<gun>_master.blend`, headless:
   `blender -b --factory-startup --python weapons/smgs/hk_mp5/build.py -- --bake --out out/masters/mp5_master.blend`.
   Run the whole build again each pass.
 - Master frame: real metres, muzzle -Y, top +Z, the left side +X, origin on the trigger
@@ -213,3 +214,9 @@ What the owner corrected on the M4 (3 December 2026):
 - A change to `lib/weapon_kit` is checked on every gun built on it: rebuild them
   (`tools/build_all.sh`) and compare. Run `git lfs pull` first, or the set materials'
   viewport colours differ.
+
+## When it is approved
+
+The gun goes on the website's armoury page: `skills/publishing/armoury-page`. The same goes
+for a new option, variant or finish on a gun that is already there, and for a rework that
+changes how it looks: take its pictures again.

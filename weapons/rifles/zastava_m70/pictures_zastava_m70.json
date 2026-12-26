@@ -1,0 +1,37 @@
+{
+ "states": [
+  {"name": "stock_folded_left", "move": {"M70_StockArms": {"turn": [[1, 0, 0], -176]}, "M70_ButtPlate": {"turn": [[1, 0, 0], 74]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "stock_folded_right", "move": {"M70_StockArms": {"turn": [[1, 0, 0], -176]}, "M70_ButtPlate": {"turn": [[1, 0, 0], 74]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "stock_folded_under", "move": {"M70_StockArms": {"turn": [[1, 0, 0], -176]}, "M70_ButtPlate": {"turn": [[1, 0, 0], 74]}}, "dir": [0.5, -0.35, -0.8]},
+  {"name": "grenade_sight_up", "move": {"M70_GrenadeSight": {"turn": [[1, 0, 0], 87]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "grenade_sight_up_left", "move": {"M70_GrenadeSight": {"turn": [[1, 0, 0], 87]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "carrier_back_selector_down", "move": {"M70_BoltCarrier": {"slide_mm": [0, 86, 0]}, "M70_Selector": {"turn": [[1, 0, 0], 20.7]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"AK762_Mag30": {"turn": [[1, 0, 0], -20], "slide_mm": [0, -30, -110]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "rear_sight_up", "move": {"M70_RearSightLeaf": {"turn": [[1, 0, 0], 60]}}, "dir": [-0.85, 0.38, 0.32]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["M70_Receiver", "M70_TopCover"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["M70_Receiver", "M70_TopCover"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "selector", "objects": ["M70_Selector"], "dir": [-0.95, 0.15, 0.25], "zoom": 1.2},
+  {"name": "carrier", "objects": ["M70_BoltCarrier"], "dir": [-0.9, -0.2, 0.3], "zoom": 1.0},
+  {"name": "hinge_right", "objects": ["M70_StockHinge", "M70_Grip"], "dir": [-0.8, 0.5, 0.3]},
+  {"name": "hinge_left_button", "objects": ["M70_StockHinge"], "dir": [0.8, 0.5, 0.3], "zoom": 0.7},
+  {"name": "stock_arms", "objects": ["M70_StockArms", "M70_ButtPlate"], "dir": [-0.7, 0.6, 0.35]},
+  {"name": "butt_plate", "objects": ["M70_ButtPlate"], "dir": [0.6, 0.75, 0.25]},
+  {"name": "butt_plate_front", "objects": ["M70_ButtPlate"], "dir": [-0.6, -0.7, 0.3]},
+  {"name": "grip_and_trigger", "objects": ["M70_Grip", "M70_TriggerGuard"], "dir": [-0.95, -0.25, 0.1]},
+  {"name": "grip_rear", "objects": ["M70_Grip"], "dir": [0.6, 0.75, 0.15]},
+  {"name": "handguard_right", "objects": ["M70_HandguardLower", "M70_HandguardUpper"], "dir": [-0.8, -0.3, 0.25]},
+  {"name": "handguard_left", "objects": ["M70_HandguardLower", "M70_HandguardUpper"], "dir": [0.85, 0.2, 0.15]},
+  {"name": "handguard_top", "objects": ["M70_HandguardLower", "M70_HandguardUpper"], "dir": [-0.4, -0.3, 0.85]},
+  {"name": "rear_sight", "objects": ["M70_RearSightLeaf", "M70_RearSightBlock"], "dir": [-0.6, 0.7, 0.45], "zoom": 1.3},
+  {"name": "rear_sight_left", "objects": ["M70_RearSightLeaf", "M70_RearSightBlock"], "dir": [0.8, 0.3, 0.4], "zoom": 1.2},
+  {"name": "grenade_sight", "objects": ["M70_GrenadeSight"], "dir": [-0.7, -0.45, 0.5]},
+  {"name": "grenade_sight_raised", "objects": ["M70_GrenadeSight", "M70_GasBlock"], "dir": [0.7, 0.5, 0.3], "move": {"M70_GrenadeSight": {"turn": [[1, 0, 0], 87]}}},
+  {"name": "gas_block", "objects": ["M70_GasBlock", "M70_GasTube"], "dir": [-0.75, -0.6, 0.3]},
+  {"name": "gas_block_under", "objects": ["M70_GasBlock", "M70_SlingRing"], "dir": [0.6, -0.4, -0.6]},
+  {"name": "muzzle", "objects": ["M70_MuzzlePiece", "M70_FrontSight"], "dir": [-0.75, -0.65, 0.25]},
+  {"name": "front_sight", "objects": ["M70_FrontSight"], "dir": [0.5, 0.8, 0.3]},
+  {"name": "magazine", "objects": ["AK762_Mag30", "AK762_Rounds"], "dir": [-0.75, 0.45, 0.5], "hide": ["Base"]}
+ ]
+}

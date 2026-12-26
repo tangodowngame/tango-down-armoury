@@ -1,0 +1,32 @@
+{
+ "states": [
+  {"name": "cover_open", "move": {"M249_FeedCover": {"turn": [[1, 0, 0], 80]}}},
+  {"name": "cover_open_belt_hidden", "move": {"M249_FeedCover": {"turn": [[1, 0, 0], 80]}}, "hide": ["Belt_M249"], "dir": [-0.6, 0.55, 0.75]},
+  {"name": "belt_hidden", "hide": ["Belt_M249"]},
+  {"name": "box_out", "move": {"M249BOX_Box200": {"slide_mm": [0, 0, -150]}}},
+  {"name": "no_box", "hide": ["Belt_M249", "Mag_M249"]},
+  {"name": "handle_folded", "move": {"M249_CarryHandle": {"turn": [[0, 1, 0], -105]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "cocking", "move": {"M249_ChargingHandle": {"slide_mm": [0, 102, 0]}, "M249_Bolt": {"slide_mm": [0, 102, 0]}, "M249_PortCover": {"turn": [[0, 1, 0], 70]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "barrel_out", "move": {"M249_Barrel": {"slide_mm": [0, -230, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "trigger_pulled", "move": {"M249_Trigger": {"turn": [[1, 0, 0], 10]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_left", "objects": ["M249_FeedCover"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_right", "objects": ["M249_FeedCover"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "feedway", "objects": ["M249_FeedTray", "M249_FeedPawls"], "dir": [0.75, 0.3, 0.75], "move": {"M249_FeedCover": {"turn": [[1, 0, 0], 80]}}},
+  {"name": "tray_and_bolt", "objects": ["M249_FeedTray"], "dir": [0.35, 0.3, 1], "move": {"M249_FeedCover": {"turn": [[1, 0, 0], 80]}}, "hide": ["Belt_M249"]},
+  {"name": "bolt_in_port", "objects": ["M249_PortCover"], "dir": [-0.85, -0.2, -0.05], "move": {"M249_PortCover": {"turn": [[0, 1, 0], 80]}}},
+  {"name": "magazine_well", "objects": ["M249_FeedTray"], "dir": [0.8, -0.25, -0.35], "zoom": 0.8, "hide": ["Belt_M249", "Mag_M249"]},
+  {"name": "muzzle", "objects": ["M249_FlashHider"], "dir": [0.5, -0.8, 0.3]},
+  {"name": "front_end", "objects": ["M249_GasBlock", "M249_FrontSight", "M249_GasCylinder"], "dir": [-0.7, -0.6, 0.25]},
+  {"name": "bipod_mount_closed", "objects": ["M249_GasCylinder"], "dir": [0.6, -0.6, -0.6], "zoom": 0.7},
+  {"name": "grip_and_trigger", "objects": ["M249_Grip", "M249_Trigger"], "dir": [0.85, -0.3, 0.1]},
+  {"name": "rear_sight", "objects": ["M249_RearSight"], "dir": [0.6, 0.7, 0.4]},
+  {"name": "front_sight", "objects": ["M249_FrontSight"], "dir": [0.5, 0.9, 0.25]},
+  {"name": "handguard", "objects": ["M249_Handguard", "M249_HeatShield"], "dir": [0.8, -0.4, 0.3]},
+  {"name": "carry_handle", "objects": ["M249_CarryHandle", "M249_CarryGrip"], "dir": [-0.7, -0.3, 0.4]},
+  {"name": "stock", "objects": ["M249_Stock", "M249_ButtPlate"], "dir": [0.7, 0.5, 0.35]},
+  {"name": "box_and_belt", "objects": ["M249BOX_Box200", "M249BOX_Belt"], "dir": [0.8, -0.3, 0.45], "hide": ["Base"]},
+  {"name": "box_back", "objects": ["M249BOX_Box200", "M249BOX_Belt"], "dir": [-0.7, 0.5, 0.5], "hide": ["Base"]}
+ ]
+}

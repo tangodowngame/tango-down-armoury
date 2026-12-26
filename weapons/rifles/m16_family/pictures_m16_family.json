@@ -1,0 +1,11 @@
+{
+ "states": [
+  {"name": "red_dot", "show": ["Sight_M68"], "hide": []},
+  {"name": "suppressed", "show": ["Muzzle_KAC_QD"], "hide": ["M4_FlashHider"]},
+  {"name": "window_magazine", "show": ["Mag_STANAG_Window"], "hide": ["Mag_STANAG"]},
+  {"name": "cmag", "show": ["Mag_CMag"], "hide": ["Mag_STANAG"]},
+  {"name": "torch", "show": ["Torch_Clamp"], "hide": []},
+  {"name": "all", "show": ["Sight_M68", "Muzzle_KAC_QD", "Torch_Clamp"], "hide": ["M4_FlashHider"]}
+ ],
+ "closeups": []
+}

@@ -1,0 +1,6 @@
+{
+ "states": [
+  {"name": "suppressed", "show": ["Suppressor"], "hide": []}
+ ],
+ "closeups": []
+}

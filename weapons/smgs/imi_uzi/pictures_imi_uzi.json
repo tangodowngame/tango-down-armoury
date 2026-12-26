@@ -1,0 +1,6 @@
+{
+ "states": [
+  {"name": "stock_out", "show": ["Stock_Extended"], "hide": ["Stock_Folded"]}
+ ],
+ "closeups": []
+}

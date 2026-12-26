@@ -1,0 +1,6 @@
+{
+ "states": [
+  {"name": "red_dot", "show": ["Sight_M68"], "hide": []}
+ ],
+ "closeups": []
+}

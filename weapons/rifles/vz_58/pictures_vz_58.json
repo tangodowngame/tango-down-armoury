@@ -1,0 +1,32 @@
+{
+ "states": [
+  {"name": "v_stock", "show": ["Stock_Folding"], "hide": ["Stock_Fixed"]},
+  {"name": "v_stock_right", "show": ["Stock_Folding"], "hide": ["Stock_Fixed"], "dir": [-1, 0, 0]},
+  {"name": "v_stock_folded", "show": ["Stock_Folding"], "hide": ["Stock_Fixed"], "move": {"VZ58_FoldingStock": {"turn": [[0, 0.0706, 0.9975], 180]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "v_stock_folded_right", "show": ["Stock_Folding"], "hide": ["Stock_Fixed"], "move": {"VZ58_FoldingStock": {"turn": [[0, 0.0706, 0.9975], 180]}}, "dir": [-1, 0, 0]},
+  {"name": "suppressed", "show": ["Suppressor"]},
+  {"name": "v_folded_suppressed", "show": ["Stock_Folding", "Suppressor"], "hide": ["Stock_Fixed"], "move": {"VZ58_FoldingStock": {"turn": [[0, 0.0706, 0.9975], 180]}}},
+  {"name": "bolt_back", "move": {"VZ58_BoltCarrier": {"slide_mm": [0, 96, 0]}}, "dir": [-0.85, -0.38, 0.45]},
+  {"name": "magazine_out", "move": {"VZ58MAG_Mag30": {"turn": [[1, 0, 0], -16], "slide_mm": [0, -30, -150]}}},
+  {"name": "controls_worked", "move": {"VZ58_Selector": {"turn": [[1, 0, 0], 90]}, "VZ58_Trigger": {"turn": [[1, 0, 0], 8]}, "VZ58_MagCatch": {"turn": [[1, 0, 0], -14]}}, "dir": [-1, 0.1, 0.2], "zoom": 2.6}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["VZ58_Receiver"], "dir": [-0.95, -0.2, 0.25]},
+  {"name": "receiver_left", "objects": ["VZ58_Receiver"], "dir": [0.95, -0.2, 0.25]},
+  {"name": "receiver_top", "objects": ["VZ58_TopCover", "VZ58_BoltCarrier"], "dir": [-0.5, 0.2, 0.85]},
+  {"name": "grip_and_trigger", "objects": ["VZ58_Grip", "VZ58_TriggerGuard"], "dir": [-1, -0.15, 0.1]},
+  {"name": "muzzle", "objects": ["VZ58_MuzzleNut", "VZ58_FrontSight"], "dir": [-0.75, -0.65, 0.2]},
+  {"name": "muzzle_left", "objects": ["VZ58_MuzzleNut", "VZ58_FrontSight"], "dir": [0.9, -0.3, 0.25]},
+  {"name": "gas_block", "objects": ["VZ58_GasBlock", "VZ58_LowerCap", "VZ58_SlingRing"], "dir": [-0.85, -0.45, 0.3]},
+  {"name": "rear_sight", "objects": ["VZ58_RearSight", "VZ58_RearSightLeaf"], "dir": [-0.6, 0.8, 0.6]},
+  {"name": "rear_sight_right", "objects": ["VZ58_RearSight", "VZ58_RearSightLeaf"], "dir": [-1, 0, 0.05]},
+  {"name": "wood_chip_stock", "objects": ["VZ58_Stock", "VZ58_ButtPlate"], "dir": [-0.95, 0.2, 0.15]},
+  {"name": "stock_left", "objects": ["VZ58_Stock", "VZ58_ButtPlate"], "dir": [0.85, 0.5, 0.15]},
+  {"name": "handguard", "objects": ["VZ58_HandguardLower", "VZ58_HandguardUpper"], "dir": [-0.95, -0.3, 0.2]},
+  {"name": "magazine", "objects": ["VZ58MAG_Mag30", "VZ58MAG_Rounds"], "dir": [-0.85, -0.38, 0.45], "hide": ["Base", "Stock_Fixed"]},
+  {"name": "magazine_left", "objects": ["VZ58MAG_Mag30", "VZ58MAG_Rounds"], "dir": [0.9, 0.3, 0.2], "hide": ["Base", "Stock_Fixed"]},
+  {"name": "well_from_below", "objects": ["VZ58_TriggerGuard", "VZ58_MagCatch"], "dir": [0.15, -0.25, -1], "hide": ["Mag_VZ58"], "zoom": 0.6},
+  {"name": "v_hinge", "objects": ["VZ58_HingeBracket", "VZ58_HingePin"], "dir": [-0.7, 0.7, 0.35], "show": ["Stock_Folding"], "hide": ["Stock_Fixed"]},
+  {"name": "v_shoulder_piece", "objects": ["VZ58_FoldingButt", "VZ58_FoldingWeb"], "dir": [-0.8, -0.6, 0.2], "show": ["Stock_Folding"], "hide": ["Stock_Fixed"]}
+ ]
+}
