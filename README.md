@@ -64,6 +64,7 @@ weapons/
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
                        the Barrett M82's 10-round steel magazine (m82_10) and its .50 BMG round (round50)
                        the Walther WA 2000's six-round 7.62 mm steel magazine (wa2000_6)
+                       the SR-25's 20-round 7.62 steel magazine (sr25_20)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -96,6 +97,7 @@ weapons/
                        vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
                        barrett_m82 (Barrett M82A1, 29 in barrel; its folding iron sights with the scope hidden)
                        walther_wa2000 (Walther WA 2000, first series; it has no iron sights)
+                       sr_25 (SR-25 as the Mk 11 Mod 0; its folding iron sights with the scope hidden, the long suppressor as an option)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
                        sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
                        saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
@@ -198,9 +200,11 @@ takes one has it in an option collection, hidden on the master:
 | 3-9x hunting scope | Walther WA 2000 (on two risers clamped to its rail and shown on the master) | `Scope_3x9` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
 | Fixed 10x scope | Barrett M82A1 (in rings on its raised rail and shown on the master; the iron sights lie folded beneath it) | `Scope_10x` |
+| Fixed 10x scope | SR-25 (in its own two rings on the top rail and shown on the master; the iron sights lie folded beneath it) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
 | M203 grenade launcher | M4A1 (9 in barrel), M16A2 and M16A4 (12 in barrel); not the Model 733, whose barrel is too short for its clamp | `Launcher_M203` with `Launcher_M203_M4` or `Launcher_M203_M16` |
 | MAC-10 suppressor | MAC-10 (made for this gun; it screws over the barrel's coarse thread) | `Suppressor` |
+| Mk 11 suppressor | SR-25 (made for this rifle; it slides over the front of the barrel and locks behind the muzzle) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -329,6 +333,12 @@ rail. `WA2000_Bolt` and `WA2000_CockingHandle` slide 77 mm to the rear together.
 slides 5.5 mm forward to fire. `WA2000_Trigger` turns 8 degrees about X. `WA2000_ButtPlate` draws back up to 20 mm
 with its rods and pad, and `WA2000_ButtPad` slides down up to 25 mm on it. The magazine drops straight down;
 `WA2000_MagCatch` turns 8 degrees about X. There is no bipod, and the top rail runs through plain.
+
+The SR-25 wears its fixed 10x scope by default; hide `Scope_10x` for the rifle with its iron sights. To stand those
+up, turn `SR25_FrontSight` and `SR25_RearSight` 90 degrees about X; with the scope on, leave the rear one down. To
+work the action, turn `SR25_PortCover` -125 degrees about Y and move `SR25_BoltCarrier` 88 mm to the rear;
+`SR25_ChargingHandle` moves as far when it is pulled by hand. `SR25_Trigger` turns 8 degrees about X, and
+`SR25_Selector` -90 degrees from safe to fire. The magazine drops straight down.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn
