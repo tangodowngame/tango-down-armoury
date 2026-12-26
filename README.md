@@ -56,6 +56,7 @@ weapons/
                        the AK-103's 30-round black plastic magazine (ak762_plastic)
                        the Saiga-12's 8-round black plastic box magazine (saiga12_8)
                        the MAC-10's 30-round .45 magazine (mac10_30)
+                       the HK21E's 100-round box with its belt, and a loose 25-round belt (hk21_100)
                        the MP7's smoky 40 and 20-round magazines (mp7_46x30)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
@@ -91,6 +92,7 @@ weapons/
                        sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
                        saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
   lmgs/                m249_saw, pkm
+                       hk21 (the HK21E, on the G3's shared parts)
                        rpk (40-round magazine; the 75-round drum as an option)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
@@ -317,6 +319,14 @@ Its box is a shared magazine and its belt is in `Belt_PKM`. To open the feed cov
 `PKM_CarryHandle` 70 degrees about Y, out of the way, then `PKM_FeedCover` 75 degrees about X. The
 flash hider, front sight, gas block and carry handle are children of `PKM_Barrel` and come away with
 it. `weapon_kit.laminate` is the glued veneer of its stock and grip, for other guns to use.
+
+The HK21E is fed from its left side. Its box is a shared magazine and its belt is in `Belt_HK21`;
+`--options Belt_Loose` hangs a loose belt of 25 rounds from the feed and leaves the box off. To cock
+it, turn `HK21_CockingHandle` 88 degrees about Z, then slide it, `HK21_CockingPiece` and
+`HK21_BoltCarrier` 80 mm to the rear. To take the barrel out, slide `HK21_Barrel` 50 mm forward, turn
+it 8 degrees about Z round the ring it bears in, so that its rear end swings out to the right, then draw
+it back along its own line. The flash hider and the change handle are its children. To open the feed
+cover, hide the box and belt and turn `HK21_FeedCover` 90 degrees about Y.
 
 The RPK wears its 40-round magazine by default; `--options Mag_AK762_Drum` shows it with the 75-round
 drum instead. Both are shared magazines with the 30-round magazine's top end and origin, so

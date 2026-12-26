@@ -72,6 +72,7 @@ sawn_off|weapons/shotguns/sawn_off|--bake --out MASTERS/sawn_off_master.blend|sa
 saiga_12|weapons/shotguns/saiga_12|--bake --out MASTERS/saiga_12_master.blend|saiga_12_master.blend|weapon
 m249_saw|weapons/lmgs/m249_saw|--bake --out MASTERS/m249_saw_master.blend|m249_saw_master.blend|weapon
 pkm|weapons/lmgs/pkm|--bake --out MASTERS/pkm_master.blend|pkm_master.blend|weapon
+hk21|weapons/lmgs/hk21|--bake --out MASTERS/hk21_master.blend|hk21_master.blend|weapon
 rpk|weapons/lmgs/rpk|--bake --out MASTERS/rpk_master.blend|rpk_master.blend|weapon
 rpg_7|weapons/launchers/rpg_7|--bake --out MASTERS/rpg_7_master.blend|rpg_7_master.blend|weapon
 EOF
