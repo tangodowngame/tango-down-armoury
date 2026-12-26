@@ -48,7 +48,8 @@ Both text files explain their format at the top. The `<id>` is the same in all o
    come first without being listed.
 5. **Write the facts** in `tools/armoury-facts.txt`: the specs, the `Article:` they came from, a `Fit:` line for
    each thing that can be changed, and one or two short paragraphs of history. The figures are the real
-   weapon's, for the version that was modelled. Leave a row out if no source gives it for that version.
+   weapon's, for the version that was modelled. Leave a row out if no source gives it for that version. Check
+   each sentence of the history against its source too: what you remember about a gun is often nearly right.
 6. **Make the page** from the website repository, giving it the path to this one:
 
    ```bash
@@ -58,7 +59,8 @@ Both text files explain their format at the top. The `<id>` is the same in all o
    It says how many pictures it kept as published: those are the items you have no pictures of here, and
    they are left alone. It stops if an option names a picture the item does not have.
 7. **Check it** with `python3 tools/news.py check`, then `python3 -m http.server 8000` and open
-   `http://localhost:8000/armoury.html#/<id>`. Select every underlined option.
+   `http://localhost:8000/armoury.html#/<id>`. Select every underlined option, and see that each caption says
+   what its picture shows: a state's name is not proof (the HK21's `no_ammunition` still wears its empty box).
 8. **Publish** by the website's `.agents/skills/webmaster/SKILL.md`. Pushing makes it public, so it needs the
    owner's yes. A new item is worth a news post; new pictures of an old one are not.
 
@@ -71,6 +73,10 @@ Both text files explain their format at the top. The `<id>` is the same in all o
 - **Grenades, pouches, optics and helmets** may have one picture only: a line reading `only` in
   `armoury.txt` uses the `screenshot.png` beside the build. Give them a `pictures_<id>.json` when they have
   options worth showing (`tools/proof.py` works on any textured `.blend`).
+- **Something the standard views do not suit** (the M203, whose master opens as a bare rifle, or a knife that opens
+  beside its sheath): a line reading `listed` in `armoury.txt` leaves the four standard views out, and the first
+  picture you list is the main one. `screenshot: caption` adds the `screenshot.png` beside the build.
+- **A shared attachment** has an entry of its own and is also a `Fit:` choice of each gun that takes it.
 - **Removing or renaming an item**: take it out of both text files and run `tools/armoury.py`, which deletes
   its pictures.
 
