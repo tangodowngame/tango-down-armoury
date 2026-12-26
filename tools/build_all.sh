@@ -52,6 +52,7 @@ hk_psg1|weapons/marksman/hk_psg1|--bake --out MASTERS/psg1_master.blend|psg1_mas
 dragunov_svd|weapons/marksman/dragunov_svd|--bake --out MASTERS/dragunov_svd_master.blend|dragunov_svd_master.blend|weapon
 ai_aw|weapons/marksman/ai_aw|--bake --out MASTERS/ai_awp_master.blend|ai_awp_master.blend|weapon
 m21|weapons/marksman/m21|--bake --out MASTERS/m21_sws_master.blend|m21_sws_master.blend|weapon
+m24|weapons/marksman/m24|--bake --out MASTERS/m24_sws_master.blend|m24_sws_master.blend|weapon
 remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_master.blend|remington_870_master.blend|weapon
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
 benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon

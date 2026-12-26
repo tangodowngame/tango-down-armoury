@@ -53,6 +53,7 @@ weapons/
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
+                       the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
                        cz_75, hk_mk23
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
@@ -64,6 +65,7 @@ weapons/
                        l85a1 (L85A1 as first issued; the SUSAT sight as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
+                       m24 (M24 SWS; the plain rifle with its scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw, pkm
                        rpk (40-round magazine; the 75-round drum as an option)
@@ -154,6 +156,7 @@ takes one has it in an option collection, hidden on the master:
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
+| Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
@@ -219,6 +222,12 @@ The M21 comes in three finishes on the same meshes and UVs: walnut, an olive dra
 snow paint sprayed over the green stock and the metal (`--finish snow`). Every master holds the materials for all
 three, so a game can swap them: `M21_StockOD`, or `M21_StockSnow` with `M21_MetalSnow` and `M21_SuppressorSnow`. The
 scope and magazine stay black, as they are shared with other guns. `--options Suppressor` fits the silencer.
+
+The M24 wears its fixed 10x scope by default; hide `Scope_10x` for the plain rifle, which keeps its two bases
+and has no iron sights. To work the bolt, turn `M24_Bolt` 80 degrees about Y, then move `M24_BoltShroud`, its
+parent, 108 mm to the rear. To open the magazine, turn `M24_Floorplate` -90 degrees about X; its spring goes
+with it. The butt pad stands nearly closed: to lengthen the stock, slide `M24_ButtPad` up to 57 mm along
+(0, 0.9935, -0.1140), and its rods follow.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn

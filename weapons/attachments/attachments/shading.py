@@ -3,6 +3,7 @@ from weapon_kit import shading as kit
 
 from . import day_scope_marks, pso1_marks
 from . import scope_3x9_marks
+from . import scope_10x_marks
 
 mm = marks.mm
 
@@ -30,6 +31,7 @@ FINISHES = {
     **pso1_marks.FINISHES,
     **day_scope_marks.FINISHES,
     **scope_3x9_marks.FINISHES,
+    **scope_10x_marks.FINISHES,
 }
 
 # Object properties the finishes read: how much hands rub a part, and which can it is.
@@ -40,6 +42,7 @@ PROPERTIES = {"_SightM68": {"rub": 0.5}, "_M68Riser": {"rub": 0.4},
               "_ForegripClamp": {"rub": 0.5}, **pso1_marks.PROPERTIES,
               **day_scope_marks.PROPERTIES}
 PROPERTIES.update(scope_3x9_marks.PROPERTIES)
+PROPERTIES.update(scope_10x_marks.PROPERTIES)
 SOOT = (0.008, 0.0075, 0.007)
 MARKS = {}
 
@@ -97,7 +100,9 @@ def _can_height(g, co):
 
 EXTRAS = {"CanBlack": _can, **pso1_marks.EXTRAS, **day_scope_marks.EXTRAS}
 EXTRAS.update(scope_3x9_marks.EXTRAS)
+EXTRAS.update(scope_10x_marks.EXTRAS)
 HEIGHTS = {"CanBlack": _can_height, **pso1_marks.HEIGHTS, **day_scope_marks.HEIGHTS}
+HEIGHTS.update(scope_10x_marks.HEIGHTS)
 
 
 def material(finish):
@@ -109,6 +114,7 @@ def sources():
     pso1_marks.clear()
     day_scope_marks.clear()
     scope_3x9_marks.clear()
+    scope_10x_marks.clear()
     return kit.sources(PREFIX, FINISHES, EXTRAS, HEIGHTS)
 
 
@@ -117,7 +123,7 @@ def names():
 
 
 def images():
-    return [d.name for d, _ in MARKS.values()] + pso1_marks.images() + day_scope_marks.images() + scope_3x9_marks.images()
+    return [d.name for d, _ in MARKS.values()] + pso1_marks.images() + day_scope_marks.images() + scope_3x9_marks.images() + scope_10x_marks.images()
 
 
 def set_properties():

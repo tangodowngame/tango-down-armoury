@@ -12,6 +12,7 @@ from attachments import cco, foregrip, pso1, scope, shading, texture
 from attachments.cans import PistolCan, RifleCan
 from attachments.day_scope import DAY56
 from attachments.scope_3x9 import SCOPE as SCOPE3X9
+from attachments.scope_10x import SCOPE as SCOPE10X
 from weapon_kit import bake, scene, studio, uv
 from weapon_kit import build as kit
 from weapon_kit.texsets import TextureSets
@@ -28,6 +29,7 @@ ATTACHMENTS = {
     "DayScope56": lambda at: DAY56.place("DayScope56", "ATT", (at[0], at[1] + 0.234, at[2] - 0.20)),
 }
 ATTACHMENTS["Scope3x9"] = lambda at: SCOPE3X9.place("Scope3x9", "ATT", (at[0], at[1] + 0.20, at[2] - 0.20))
+ATTACHMENTS["Scope10x"] = lambda at: SCOPE10X.place("Scope10x", "ATT", (at[0], at[1] + 0.20, at[2] - 0.20))
 SPACING = 0.12
 CEILING = 3277
 
@@ -88,6 +90,8 @@ SHOTS = {
 }
 SHOTS["scope_3x9"] = ((0.0, 0.19, -7 * SPACING - 0.19), (-0.46, -0.40, 0.20))
 SHOTS["scope_3x9_rear"] = ((0.0, 0.21, -7 * SPACING - 0.19), (0.32, 0.46, 0.20))
+SHOTS["scope_10x"] = ((0.0, 0.19, -8 * SPACING - 0.18), (-0.46, -0.40, 0.20))
+SHOTS["scope_10x_rear"] = ((0.0, 0.21, -8 * SPACING - 0.18), (0.32, 0.46, 0.20))
 
 
 def shots(out):

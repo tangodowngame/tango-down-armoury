@@ -16,6 +16,7 @@ SETS = {
     "PSO1": ("_PSO1", "_PSO1Mount", "_PSO1Dials", "_PSO1Fittings", "_PSO1Eyecup"),
     "DayScope56": ("_DayScope56", "_DayScope56Mount", "_DayScope56Dials"),
     "Scope3x9": ("_Scope3x9", "_Scope3x9Rings", "_Scope3x9Dials"),
+    "Scope10x": ("_Scope10x", "_Scope10xRings", "_Scope10xDials"),
 }
 BAKE = "blender -b --factory-startup --python weapons/attachments/build.py -- %s"
 
