@@ -1,0 +1,41 @@
+{
+ "states": [
+  {"name": "stock_folded_left", "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "stock_folded_right", "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "stock_folded_square_left", "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}, "dir": [1, 0, 0]},
+  {"name": "stock_folded_above", "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}, "dir": [0.25, -0.05, 0.97]},
+  {"name": "stock_half_folded", "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -90]}}, "dir": [0.6, 0.6, 0.45]},
+  {"name": "bolt_back", "move": {"SAIGA12_BoltCarrier": {"slide_mm": [0, 86, 0]}, "SAIGA12_Selector": {"turn": [[1, 0, 0], 20.7]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "selector_down", "move": {"SAIGA12_Selector": {"turn": [[1, 0, 0], 20.7]}}, "dir": [-1, 0, 0]},
+  {"name": "magazine_out", "move": {"SAIGA12MAG_Mag8": {"turn": [[1, 0, 0], -20], "slide_mm": [0, -30, -120]}}, "dir": [-0.85, -0.38, 0.32]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["SAIGA12_Receiver", "SAIGA12_TopCover"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "receiver_left", "objects": ["SAIGA12_Receiver", "SAIGA12_TopCover"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "receiver_square", "objects": ["SAIGA12_Receiver", "SAIGA12_TopCover"], "dir": [-1, 0, 0]},
+  {"name": "port_bolt_back", "objects": ["SAIGA12_BoltCarrier"], "dir": [-0.8, -0.3, 0.5], "move": {"SAIGA12_BoltCarrier": {"slide_mm": [0, 86, 0]}, "SAIGA12_Selector": {"turn": [[1, 0, 0], 20.7]}}},
+  {"name": "selector", "objects": ["SAIGA12_Selector"], "dir": [-0.95, 0.15, 0.25], "zoom": 1.2},
+  {"name": "fore_end_right", "objects": ["SAIGA12_ForeEnd"], "dir": [-0.8, -0.3, 0.25]},
+  {"name": "fore_end_left", "objects": ["SAIGA12_ForeEnd"], "dir": [0.85, 0.2, 0.15]},
+  {"name": "fore_end_under", "objects": ["SAIGA12_ForeEnd"], "dir": [-0.5, -0.4, -0.75]},
+  {"name": "grip_and_trigger", "objects": ["SAIGA12_Grip", "SAIGA12_TriggerGuard"], "dir": [-0.95, -0.25, 0.1]},
+  {"name": "grip_rear", "objects": ["SAIGA12_Grip"], "dir": [0.6, 0.75, 0.15]},
+  {"name": "stock_right", "objects": ["SAIGA12_Stock"], "dir": [-0.85, 0.35, 0.3]},
+  {"name": "stock_left", "objects": ["SAIGA12_Stock"], "dir": [0.85, 0.35, 0.3]},
+  {"name": "butt_plate", "objects": ["SAIGA12_ButtPlate"], "dir": [-0.55, 0.8, 0.25]},
+  {"name": "butt_catch", "objects": ["SAIGA12_ButtPlate"], "dir": [0.9, 0.3, 0.2], "zoom": 1.2},
+  {"name": "hinge_left", "objects": ["SAIGA12_StockHinge"], "dir": [0.85, 0.35, 0.3], "zoom": 0.8},
+  {"name": "hinge_folded", "objects": ["SAIGA12_StockHinge"], "dir": [0.35, 0.85, 0.4], "zoom": 0.7, "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}},
+  {"name": "hook_folded", "objects": ["SAIGA12_StockHook"], "dir": [0.3, -0.5, 0.8], "zoom": 0.5, "move": {"SAIGA12_Stock": {"turn": [[0, 0.0541, 0.9985], -180]}}},
+  {"name": "hook", "objects": ["SAIGA12_StockHook"], "dir": [0.8, -0.4, 0.3], "zoom": 0.8},
+  {"name": "rear_sight", "objects": ["SAIGA12_RearSightLeaf", "SAIGA12_RearSightBase"], "dir": [-0.6, 0.7, 0.45], "zoom": 1.2},
+  {"name": "front_sight", "objects": ["SAIGA12_GasBlock", "SAIGA12_FrontSightBead"], "dir": [-0.7, -0.6, 0.4]},
+  {"name": "sight_picture", "objects": ["SAIGA12_FrontSightBead", "SAIGA12_RearSightLeaf"], "dir": [0.12, 0.95, 0.3]},
+  {"name": "muzzle", "objects": ["SAIGA12_MuzzleCollar"], "dir": [-0.7, -0.7, 0.2], "zoom": 0.9},
+  {"name": "front_sling_loop", "objects": ["SAIGA12_FrontSlingLoop"], "dir": [0.7, -0.4, -0.45], "zoom": 0.8},
+  {"name": "magazine", "objects": ["SAIGA12MAG_Mag8", "SAIGA12MAG_Shells"], "dir": [-0.75, -0.55, 0.4], "hide": ["Base"]},
+  {"name": "magazine_rear", "objects": ["SAIGA12MAG_Mag8", "SAIGA12MAG_Shells"], "dir": [0.6, 0.7, 0.4], "hide": ["Base"]},
+  {"name": "magazine_floor", "objects": ["SAIGA12MAG_Mag8", "SAIGA12MAG_Shells"], "dir": [0.6, -0.4, -0.7], "hide": ["Base"]},
+  {"name": "magazine_side", "objects": ["SAIGA12MAG_Mag8", "SAIGA12MAG_Shells"], "dir": [-1, 0, 0], "hide": ["Base"]}
+ ]
+}

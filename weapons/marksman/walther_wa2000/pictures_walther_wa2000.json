@@ -1,0 +1,26 @@
+{
+ "states": [
+  {"name": "no_scope", "show": ["Mag_WA2000_6"], "hide": ["Scope_3x9"], "dir": [1, -0.5, 0.4]},
+  {"name": "no_scope_right", "show": ["Mag_WA2000_6"], "hide": ["Scope_3x9"], "dir": [-1, -0.5, 0.4]},
+  {"name": "bolt_back", "show": ["Mag_WA2000_6", "Scope_3x9"], "hide": [], "dir": [-1, 0, 0.15], "move": {"WA2000_Bolt": {"slide_mm": [0, 77, 0]}, "WA2000_CockingHandle": {"slide_mm": [0, 77, 0]}, "WA2000_Safety": {"slide_mm": [0, -5.5, 0]}, "WA2000_Trigger": {"turn": [[1, 0, 0], 8]}}},
+  {"name": "butt_out_and_down", "show": ["Mag_WA2000_6", "Scope_3x9"], "hide": [], "dir": [-1, 0.45, 0.2], "move": {"WA2000_ButtPlate": {"slide_mm": [0, 20, 0]}, "WA2000_ButtPad": {"slide_mm": [0, 0, -25]}}},
+  {"name": "magazine_dropping", "show": ["Mag_WA2000_6", "Scope_3x9"], "hide": [], "dir": [-1, -0.25, 0.1], "move": {"WA2000MAG_Mag6": {"slide_mm": [0, 0, -110]}, "WA2000_MagCatch": {"turn": [[1, 0, 0], 8]}}},
+  {"name": "magazine_out_from_below", "show": ["Scope_3x9"], "hide": ["Mag_WA2000_6"], "dir": [-0.6, 0.35, -1]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["WA2000_BarrelCollar", "WA2000_CockingHandle", "WA2000_Deflector", "WA2000_Trigger", "WA2000_Safety"], "dir": [-1, -0.25, 0.25], "zoom": 1.0},
+  {"name": "receiver_left", "objects": ["WA2000_BarrelCollar", "WA2000_CockingHandle", "WA2000_Trigger", "WA2000_Safety"], "dir": [1, -0.25, 0.25], "zoom": 1.0},
+  {"name": "port_and_bolt", "objects": ["WA2000_Bolt", "WA2000_Deflector"], "dir": [-1, -0.2, 0.35], "zoom": 0.8},
+  {"name": "port_bolt_back", "objects": ["WA2000_Deflector", "WA2000MAG_Rounds"], "dir": [-1, 0.25, 0.7], "zoom": 0.8, "move": {"WA2000_Bolt": {"slide_mm": [0, 77, 0]}}},
+  {"name": "muzzle", "objects": ["WA2000_FlashHider"], "dir": [-0.8, -1, 0.3], "zoom": 0.7},
+  {"name": "frame_and_barrel", "objects": ["WA2000_Frame"], "dir": [-0.8, -0.7, 0.4], "zoom": 1.0},
+  {"name": "grip_and_trigger", "objects": ["WA2000_Trigger", "WA2000_Safety", "WA2000MAG_Mag6"], "dir": [-1, -0.3, 0.05], "zoom": 0.75},
+  {"name": "stock_walnut_left", "objects": ["WA2000_Stock", "WA2000_CheekPiece"], "dir": [1, 0.15, 0.15], "zoom": 1.0},
+  {"name": "forend_walnut", "objects": ["WA2000_Forend"], "dir": [-1, -0.2, 0.05], "zoom": 1.6},
+  {"name": "cheek_piece", "objects": ["WA2000_CheekPiece"], "dir": [0.8, 0.8, 0.7], "zoom": 0.9},
+  {"name": "butt", "objects": ["WA2000_ButtPad", "WA2000_ButtPlate"], "dir": [-0.8, 0.8, 0.25], "zoom": 0.8},
+  {"name": "scope_mount", "objects": ["WA2000_ScopeRisers"], "dir": [0.9, -0.5, 0.35], "zoom": 0.9},
+  {"name": "scope_base", "objects": ["WA2000_ScopeBase"], "dir": [0.8, -0.6, 0.6], "zoom": 0.9, "hide": ["Scope_3x9"]},
+  {"name": "magazine", "objects": ["WA2000MAG_Mag6"], "dir": [-1, -0.8, 0.5], "zoom": 0.9, "hide": ["Base", "Scope_3x9"]}
+ ]
+}

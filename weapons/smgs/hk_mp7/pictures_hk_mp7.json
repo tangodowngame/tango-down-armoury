@@ -1,0 +1,37 @@
+{
+ "states": [
+  {"name": "stock_out_left", "move": {"MP7_Stock": {"slide_mm": [0, 223, 0]}}},
+  {"name": "stock_out_right", "move": {"MP7_Stock": {"slide_mm": [0, 223, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "front_grip_folded", "move": {"MP7_FrontGrip": {"turn": [[1, 0, 0], 90]}}},
+  {"name": "sights_up", "move": {"MP7_FrontSightLeaf": {"turn": [[1, 0, 0], 84.2]}, "MP7_RearSightLeaf": {"turn": [[1, 0, 0], -86.8]}}},
+  {"name": "sights_up_right", "move": {"MP7_FrontSightLeaf": {"turn": [[1, 0, 0], 84.2]}, "MP7_RearSightLeaf": {"turn": [[1, 0, 0], -86.8]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "bolt_back", "move": {"MP7_Bolt": {"slide_mm": [0, 64, 0]}, "MP7_CockingHandle": {"slide_mm": [0, 60, 0]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "magazine_out", "move": {"MP7MAG40_Mag40": {"slide_mm": [0, 0, -130]}}},
+  {"name": "magazine_20", "show": ["Mag_20"], "hide": ["Mag_40"]},
+  {"name": "red_dot", "show": ["Sight_M68"]},
+  {"name": "suppressor", "show": ["Suppressor"]},
+  {"name": "suppressor_grip_folded", "show": ["Suppressor"], "move": {"MP7_FrontGrip": {"turn": [[1, 0, 0], 90]}}, "dir": [-0.85, -0.38, 0.32]},
+  {"name": "no_magazine", "hide": ["Mag_40"], "dir": [0.6, -0.3, -0.5]},
+  {"name": "controls_turned", "move": {"MP7_SelectorLeft": {"turn": [[1, 0, 0], -17]}, "MP7_SelectorRight": {"turn": [[1, 0, 0], -17]}, "MP7_Trigger": {"turn": [[1, 0, 0], -8]}, "MP7_MagCatch": {"turn": [[1, 0, 0], 3]}, "MP7_BoltCatch": {"turn": [[1, 0, 0], 4]}, "MP7_RearSightDrum": {"turn": [[1, 0, 0], 60]}}}
+ ],
+ "closeups": [
+  {"name": "receiver_left", "objects": ["MP7_Receiver"], "dir": [0.95, -0.25, 0.15], "zoom": 1.0},
+  {"name": "receiver_right", "objects": ["MP7_Receiver"], "dir": [-0.95, -0.25, 0.15]},
+  {"name": "marks_left", "objects": ["MP7_SelectorLeft", "MP7_BoltCatch"], "dir": [1, -0.1, 0.1], "zoom": 0.7},
+  {"name": "marks_right", "objects": ["MP7_SelectorRight", "MP7_BoltCatch"], "dir": [-1, -0.1, 0.1], "zoom": 0.7},
+  {"name": "muzzle", "objects": ["MP7_FlashHider", "MP7_FrontCap"], "dir": [0.75, -0.65, 0.2]},
+  {"name": "grip_and_trigger", "objects": ["MP7_Trigger", "MP7_MagCatch", "MP7_BoltCatch"], "dir": [0.95, -0.3, 0.12], "zoom": 0.45},
+  {"name": "grip_panel", "objects": ["MP7MAG40_Mag40"], "dir": [1, 0.1, 0.1], "zoom": 0.9},
+  {"name": "front_grip", "objects": ["MP7_FrontGrip"], "dir": [0.7, 0.6, 0.15]},
+  {"name": "sights_front", "objects": ["MP7_FrontSight"], "dir": [0.6, -0.7, 0.4]},
+  {"name": "sights_rear", "objects": ["MP7_RearSight"], "dir": [0.6, 0.75, 0.35]},
+  {"name": "sights_rear_right", "objects": ["MP7_RearSight"], "dir": [-0.7, 0.6, 0.35]},
+  {"name": "butt", "objects": ["MP7_Stock"], "dir": [0.6, 0.75, 0.2]},
+  {"name": "butt_right", "objects": ["MP7_Stock", "MP7_EndCap"], "dir": [-0.65, 0.7, 0.25]},
+  {"name": "port", "objects": ["MP7_Bolt"], "dir": [-0.95, -0.2, 0.2], "zoom": 0.8},
+  {"name": "magazine", "objects": ["MP7MAG40_Mag40", "MP7MAG40_Fittings", "MP7MAG40_Rounds"], "dir": [0.85, -0.38, 0.45], "hide": ["Base"]},
+  {"name": "magazine_20", "objects": ["MP7MAG20_Mag20", "MP7MAG20_Fittings", "MP7MAG20_Rounds"], "dir": [0.85, -0.38, 0.45], "show": ["Mag_20"], "hide": ["Base", "Mag_40"]},
+  {"name": "grip_foot_20", "objects": ["MP7MAG20_Fittings"], "dir": [0.6, -0.4, -0.5], "zoom": 0.6, "show": ["Mag_20"], "hide": ["Mag_40"]},
+  {"name": "suppressor_seat", "objects": ["MP7_CanBush", "MP7_FrontCap"], "dir": [0.8, -0.5, 0.2], "zoom": 0.8, "show": ["Suppressor"]}
+ ]
+}

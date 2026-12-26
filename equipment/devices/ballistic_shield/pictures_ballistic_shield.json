@@ -1,0 +1,20 @@
+{
+ "states": [
+  {"name": "front", "dir": [0.45, 1, 0.22]},
+  {"name": "back", "dir": [-0.5, -1, 0.25]},
+  {"name": "back_square", "dir": [0, -1, 0]},
+  {"name": "with_panel", "show": ["Panel_Police"], "dir": [-0.4, 1, 0.12]},
+  {"name": "with_panel_square", "show": ["Panel_Police"], "dir": [0, 1, 0]}
+ ],
+ "closeups": [
+  {"name": "window_front", "objects": ["ballistic_shield.glass"], "dir": [0.55, 1, 0.3], "zoom": 0.85},
+  {"name": "window_back", "objects": ["ballistic_shield.glass"], "dir": [-0.55, -1, 0.35], "zoom": 0.85},
+  {"name": "handle", "objects": ["ballistic_shield.handle"], "dir": [-0.7, -0.9, 0.5], "zoom": 0.9},
+  {"name": "handle_clearance", "objects": ["ballistic_shield.handle"], "dir": [0.574, 0.06, 0.819], "zoom": 0.8},
+  {"name": "strap", "objects": ["ballistic_shield.strap"], "dir": [0.75, -0.9, 0.45], "zoom": 0.9},
+  {"name": "strap_along_the_arm", "objects": ["ballistic_shield.strap"], "dir": [-0.574, -0.08, -0.819], "zoom": 0.8},
+  {"name": "handle_and_strap", "objects": ["ballistic_shield.strap", "ballistic_shield.handle"], "dir": [-0.35, -1, 0.3], "zoom": 0.95},
+  {"name": "bottom_front", "objects": ["ballistic_shield.strap"], "dir": [0.2, 1, 0.12], "zoom": 0.7, "move": {"ballistic_shield.strap": {"slide_mm": [0, 0, -125]}}},
+  {"name": "bottom_back_and_label", "objects": ["ballistic_shield.strap"], "dir": [-0.2, -1, 0.12], "zoom": 0.5}
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "states": [
+  {"name": "closed", "show": ["Closed"], "hide": ["Open"], "dir": [0.3, -0.8, 0.6]},
+  {"name": "closed_above", "show": ["Closed"], "hide": ["Open"], "dir": [0, 0.02, 1]},
+  {"name": "closed_side", "show": ["Closed"], "hide": ["Open"], "dir": [1, -0.25, 0.2]},
+  {"name": "closed_from_the_wrists", "show": ["Closed"], "hide": ["Open"], "dir": [-0.4, 0.85, 0.45]},
+  {"name": "folded", "show": ["Folded"], "hide": ["Open"], "dir": [0.45, -0.9, 0.35]},
+  {"name": "folded_front", "show": ["Folded"], "hide": ["Open"], "dir": [0.02, -1, 0.03]},
+  {"name": "folded_back", "show": ["Folded"], "hide": ["Open"], "dir": [0.35, 0.95, 0.2]},
+  {"name": "folded_side", "show": ["Folded"], "hide": ["Open"], "dir": [1, -0.12, 0.15]}
+ ],
+ "closeups": [
+  {"name": "block", "objects": ["FlexiCuffs_Open"], "dir": [0.35, -0.55, 0.75], "zoom": 5.0},
+  {"name": "block_strap_mouths", "objects": ["FlexiCuffs_Open"], "dir": [-0.4, 0.75, 0.5], "zoom": 5.0},
+  {"name": "block_underneath", "objects": ["FlexiCuffs_Open"], "dir": [0.3, -0.5, -0.75], "zoom": 5.0},
+  {"name": "tail_tips", "objects": ["FlexiCuffs_Open"], "dir": [-0.55, -0.75, 0.35], "zoom": 3.2},
+  {"name": "ridges", "show": ["Closed"], "hide": ["Open"], "objects": ["FlexiCuffs_Closed"], "dir": [0.85, -0.45, 0.35], "zoom": 3.0},
+  {"name": "tails_and_block", "show": ["Closed"], "hide": ["Open"], "objects": ["FlexiCuffs_Closed"], "dir": [0.3, -0.6, 0.7], "zoom": 2.2},
+  {"name": "rubber_band", "show": ["Folded"], "hide": ["Open"], "objects": ["FlexiCuffs_Folded"], "dir": [0.5, -0.8, 0.45], "zoom": 2.0},
+  {"name": "stress_marks", "show": ["Folded"], "hide": ["Open"], "objects": ["FlexiCuffs_Folded"], "dir": [0.9, -0.4, -0.25], "zoom": 2.0}
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "states": [
+  {"name": "scope", "show": ["Mag_M82_10", "Scope_10x"], "hide": [], "dir": [1, -0.7, 0.3]},
+  {"name": "scope_right", "show": ["Mag_M82_10", "Scope_10x"], "hide": [], "dir": [-1, -0.7, 0.3]},
+  {"name": "iron_sights_up", "show": ["Mag_M82_10"], "hide": ["Scope_10x"], "dir": [1, 0.6, 0.3], "move": {"M82_RearSight": {"turn": [[1, 0, 0], -90]}, "M82_FrontSight": {"turn": [[1, 0, 0], 90]}}},
+  {"name": "no_scope_sights_down", "show": ["Mag_M82_10"], "hide": ["Scope_10x"], "dir": [-1, 0.5, 0.35]},
+  {"name": "barrel_recoiled", "show": ["Mag_M82_10", "Scope_10x"], "hide": [], "dir": [-1, 0, 0.12], "move": {"M82_Barrel": {"slide_mm": [0, 25, 0]}, "M82_BoltCarrier": {"slide_mm": [0, 25, 0]}}},
+  {"name": "bolt_back", "show": ["Mag_M82_10"], "hide": ["Scope_10x"], "dir": [-1, -0.3, 0.3], "move": {"M82_BoltCarrier": {"slide_mm": [0, 175, 0]}}},
+  {"name": "carry_handle_up", "show": ["Mag_M82_10", "Scope_10x"], "hide": [], "dir": [1, -0.5, 0.3], "move": {"M82_CarryHandle": {"turn": [[0, 1, 0], -160]}}},
+  {"name": "magazine_out_of_gun", "show": ["Scope_10x"], "hide": ["Mag_M82_10"], "dir": [1, -0.4, -0.25]}
+ ],
+ "closeups": [
+  {"name": "receiver_right", "objects": ["M82_BoltCarrier", "M82_Trigger", "M82_Scope10x"], "dir": [-1, -0.25, 0.3], "zoom": 1.1},
+  {"name": "receiver_left", "objects": ["M82_CarryHandleGrip", "M82_Safety", "M82_Scope10x"], "dir": [1, -0.2, 0.2], "zoom": 1.1},
+  {"name": "muzzle", "objects": ["M82_MuzzleBrake"], "dir": [-0.8, -1, 0.35], "zoom": 0.9},
+  {"name": "barrel_shroud", "objects": ["M82_FrontSight", "M82_BarrelSprings"], "dir": [-1, -0.5, 0.35], "zoom": 1.0},
+  {"name": "grip_and_trigger", "objects": ["M82_Grip", "M82_Trigger", "M82_Safety"], "dir": [1, -0.2, 0.1], "zoom": 1.0},
+  {"name": "rear_sight_up", "objects": ["M82_RearSight"], "dir": [0.8, 1, 0.4], "zoom": 0.7, "hide": ["Scope_10x"], "move": {"M82_RearSight": {"turn": [[1, 0, 0], -90]}}},
+  {"name": "front_sight_up", "objects": ["M82_FrontSight"], "dir": [0.8, 1, 0.3], "zoom": 0.6, "hide": ["Scope_10x"], "move": {"M82_FrontSight": {"turn": [[1, 0, 0], 90]}}},
+  {"name": "butt", "objects": ["M82_ButtPad", "M82_ButtLoop"], "dir": [-1, 0.8, 0.3], "zoom": 0.8},
+  {"name": "trigger_pulled_safe", "objects": ["M82_Trigger", "M82_Safety"], "dir": [1, 0, 0], "zoom": 0.7, "move": {"M82_Trigger": {"turn": [[1, 0, 0], -8]}, "M82_Safety": {"turn": [[1, 0, 0], 90]}}},
+  {"name": "magazine", "objects": ["M82MAG_Mag10"], "dir": [1, -0.8, 0.5], "zoom": 1.0, "hide": ["Base", "Scope_10x"]}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "states": [
+  {"name": "plate_end", "dir": [0.75, 0.62, 0.35]},
+  {"name": "handle_swung_back", "move": {"Ram_Handle_Front": {"turn": [[1, 0, 0], 45]}}, "dir": [1, 0.05, 0.12]},
+  {"name": "handle_swung_forward", "move": {"Ram_Handle_Front": {"turn": [[1, 0, 0], -20]}}, "dir": [1, 0.05, 0.12]},
+  {"name": "handle_back_from_above", "move": {"Ram_Handle_Front": {"turn": [[1, 0, 0], 45]}}, "dir": [0.7, 0.5, 0.75]}
+ ],
+ "closeups": [
+  {"name": "striking_face", "objects": ["Ram_Body"], "dir": [0.12, 1, 0.08], "zoom": 1.5},
+  {"name": "striking_plate_side", "objects": ["Ram_Body"], "dir": [0.75, 0.7, 0.2], "zoom": 1.5},
+  {"name": "rear_handle", "objects": ["Ram_Handle_Rear"], "dir": [0.85, -0.38, 0.32], "zoom": 0.9},
+  {"name": "front_handle", "objects": ["Ram_Handle_Front"], "dir": [0.8, -0.5, 0.3], "zoom": 0.9},
+  {"name": "hinge_and_stops", "objects": ["Ram_Handle_Front"], "dir": [1, 0.1, 0.05], "zoom": 1.3},
+  {"name": "weld_rear_handle", "objects": ["Ram_Handle_Rear"], "dir": [0.5, -0.6, 0.75], "zoom": 1.7},
+  {"name": "weld_hinge", "objects": ["Ram_Handle_Front"], "dir": [0.55, -0.75, 0.1], "zoom": 1.5},
+  {"name": "rear_cap", "objects": ["Ram_Body"], "dir": [0.2, -1, 0.1], "zoom": 1.5},
+  {"name": "underside", "objects": ["Ram_Body"], "dir": [0.35, 0.2, -1], "zoom": 1.0}
+ ]
+}

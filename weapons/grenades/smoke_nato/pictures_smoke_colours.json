@@ -1,0 +1,16 @@
+{
+ "states": [
+  {"name": "red", "show": ["Smoke_Red"], "hide": ["Smoke_Violet", "Smoke_Green", "Smoke_Yellow", "Smoke_White"], "dir": [1, -0.12, 0.3]},
+  {"name": "green", "show": ["Smoke_Green"], "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Yellow", "Smoke_White"], "dir": [1, -0.12, 0.3]},
+  {"name": "yellow", "show": ["Smoke_Yellow"], "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Green", "Smoke_White"], "dir": [1, -0.12, 0.3]},
+  {"name": "white", "show": ["Smoke_White"], "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Green", "Smoke_Yellow"], "dir": [1, -0.12, 0.3]}
+ ],
+ "closeups": [
+  {"name": "lids", "objects": ["smoke_nato", "smoke_nato_red", "smoke_nato_green", "smoke_nato_yellow", "smoke_nato_white"], "dir": [0.35, 0, 1]},
+  {"name": "undersides", "objects": ["smoke_nato", "smoke_nato_red", "smoke_nato_green", "smoke_nato_yellow", "smoke_nato_white"], "dir": [0.35, 0, -1]},
+  {"name": "red_lettering", "objects": ["smoke_nato_red"], "dir": [1, 0, 0.02], "zoom": 1.55, "hide": ["Smoke_Violet", "Smoke_Green", "Smoke_Yellow", "Smoke_White"], "show": ["Smoke_Red"]},
+  {"name": "green_lettering", "objects": ["smoke_nato_green"], "dir": [1, 0, 0.02], "zoom": 1.55, "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Yellow", "Smoke_White"], "show": ["Smoke_Green"]},
+  {"name": "yellow_lettering", "objects": ["smoke_nato_yellow"], "dir": [1, 0, 0.02], "zoom": 1.55, "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Green", "Smoke_White"], "show": ["Smoke_Yellow"]},
+  {"name": "white_lettering", "objects": ["smoke_nato_white"], "dir": [1, 0, 0.02], "zoom": 1.55, "hide": ["Smoke_Violet", "Smoke_Red", "Smoke_Green", "Smoke_Yellow"], "show": ["Smoke_White"]}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "states": [
+  {"name": "bolt_back", "move": {"HK21_BoltCarrier": {"slide_mm": [0, 80, 0]}, "HK21_CockingPiece": {"slide_mm": [0, 80, 0]}, "HK21_CockingHandle": {"turn": [[0, 0, 1], 88], "slide_mm": [0, 80, 0]}}, "dir": [1, -0.25, 0.25]},
+  {"name": "bolt_back_right", "move": {"HK21_BoltCarrier": {"slide_mm": [0, 80, 0]}, "HK21_CockingPiece": {"slide_mm": [0, 80, 0]}, "HK21_CockingHandle": {"turn": [[0, 0, 1], 88], "slide_mm": [0, 80, 0]}}, "dir": [-1, -0.2, 0.2]},
+  {"name": "box_off", "hide": ["Mag_HK21", "Belt_HK21"]},
+  {"name": "box_down", "move": {"HK21BOX_Box100": {"slide_mm": [0, 0, -150]}}, "dir": [0.85, -0.4, 0.3]},
+  {"name": "hanging_belt", "hide": ["Mag_HK21", "Belt_HK21"], "show": ["Belt_Loose"], "dir": [1, 0, 0]},
+  {"name": "hanging_belt_front", "hide": ["Mag_HK21", "Belt_HK21"], "show": ["Belt_Loose"], "dir": [0.8, -0.6, 0.25]},
+  {"name": "barrel_swung_out", "move": {"HK21_Barrel": {"turn": [[0, 0, 1], 8], "slide_mm": [6.96, -49.5, 0]}}, "dir": [-0.75, -0.4, 0.5]},
+  {"name": "barrel_drawn_back", "move": {"HK21_Barrel": {"turn": [[0, 0, 1], 8], "slide_mm": [-34.8, 247.6, 0]}}, "dir": [-0.75, -0.4, 0.5]},
+  {"name": "barrel_drawn_back_top", "move": {"HK21_Barrel": {"turn": [[0, 0, 1], 8], "slide_mm": [-34.8, 247.6, 0]}}, "dir": [0, 0, 1]},
+  {"name": "no_ammunition", "hide": ["Belt_HK21"]},
+  {"name": "no_ammunition_right", "hide": ["Mag_HK21", "Belt_HK21"], "dir": [-1, 0, 0]},
+  {"name": "feed_cover_open", "hide": ["Mag_HK21", "Belt_HK21"], "move": {"HK21_FeedCover": {"turn": [[0, 1, 0], 90]}}, "dir": [0.85, -0.45, 0.3]},
+  {"name": "trigger_and_selector", "move": {"HK21_Trigger": {"turn": [[1, 0, 0], 10]}, "HK21_Selector": {"turn": [[1, 0, 0], -105]}}, "dir": [1, 0, 0]},
+  {"name": "rear_sight_turned", "move": {"HK21_RearSightDrum": {"turn": [[1, 0, 0], 45]}}, "dir": [0.8, 0.5, 0.4]}
+ ],
+ "closeups": [
+  {"name": "feed_left", "objects": ["HK21_FeedLips", "HK21_FeedCover"], "dir": [1, -0.35, 0.25], "zoom": 0.81},
+  {"name": "feed_left_empty", "objects": ["HK21_FeedLips", "HK21_FeedCover"], "dir": [1, -0.2, 0.15], "zoom": 0.74, "hide": ["Mag_HK21", "Belt_HK21"]},
+  {"name": "feed_right", "objects": ["HK21_FeedLips", "HK21_FeedCover"], "dir": [-1, -0.3, 0.2], "zoom": 0.81},
+  {"name": "feed_open", "objects": ["HK21_FeedLips", "HK21_FeedCover"], "dir": [0.9, -0.4, 0.5], "zoom": 0.81, "hide": ["Mag_HK21", "Belt_HK21"], "move": {"HK21_FeedCover": {"turn": [[0, 1, 0], 90]}}},
+  {"name": "lower_left", "objects": ["HK21_TriggerHousing"], "dir": [1, -0.12, 0.05], "zoom": 0.62},
+  {"name": "lower_right", "objects": ["HK21_TriggerHousing"], "dir": [-1, -0.12, 0.05], "zoom": 0.62},
+  {"name": "selector", "objects": ["HK21_Selector"], "dir": [1, -0.1, 0.1], "zoom": 1.36},
+  {"name": "maker_panel", "objects": ["HK21_BarrelCatch", "HK21_FeedLips"], "dir": [1, 0.1, 0.3], "zoom": 0.62},
+  {"name": "collar", "objects": ["HK21_Collar", "HK21_BarrelCatch"], "dir": [0.8, -0.5, 0.4], "zoom": 0.74},
+  {"name": "barrel_handle", "objects": ["HK21_BarrelHandle", "HK21_Collar"], "dir": [-0.9, -0.4, 0.2], "zoom": 0.74},
+  {"name": "cocking_handle", "objects": ["HK21_CockingHandle"], "dir": [0.9, -0.35, 0.3], "zoom": 0.99},
+  {"name": "handguard_left", "objects": ["HK21_Handguard"], "dir": [1, -0.3, 0.1], "zoom": 0.62},
+  {"name": "handguard_right", "objects": ["HK21_Handguard"], "dir": [-1, -0.3, 0.15], "zoom": 0.62},
+  {"name": "under_the_front", "objects": ["HK21_HandguardNose", "HK21_Collar"], "dir": [0.4, -0.5, -0.8], "zoom": 0.62},
+  {"name": "front_sight", "objects": ["HK21_FrontSight", "HK21_HandguardNose"], "dir": [0.7, -0.7, 0.3], "zoom": 0.81},
+  {"name": "muzzle", "objects": ["HK21_FlashHider"], "dir": [0.7, -0.7, 0.2], "zoom": 0.81},
+  {"name": "rear_sight", "objects": ["HK21_RearSight", "HK21_RearSightDrum"], "dir": [0.7, 0.6, 0.5], "zoom": 0.93},
+  {"name": "stock_left", "objects": ["HK21_Stock", "HK21_ButtPad"], "dir": [0.9, 0.4, 0.15], "zoom": 0.62},
+  {"name": "butt_pad", "objects": ["HK21_ButtPad"], "dir": [0.5, 0.9, 0.15], "zoom": 0.62},
+  {"name": "stock_right", "objects": ["HK21_Stock", "HK21_ButtPad"], "dir": [-0.9, 0.4, 0.15], "zoom": 0.62},
+  {"name": "box", "objects": ["HK21BOX_Box100"], "dir": [0.7, -0.6, 0.5], "zoom": 0.62},
+  {"name": "belt", "objects": ["HK21BOX_Belt"], "dir": [0.8, -0.4, 0.3], "zoom": 0.62}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "states": [
+  {"name": "silenced", "show": ["Suppressor"], "hide": ["M21_FlashHider", "M21_HiderNut", "M21_FrontSight"]}
+ ],
+ "closeups": [
+  {"name": "stock", "objects": ["M21_Stock"], "dir": [0.8, 0.3, 0.3], "zoom": 1.6}
+ ]
+}

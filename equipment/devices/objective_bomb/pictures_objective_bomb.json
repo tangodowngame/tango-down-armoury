@@ -1,0 +1,17 @@
+{
+ "states": [
+  {"name": "open"},
+  {"name": "lid_shut", "move": {"Bomb_Lid": {"turn": [[0, 1, 0], 105]}, "Bomb_Latch_Left": {"turn": [[0, 1, 0], -160]}, "Bomb_Latch_Right": {"turn": [[0, 1, 0], -160]}}},
+  {"name": "all_wires_cut", "show": ["Wires_Cut"], "hide": ["Bomb_Wire_Red", "Bomb_Wire_Blue", "Bomb_Wire_Yellow", "Bomb_Wire_Green", "Bomb_Wire_Black"], "dir": [0.8, -0.25, 0.75]},
+  {"name": "one_wire_cut", "show": ["Wires_Cut"], "hide": ["Bomb_Wire_Red", "Bomb_Wire_Blue_Cut", "Bomb_Wire_Yellow_Cut", "Bomb_Wire_Green_Cut", "Bomb_Wire_Black_Cut"], "dir": [0.8, -0.25, 0.75]}
+ ],
+ "closeups": [
+  {"name": "timer_face", "objects": ["Bomb_TimerFace"], "dir": [0.76, 0, 0.65], "zoom": 0.85},
+  {"name": "panel", "objects": ["Bomb_Box"], "dir": [0.75, -0.2, 0.6], "zoom": 1.0},
+  {"name": "wires", "objects": ["Bomb_Wire_Red", "Bomb_Wire_Blue", "Bomb_Wire_Yellow", "Bomb_Wire_Green", "Bomb_Wire_Black"], "dir": [0.7, -0.35, 0.75], "zoom": 1.0},
+  {"name": "wires_cut", "objects": ["Bomb_Wire_Red", "Bomb_Wire_Blue", "Bomb_Wire_Yellow", "Bomb_Wire_Green", "Bomb_Wire_Black"], "dir": [0.7, -0.35, 0.75], "zoom": 1.0, "show": ["Wires_Cut"], "hide": ["Bomb_Wire_Red", "Bomb_Wire_Blue", "Bomb_Wire_Yellow", "Bomb_Wire_Green", "Bomb_Wire_Black"]},
+  {"name": "lamps_and_key", "objects": ["Bomb_Lamp_Red", "Bomb_Lamp_Green", "Bomb_Key"], "dir": [0.75, -0.3, 0.55], "zoom": 0.8},
+  {"name": "latch_and_handle", "objects": ["Bomb_Latch_Left", "Bomb_Handle"], "dir": [0.9, -0.4, 0.35], "zoom": 1.0},
+  {"name": "hinge_and_back", "objects": ["Bomb_Lid"], "dir": [-0.8, 0.45, 0.35], "zoom": 1.0}
+ ]
+}

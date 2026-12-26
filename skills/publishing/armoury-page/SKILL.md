@@ -65,7 +65,9 @@ Both text files explain their format at the top. The `<id>` is the same in all o
 ## Special cases
 
 - **A version with a build of its own** (the M16A4 comes from the M4A1's folder with `--variant M16A4`) has its
-  own `pictures_m16a4.json`, and the M4A1's entry takes its pictures with lines like `m16a4/hero: The M16A4`.
+  own `pictures_m16a4.json`, and the M4A1's entry takes its pictures with lines like `m16a4/hero: The M16A4`. A finish
+  works the same way: the M21's green stock needs a `--bake --finish od` build (without `--bake` it
+  comes out in walnut) and is photographed by `pictures_m21_od.json`.
 - **Grenades, pouches, optics and helmets** may have one picture only: a line reading `only` in
   `armoury.txt` uses the `screenshot.png` beside the build. Give them a `pictures_<id>.json` when they have
   options worth showing (`tools/proof.py` works on any textured `.blend`).

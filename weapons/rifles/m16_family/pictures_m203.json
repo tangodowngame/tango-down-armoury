@@ -1,0 +1,30 @@
+{
+ "states": [
+  {"name": "m203_left", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "dir": [1, 0, 0]},
+  {"name": "m203_right", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "dir": [-1, 0, 0]},
+  {"name": "m203_hero", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "m203_right_hero", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "dir": [-0.85, -0.38, 0.32]},
+  {"name": "loading", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "move": {"M4_M203Grip": {"slide_mm": [0, -120, 0]}, "M4_Round40x46": {"slide_mm": [0, 50, 0]}}, "dir": [1, 0, 0]},
+  {"name": "sight_up", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "move": {"M4_M203Leaf": {"turn": [[1, 0, 0], -95]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "guard_open", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Mag_STANAG"], "move": {"M4_M203Guard": {"turn": [[1, 0, 0], -100]}}, "dir": [1, 0, 0]},
+  {"name": "trigger_and_catch", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "move": {"M4_M203Trigger": {"turn": [[1, 0, 0], 14]}, "M4_M203Catch": {"turn": [[0, 0, 1], -1.7]}}, "dir": [0.85, -0.38, 0.32]},
+  {"name": "silencer_window_magazine", "show": ["Launcher_M203", "Launcher_M203_M4", "Muzzle_KAC_QD", "Mag_STANAG_Window"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "M4_FlashHider", "Mag_STANAG"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "cmag", "show": ["Launcher_M203", "Launcher_M203_M4", "Mag_CMag"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Mag_STANAG"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "m68", "show": ["Launcher_M203", "Launcher_M203_M4", "Sight_M68"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "launcher_alone", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Base", "Base_M16A2", "Base_M16A4", "Mag_STANAG", "Stock_Slide", "Stock_A2", "Sight_CarryHandle", "M4_M203Shield", "M4_M203Saddle", "M4_M203Cap"], "dir": [0.85, -0.38, 0.32]},
+  {"name": "launcher_alone_right", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Base", "Base_M16A2", "Base_M16A4", "Mag_STANAG", "Stock_Slide", "Stock_A2", "Sight_CarryHandle", "M4_M203Shield", "M4_M203Saddle", "M4_M203Cap"], "dir": [-1, 0, 0]},
+  {"name": "launcher_alone_open", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Base", "Base_M16A2", "Base_M16A4", "Mag_STANAG", "Stock_Slide", "Stock_A2", "Sight_CarryHandle", "M4_M203Shield", "M4_M203Saddle", "M4_M203Cap"], "move": {"M4_M203Grip": {"slide_mm": [0, -120, 0]}, "M4_Round40x46": {"slide_mm": [0, 50, 0]}}, "dir": [0.6, 0.75, 0.3]},
+  {"name": "grenade_alone", "show": ["Launcher_M203"], "hide": ["Base", "Base_M16A2", "Base_M16A4", "Mag_STANAG", "Stock_Slide", "Stock_A2", "Sight_CarryHandle", "M4_M203Receiver", "M4_M203Grip", "M4_M203Trigger", "M4_M203Guard", "M4_M203Catch", "M4_M203Sight", "M4_M203Leaf"], "dir": [0.85, -0.45, 0.3]},
+  {"name": "torch", "show": ["Torch_Clamp"], "dir": [0.85, -0.38, 0.32]}
+ ],
+ "closeups": [
+  {"name": "launcher_left", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Receiver"], "dir": [1, 0, 0], "zoom": 1.0},
+  {"name": "launcher_right", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Receiver"], "dir": [-1, 0, 0], "zoom": 1.0},
+  {"name": "launcher_hero", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Receiver"], "dir": [0.85, -0.38, 0.32], "zoom": 1.0},
+  {"name": "lettering", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Trigger", "M4_M203Guard"], "dir": [1, 0, 0.05], "zoom": 1.0},
+  {"name": "grip_below", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Grip"], "dir": [0.6, -0.3, -0.7], "zoom": 1.0},
+  {"name": "muzzle", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Barrel9"], "dir": [0.45, -0.85, 0.15], "zoom": 2.2},
+  {"name": "leaf", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap"], "objects": ["M4_M203Sight", "M4_M203Leaf"], "dir": [0.5, -0.5, 0.7], "zoom": 1.0},
+  {"name": "leaf_up", "show": ["Launcher_M203", "Launcher_M203_M4"], "hide": ["M4_HandguardBottom", "M4_HandguardCap", "Sight_CarryHandle"], "objects": ["M4_M203Leaf"], "dir": [0.15, 1, 0.1], "zoom": 1.0, "move": {"M4_M203Leaf": {"turn": [[1, 0, 0], -95]}}}
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "states": [
+  {"name": "suppressor", "show": ["Muzzle_Suppressor"], "hide": ["Front_Foregrip"], "dir": [-0.85, -0.42, 0.3]},
+  {"name": "suppressor_left", "show": ["Muzzle_Suppressor"], "hide": ["Front_Foregrip"], "dir": [1, 0, 0]},
+  {"name": "bolt_back_lever_down", "dir": [-1, -0.1, 0.15], "move": {"GROZA_BoltCarrier": {"slide_mm": [0, 82, 0]}, "GROZA_Selector": {"turn": [[1, 0, 0], 11]}, "GROZA_Trigger": {"turn": [[1, 0, 0], 9]}, "GROZA_RearSight": {"turn": [[0, 1, 0], 90]}}},
+  {"name": "magazine_dropping", "dir": [-1, -0.25, 0.1], "move": {"GROZAMAG_Mag20": {"slide_mm": [0, -8, -100]}, "GROZA_MagCatch": {"turn": [[1, 0, 0], -7]}}},
+  {"name": "magazine_out_from_below", "hide": ["Mag_Groza20"], "dir": [-0.6, 0.35, -1]}
+ ],
+ "closeups": [
+  {"name": "receiver", "objects": ["GROZA_BoltCarrier", "GROZA_SelectorAxle", "GROZA_CoverHinge"], "dir": [-1, -0.25, 0.3], "zoom": 0.95},
+  {"name": "receiver_left", "objects": ["GROZA_SelectorAxle", "GROZA_Trunnion", "GROZA_CoverHinge"], "dir": [1, -0.25, 0.3], "zoom": 0.9},
+  {"name": "butt", "objects": ["GROZA_ButtPad", "GROZA_SlingLoop"], "dir": [-0.8, 0.7, 0.35], "zoom": 0.9},
+  {"name": "butt_front_side", "objects": ["GROZA_ButtBracket", "GROZA_SlingLoop"], "dir": [-0.9, -0.3, 0.25], "zoom": 0.9},
+  {"name": "grip_and_trigger", "objects": ["GROZA_Grip", "GROZA_TriggerGuard", "GROZA_GuardLug"], "dir": [-1, -0.3, 0.05], "zoom": 1.0},
+  {"name": "sights_from_behind", "objects": ["GROZA_RearSight", "GROZA_FrontSight"], "dir": [-0.45, 1, 0.3], "zoom": 0.7},
+  {"name": "sight_line", "objects": ["GROZA_RearSight", "GROZA_FrontSight"], "dir": [0, 1, 0], "zoom": 0.5},
+  {"name": "handguard", "objects": ["GROZA_Handguard", "GROZA_GasBlock"], "dir": [-0.9, -0.35, 0.4], "zoom": 1.0},
+  {"name": "foregrip", "objects": ["GROZA_Sleeve", "GROZA_Foregrip"], "dir": [-0.8, -0.7, 0.2], "zoom": 0.9},
+  {"name": "muzzle", "objects": ["GROZA_Sleeve"], "dir": [-0.15, -1, 0.06], "zoom": 0.8},
+  {"name": "suppressor_rear", "objects": ["GROZA_Suppressor"], "dir": [-0.8, 0.5, 0.35], "zoom": 1.0, "show": ["Muzzle_Suppressor"], "hide": ["Front_Foregrip"]},
+  {"name": "suppressor_muzzle", "objects": ["GROZA_Suppressor"], "dir": [-0.5, -1, 0.2], "zoom": 1.0, "show": ["Muzzle_Suppressor"], "hide": ["Front_Foregrip"]},
+  {"name": "magazine", "objects": ["GROZAMAG_Mag20"], "dir": [-1, -0.7, 0.4], "zoom": 0.95, "hide": ["Base", "Front_Foregrip"]},
+  {"name": "magazine_top", "objects": ["GROZAMAG_Rounds"], "dir": [-0.7, -0.5, 1], "zoom": 0.8, "hide": ["Base", "Front_Foregrip"]},
+  {"name": "magazine_catch", "objects": ["GROZA_CatchHousing", "GROZA_MagCatch"], "dir": [-1, 0.5, -0.2], "zoom": 0.6}
+ ]
+}

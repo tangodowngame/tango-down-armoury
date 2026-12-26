@@ -1,0 +1,22 @@
+{
+ "states": [
+  {"name": "goggles_front", "hide": ["Mount"], "dir": [0.5, 1, 0.35]},
+  {"name": "goggles_back", "hide": ["Mount"], "dir": [-0.45, -1, 0.35]},
+  {"name": "goggles_front_square", "hide": ["Mount"], "dir": [0, 1, 0.05]},
+  {"name": "goggles_back_square", "hide": ["Mount"], "dir": [0, -1, 0.05]},
+  {"name": "helmet_down", "show": ["Helmet_For_Fitting"], "dir": [0.75, 1, 0.2]},
+  {"name": "helmet_down_side", "show": ["Helmet_For_Fitting"], "dir": [1, 0, 0]},
+  {"name": "helmet_down_back", "show": ["Helmet_For_Fitting"], "dir": [-0.6, -1, 0.35]},
+  {"name": "helmet_up", "show": ["Helmet_For_Fitting"], "dir": [0.75, 1, 0.2], "move": {"an_pvs7.arm": {"turn": [[1, 0, 0], 115]}}},
+  {"name": "helmet_up_side", "show": ["Helmet_For_Fitting"], "dir": [1, 0, 0], "move": {"an_pvs7.arm": {"turn": [[1, 0, 0], 115]}}},
+  {"name": "glow_on", "show": ["Glow_On"], "hide": ["an_pvs7.glass_rear", "Mount"], "dir": [-0.35, -1, 0.2]}
+ ],
+ "closeups": [
+  {"name": "objective", "objects": ["an_pvs7.focus_ring", "an_pvs7.glass_front"], "dir": [0.55, 1, 0.3], "zoom": 0.75},
+  {"name": "eyepieces", "objects": ["an_pvs7.eyecup_left", "an_pvs7.eyecup_right"], "dir": [-0.3, -1, 0.4], "zoom": 0.8},
+  {"name": "switch", "objects": ["an_pvs7.switch"], "dir": [-0.35, 1, 0.3], "zoom": 0.45},
+  {"name": "battery_cap", "objects": ["an_pvs7.battery_cap"], "dir": [1, 0.65, 0.3], "zoom": 0.6},
+  {"name": "hinge", "objects": ["an_pvs7.arm"], "dir": [0.8, 0.9, 0.7], "zoom": 0.6},
+  {"name": "rim_clamp", "objects": ["an_pvs7.arm"], "dir": [-0.6, -1, 0.1], "zoom": 0.6, "hide": ["an_pvs7", "an_pvs7.focus_ring", "an_pvs7.switch", "an_pvs7.battery_cap", "an_pvs7.eyecup_left", "an_pvs7.eyecup_right", "an_pvs7.glass_front", "an_pvs7.glass_rear"]}
+ ]
+}
