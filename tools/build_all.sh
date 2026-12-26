@@ -47,6 +47,7 @@ colt_m1911a1|weapons/pistols/colt_m1911a1|--bake --out MASTERS/colt_m1911a1_mast
 cz_75|weapons/pistols/cz_75|--bake --out MASTERS/cz_75_master.blend|cz_75_master.blend|weapon
 hk_mk23|weapons/pistols/hk_mk23|--bake --out MASTERS/hk_mk23_master.blend|hk_mk23_master.blend|weapon
 browning_hp|weapons/pistols/browning_hp|--bake --out MASTERS/browning_hp_master.blend|browning_hp_master.blend|weapon
+tokarev_tt33|weapons/pistols/tokarev_tt33|--bake --out MASTERS/tokarev_tt33_master.blend|tokarev_tt33_master.blend|weapon
 hk_mp5|weapons/smgs/hk_mp5|--bake --out MASTERS/mp5_master.blend|mp5_master.blend|weapon
 hk_ump|weapons/smgs/hk_ump|--bake --out MASTERS/ump45_master.blend|ump45_master.blend|weapon
 imi_uzi|weapons/smgs/imi_uzi|--texture --bake --out MASTERS/uzi_master.blend|uzi_master.blend|weapon

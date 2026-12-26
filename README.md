@@ -59,6 +59,7 @@ weapons/
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
                        cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
+                       tokarev_tt33 (TT-33 as made after 1947)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
   rifles/              m16_family (M4A1, M16A4, M16A2), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
@@ -304,6 +305,12 @@ The Browning Hi-Power is posed in the same way. To lock its slide open, move `HP
 about X, and move `HP35_Barrel` 2.5 mm back and turn it -0.72 degrees about X. With the slide shut the
 hammer cocks at -45 degrees, and `HP35_SafetyLeft` and `HP35_SafetyRight` turn -12 degrees to safe. The
 magazine leaves along the handle: 26.8 mm back for every 120 mm down.
+
+The Tokarev TT-33 is posed in the same way. To lock its slide open, move `TT33_Slide` 46 mm back (its
+sights, extractor and bushing follow), turn `TT33_Hammer` -78 degrees and `TT33_SlideStop` 2.5 degrees
+about X, and move `TT33_Barrel` 3.5 mm back and 1.55 mm up and turn it -2 degrees about X. With the
+slide shut the hammer cocks at -55 degrees. `TT33_Trigger` slides 3.5 mm straight back. The magazine
+leaves along the handle: 24.4 mm back for every 120 mm down.
 
 ## Equipment
 
