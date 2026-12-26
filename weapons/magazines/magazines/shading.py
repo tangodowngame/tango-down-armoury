@@ -8,6 +8,7 @@ from . import saiga12_8
 from . import mp7_46x30
 from . import hk21_100
 from . import tec9_32
+from . import m82_10
 
 PREFIX = "MAG"
 
@@ -111,6 +112,7 @@ FINISHES[mp7_46x30.FINISH] = dict(base=(0.034, 0.034, 0.030), rough=(0.34, 0.48)
 FINISHES[hk21_100.FINISH] = dict(kit.FINISHES["MagSteel"], base=(0.0100, 0.0100, 0.0102), rough=(0.34, 0.46), wear=0.6)
 FINISHES[tec9_32.FINISH] = dict(kit.FINISHES["Blued"], base=(0.0260, 0.0274, 0.0284), rough=(0.40, 0.53), metal=0.3, wear_col=(0.25, 0.25, 0.255),
                                  wear_rough=0.33, wear=0.8, peel=0.12, micro="mottle")
+FINISHES[m82_10.FINISH] = dict(kit.FINISHES["MagSteel"], base=(0.0175, 0.0176, 0.0184), rough=(0.38, 0.50), wear=0.7)
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -235,6 +237,7 @@ EXTRAS[saiga12_8.FINISH] = saiga12_8.paint
 EXTRAS[mp7_46x30.FINISH] = mp7_46x30.paint
 EXTRAS[hk21_100.FINISH] = hk21_100.paint
 EXTRAS[tec9_32.FINISH] = tec9_32.paint
+EXTRAS[m82_10.FINISH] = m82_10.paint
 EXTRAS["M14Steel"] = _rubbed(M14_LIPS, M14_FLOOR, M14_IN_WELL)
 EXTRAS["VZ58Alloy"] = _rubbed(VZ58_LIPS, VZ58_FLOOR, VZ58_IN_WELL)
 HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
@@ -269,6 +272,7 @@ PROPERTIES[ak762_plastic.PREFIX + "_Mag30"] = {"rub": 0.6}
 PROPERTIES.update({"AK762RPK_Mag40": {"rub": 0.45}, "AK762DRUM_Mag75": {"rub": 0.35}})
 PROPERTIES.update({mp7_46x30.MAG40.body: {"rub": 0.5, "marks": 1.0}, mp7_46x30.MAG20.body: {"rub": 0.5}})
 PROPERTIES.update({"HK21BOX_Box100": {"rub": 0.8}, "HK21BOX_Belt": {"rub": 0.4}, "HK21BOX_LooseBelt": {"rub": 0.4}})
+PROPERTIES["M82MAG_Mag10"] = {"rub": 0.7}
 
 
 def sources():
