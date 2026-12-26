@@ -23,8 +23,7 @@ FINISHES = {
     "Bare": dict(STEEL, base=(0.30, 0.30, 0.30)),
     "Hammer": STEEL,
     "Screw": dict(BLUED, base=(0.0180, 0.0180, 0.0194), rough=(0.22, 0.28)),
-    # half metal, so that the sheen of the varnish is red-brown too and not grey
-    "Walnut": dict(kit.WALNUT, metal=0.5, base=(0.090, 0.0150, 0.0014), figure=(0.050, 0.0080, 0.0009), rough=(0.36, 0.43), wear_col=(0.118, 0.026, 0.004), wear_rough=0.34, wear=0.3, peel=0.05),
+    "Walnut": dict(kit.WALNUT, base=(0.088, 0.0160, 0.0022), figure=(0.050, 0.0090, 0.0013), rough=(0.50, 0.60), wear_col=(0.115, 0.026, 0.005), wear_rough=0.46, wear=0.3, peel=0.05),
     "Gold": dict(base=(0.48, 0.32, 0.12), rough=(0.24, 0.32), metal=1.0, wear_col=(0.60, 0.42, 0.18), wear_rough=0.2, wear=0.1, grime=0.6, peel=0.05),
     "Brass": dict(base=(0.62, 0.44, 0.18), rough=(0.22, 0.32), metal=1.0, wear_col=(0.70, 0.52, 0.25), wear_rough=0.2, wear=0.3, grime=0.5, peel=0.05),
     "Copper": dict(base=(0.52, 0.26, 0.14), rough=(0.24, 0.36), metal=1.0, wear_col=(0.62, 0.34, 0.20), wear_rough=0.2, wear=0.3, grime=0.5, peel=0.05),
@@ -125,7 +124,7 @@ def _wood(g, co, m, col, rough, _):
     points = _points(g, co)
     low = g.math("MULTIPLY", field, g.math("SUBTRACT", 1.0, g.ramp(points, 0.05, 0.45)))
     sunk = g.math("MAXIMUM", g.math("MULTIPLY", low, 0.28), g.math("MULTIPLY", groove, 0.7))
-    rough = g.mixf(field, rough, 0.52)
+    rough = g.mixf(field, rough, 0.60)
     return g.mixc(sunk, col, DARK), g.mixf(sunk, rough, 0.75), _edges(g, co, m, 0.25, mm(0.8)), None
 
 
