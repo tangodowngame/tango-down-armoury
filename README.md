@@ -266,8 +266,9 @@ turns -25 degrees to safe and `MK23_Decocker` 18 degrees to drop the hammer. The
 the handle: 38.1 mm back for every 120 mm down.
 
 The Browning Hi-Power is posed in the same way. To lock its slide open, move `HP35_Slide` 45 mm back
-(its rear sight and extractor follow), turn `HP35_Hammer` -54 degrees about X, and move `HP35_Barrel`
-2.5 mm back and turn it -0.72 degrees about X. -45 degrees cocks the hammer with the slide shut. The
+(its rear sight and extractor follow), turn `HP35_Hammer` -54 degrees and `HP35_SlideStop` 3 degrees
+about X, and move `HP35_Barrel` 2.5 mm back and turn it -0.72 degrees about X. With the slide shut the
+hammer cocks at -45 degrees, and `HP35_SafetyLeft` and `HP35_SafetyRight` turn -12 degrees to safe. The
 magazine leaves along the handle: 26.8 mm back for every 120 mm down.
 
 ## Equipment
