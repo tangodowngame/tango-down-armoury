@@ -112,6 +112,7 @@ weapons/
 equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
+                       objective_bomb (a film-prop time bomb in an open carry case, for the team to defuse)
   pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 armour/
   helmets/             pasgt
@@ -476,6 +477,26 @@ their spoon and pin as child meshes pivoted where they turn.
 
 The breaching charge and the door camera, and the first flashbang and frag
 (`build_primitive.py`), are plain primitives with flat materials: no textures.
+
+The objective bomb is stage scenery for the defuse mission, about 5,800 triangles, with its front to +X
+and its origin on the floor at `socket.floor`. Everything hangs from `Bomb_Case`. These are the parts the
+game drives, with axes in Blender's terms (its Y runs across the case and is -Z in the game):
+
+- `Bomb_Lid` stands open. Turn it 105 degrees about Y to shut it, and `Bomb_Latch_Left` and
+  `Bomb_Latch_Right` -160 degrees about Y to fasten them.
+- `Bomb_TimerFace` is one flat rectangle, 140 x 40 mm, with its picture across the whole of it (896 x 256,
+  showing 05:00). The picture is the material's emission alone, so swap that one texture to change the figures.
+  `socket.screen` sits on its centre with +Z out of it.
+- `Bomb_Lamp_Red`, `Bomb_Lamp_Amber` and `Bomb_Lamp_Green` each have a material of the same name; its emission
+  strength is the lamp. Red is lit by default, at 0.5.
+- `Bomb_Wire_Red`, `_Blue`, `_Yellow`, `_Green` and `_Black` each have a cut version, `Bomb_Wire_Red_Cut` and so
+  on, with the same origin. In the `.blend` they are in the hidden collection `Wires_Cut`. A glb cannot hide a
+  part, so they are in a file of their own, `objective_bomb_wires_cut.glb`: load both at the same place, then
+  show one and hide the other.
+- `Bomb_Key` turns about the line out of the sloping panel, (0.759, 0, 0.651).
+
+The case and its contents share one 2048 set; the wires, whole and cut, share a 512 one, which keeps the
+second file small.
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
