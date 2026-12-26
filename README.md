@@ -114,6 +114,7 @@ equipment/
   devices/             heartbeat_sensor, breaching_charge, door_camera
                        objective_bomb (a film-prop time bomb in an open carry case, for the team to defuse)
                        ballistic_shield (police entry shield with a laminated window; a white POLICE panel as an option)
+                       battering_ram (a one-man steel door ram with a swinging front handle)
   pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 armour/
   helmets/             pasgt
@@ -498,6 +499,17 @@ game drives, with axes in Blender's terms (its Y runs across the case and is -Z 
 
 The case and its contents share one 2048 set; the wires, whole and cut, share a 512 one, which keeps the
 second file small.
+
+The battering ram is a one-man door ram, 580 mm long, about 2,900 triangles on one 2048 set. It strikes
+along -Z (Blender's +Y) and its origin is in the strong hand, at `socket.hand`. Everything hangs from
+`Ram_Body`:
+
+- `Ram_Handle_Rear` is the fixed hoop. Its `socket.hand` has -Z along the grip towards the plate, which
+  is 5 degrees up from level, and +Y away from the tube.
+- `Ram_Handle_Front` is drawn upright and turns about X on its hinge: 45 degrees back to its rear stops,
+  where it lies when nobody holds it, and -20 degrees to its front ones. `socket.hand_front` is its child
+  and swings with it, with -Z towards the plate and +Y up while the handle is upright.
+- `socket.strike` is in the middle of the striking face with +Z out of it, along the blow.
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.

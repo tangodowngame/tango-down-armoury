@@ -99,6 +99,7 @@ breaching_charge|equipment/devices/breaching_charge|breaching_charge.glb|build.p
 door_camera|equipment/devices/door_camera|camera.glb|build.py
 objective_bomb|equipment/devices/objective_bomb|objective_bomb.glb|build.py
 ballistic_shield|equipment/devices/ballistic_shield|ballistic_shield.glb|build.py
+battering_ram|equipment/devices/battering_ram|battering_ram.glb|build.py
 EOF
 )
 ARMOUR=$(cat <<'EOF'
