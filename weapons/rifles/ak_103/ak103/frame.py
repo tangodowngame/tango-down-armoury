@@ -2,6 +2,7 @@ import math
 import os
 
 from weapon_kit import live
+from weapon_kit.ak.folding_stock import FoldingStock
 from weapon_kit.frame import RightFrame
 from weapon_kit.maker import Maker
 from weapon_kit.mesh import mm_ as mm
@@ -42,7 +43,8 @@ CARRIER_TRAVEL = mm(86)
 # the pin the stock folds on, leaning back at the top, so that the folded stock lies along the receiver
 LEAN = math.radians(4.7)
 HINGE = (mm(22.8), *P(466, 147))
-HINGE_AXIS = (0.0, math.sin(LEAN), math.cos(LEAN))
+STOCK = FoldingStock(FRAME, RECEIVER, HINGE, LEAN)
+HINGE_AXIS = STOCK.axis
 RAIL = (592.0, 772.0, 138.0)  # the sight rail on the left: its ends and middle row
 
 MAG = "Mag_AK762_Plastic"

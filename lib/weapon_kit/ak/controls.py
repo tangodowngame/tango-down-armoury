@@ -39,12 +39,13 @@ def selector_cuts(bm, pivot, x):
     across(bm, (pivot[0] + PAD_HOLE[0], pivot[1] + PAD_HOLE[1]), mm(1.2), -x - mm(1.2), -x - mm(6), 10)
 
 
-def selector_axle(bm, pivot, x, half):
-    """The lever's round head on the right and the axle's end on the left."""
+def selector_axle(bm, pivot, x, half=None):
+    """The lever's round head on the right and, given the receiver's half width, the axle's end on the left."""
     y, z = pivot
     mesh.lathe(bm, [(mm(1.2), mm(6.8)), (mm(3.7), mm(6.8)), (mm(4.2), mm(6.2)), (mm(4.2), mm(4.6)), (mm(5.2), mm(4.1)),
                     (mm(6.2), mm(2.8)), (mm(6.6), mm(1.2))], (-x, y, z), (-1, 0, 0), 24)
-    stud(bm, 1, half, pivot, mm(2.6), mm(2.1), 14)
+    if half:
+        stud(bm, 1, half, pivot, mm(2.6), mm(2.1), 14)
 
 
 def trigger(bm, pivot, half=mm(3.4)):

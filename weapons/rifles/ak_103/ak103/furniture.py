@@ -2,11 +2,12 @@
 import math
 
 from weapon_kit import mesh
+from weapon_kit.ak import black_grip
 from weapon_kit.ak import furniture as ak
 from weapon_kit.shapes import across, crease, lerp_line, smooth, turned
 
 from . import shading
-from .frame import BORE_Z, GAS_Z, P, Y, Z, line, made, mm, pts, sections
+from .frame import BORE_Z, FRAME, GAS_Z, P, Y, Z, line, made, mm, pts, sections
 
 # column, foot row, top row, half width, foot radius
 LOWER = [(959.2, 161, 90, 20.4, 12.5), (962.6, 166.6, 89, 21.4, 14), (967, 171.6, 89, 21.7, 14.4), (973, 175.4, 89, 21.9, 14.5),
@@ -38,16 +39,6 @@ TUBE_END = [(1050, 10.2), (1049, 12.0), (1043.4, 12.0), (1041, 11.2)]
 CAP = [(1249.8, 148.6, 87.6, 19.4, 13.4, 3.4), (1251.6, 150.8, 85.0, 21.0, 14.8, 4), (1267, 150.4, 84.8, 20.9, 14.8, 4),
        (1269, 148.6, 87.0, 19.6, 13.6, 3.4)]
 CLAMP = [(1268, 100, 0), (1268, 88, 1), (1281, 88, 1.6), (1284.6, 92, 1.6), (1284.6, 100, 0)]
-
-# front strap, back strap, half width
-GRIP = [((600, 185.4), (497.4, 187), 14.0), ((601, 193), (497.2, 194), 14.2), ((601.2, 199), (497.4, 200.4), 14.2),
-        ((601.2, 201.4), (498, 203), 13.4), ((601.2, 212), (503, 212), 13.4), ((601, 223), (506, 221), 13.4),
-        ((598.6, 229.6), (506.6, 227.4), 13.4), ((588.6, 232.4), (506, 233), 13.4), ((582.4, 240), (504.2, 240), 13.4),
-        ((577.4, 252), (500.6, 252), 13.5), ((566.4, 285), (491.4, 285), 13.9), ((555, 319), (481.4, 317), 14.4),
-        ((548, 341), (473.6, 338), 14.7), ((546.4, 350), (471, 347), 14.8), ((548.6, 359), (470.6, 355), 14.8),
-        ((549.4, 367), (473.4, 363), 14.4), ((546.6, 374.4), (480.4, 369.4), 13.4), ((540.6, 379.4), (492, 374.2), 11.4),
-        ((532, 382), (506, 378.6), 7.6), ((526, 382.4), (514, 381.2), 3.4)]
-MOUNT = [(500, 180, 0), (601, 178, 0), (601, 187.4, 0.8), (500, 189, 0.8)]
 
 
 def _at(col):
@@ -139,15 +130,11 @@ def _cap(bm):
     across(bm, P(1277, 94), mm(2.4), -mm(8.4), mm(8.4), 12, mm(0.5))
 
 
-def _grip(bm):
-    ak.grip(bm, [(P(*f), P(*b), mm(h)) for f, b, h in GRIP], square=3.3, count=24)
-
-
 def build():
     plastic, steel = shading.PLASTIC, shading.STEEL
     made("HandguardLower", _lower, plastic, 0.3, angle=179, sharp=36, segments=1, first=(_lower_channel,), cut=_lower_cuts)
     crease(made("HandguardUpper", _guard(UPPER), plastic, 0.3, angle=179, segments=1), 45)
     crease(made("UpperFerrules", _ferrules, steel, 0.2, angle=179, segments=1), 35)
     crease(made("HandguardCap", _cap, steel, 0.2, angle=179, segments=1), 35)
-    crease(made("Grip", _grip, shading.GRIP, 0.3, angle=179, segments=1), 50)
-    made("GripMount", lambda bm: mesh.slab(bm, pts(MOUNT), -mm(12.6), mm(12.6), mm(0.8), steps=1), steel, 0.3, segments=1)
+    crease(made("Grip", lambda bm: black_grip.grip(bm, FRAME), shading.GRIP, 0.3, angle=179, segments=1), 50)
+    made("GripMount", lambda bm: black_grip.mount(bm, FRAME), steel, 0.3, segments=1)

@@ -6,7 +6,7 @@ from weapon_kit.ak import cover as ak_cover
 from weapon_kit.shapes import across, crease, side_slab, stud, turned
 
 from . import frame, shading
-from .frame import BORE_Z, FRONT, MAG_AT, P, RAIL, REAR, Y, Z, made, mm, pts
+from .frame import BORE_Z, FRONT, MAG_AT, P, RAIL, REAR, STOCK, Y, Z, made, mm, pts
 
 # column, floor row, roof row, from the rear
 BODY = [(REAR, 185.5, 110), (600, 181.8, 108.2), (745, 175.5, 105.9), (870, 167.6, 103.8), (FRONT, 163, 102.6)]
@@ -24,14 +24,8 @@ TRUNNION_RIVET = (939, 91)
 PINS = ((624, 169), (699, 156), (727.5, 162.6))
 LEFT_PINS = (PINS[0], PINS[2])  # the rail's plate covers the other
 RIVET, PIN = mm(3.1), mm(2.7)
-# the opening that the stock's latch shows in
-LATCH = [(471, 137, 1), (512, 136, 4.9), (512, 156, 4.9), (472, 157.6, 1)]
-LATCH_HOLE = (502, 145.4)
 
-# a narrow round back on a skirt, which the pressed panels widen
-SECTION = ((0.0, 2.2), (0.5, 5.0), (1.6, 7.6), (3.4, 9.6), (6.0, 10.9), (9.5, 11.4), (12.4, 11.8), (14.4, 13.0),
-           (16.0, 15.0), (17.2, 16.0), (18.6, 16.4), (30.8, 16.4), (35.0, 16.1))
-COVER = ak_cover.Cover(Z(43), Y(919.5), P(525, 43), Y(469), SECTION, 0.9)
+COVER = ak_cover.Cover(Z(43), Y(919.5), P(525, 43), Y(469), ak_cover.HUNDRED, 0.9)
 PANEL_RIGHT = [(501, 80, 1.4), (633, 80, 0.8), (606, 101.6, 0.8), (482, 101.6, 1.4)]
 PANEL_LEFT = [(501, 80, 1.4), (916, 80, 0.8), (916, 101.6, 0.8), (482, 101.6, 1.4)]
 PANEL_X = (mm(15.9), mm(17.6))
@@ -67,8 +61,7 @@ def _receiver_cuts(bm):
     mesh.box(bm, (-frame.WELL, Y(918), Z(FLOOR)), (frame.WELL, Y(507), Z(SHELF - 4)))
     mesh.box(bm, (-frame.WELL, mag - mm(68.4), Z(230)), (frame.WELL, mag + mm(7.4), Z(FLOOR - 5)))
     mesh.box(bm, (-mm(4.2), Y(654), Z(230)), (mm(4.2), Y(606), Z(FLOOR - 5)))
-    side_slab(bm, -1, pts(LATCH), half - mm(3.2), half + mm(4), segs=5)
-    across(bm, P(*LATCH_HOLE), mm(4.1), -mm(9), -mm(16), 12)
+    STOCK.latch_opening(bm)
     for s in (1, -1):
         mesh.flared_cut(bm, pts(DIMPLE), s * (half - mm(1.7)), s * half, mm(1.2), steps=1, segs=4)
 
@@ -85,15 +78,6 @@ def _pins(bm):
     for s, places in ((-1, PINS), (1, LEFT_PINS)):
         for at in places:
             stud(bm, s, frame.RECEIVER, P(*at), PIN, mm(1.05), 10)
-
-
-def _latch(bm):
-    inner = [(472.2, 138.4, 0.8), (510.8, 137.4, 4.2), (510.8, 154.6, 4.2), (473.2, 156.2, 0.8)]
-    side_slab(bm, -1, pts(inner), mm(13), frame.RECEIVER - mm(1.2), mm(0.4), segs=5)
-
-
-def _latch_cuts(bm):
-    across(bm, P(*LATCH_HOLE), mm(2.8), -mm(12), -mm(22), 14)
 
 
 def _rail(bm):
@@ -150,7 +134,7 @@ def build():
     made("Receiver", _receiver, steel, 0.35, angle=50, merge=mm(0.1), segments=1, cut=_receiver_cuts)
     crease(made("Rivets", _rivets, shading.PINS, 0.2, angle=179, segments=1), 40)
     crease(made("Pins", _pins, shading.BRIGHT, 0.2, angle=179, segments=1), 40)
-    made("StockLatch", _latch, shading.LATCH, 0.2, angle=179, sharp=40, segments=1, cut=_latch_cuts)
+    made("StockLatch", STOCK.latch, shading.LATCH, 0.2, angle=179, sharp=40, segments=1, cut=STOCK.latch_cuts)
     made("SightRail", _rail, steel, 0.25, angle=179, sharp=30, segments=1, cut=_rail_cuts)
     crease(made("SightRailRivets", _rail_rivets, shading.PINS, 0.2, angle=179, segments=1), 40)
     made("TopCover", _cover, shading.COVER, 0.25, angle=60, segments=1, cut=_cover_cuts, merge=mm(0.12))
