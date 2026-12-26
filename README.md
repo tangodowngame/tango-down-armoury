@@ -80,6 +80,7 @@ weapons/
                        m24 (M24 SWS; the plain rifle with its scope hidden)
                        vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
+                       sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
   lmgs/                m249_saw, pkm
                        rpk (40-round magazine; the 75-round drum as an option)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
@@ -301,6 +302,13 @@ butt and its pin follow), then turn the butt on to -115.6 degrees. To draw the b
 54 mm to the rear; the cocking knob follows, and the top round shows through the port. `MAC10_Trigger` turns 12 degrees about X, `MAC10_Selector` 180 degrees about X from full to
 semi-automatic, and `MAC10_MagCatch` 5 degrees about X. `MAC10_Safety` moves 6.2 mm to the rear for safe.
 The magazine leaves straight down. `--options Suppressor` fits the suppressor, with the stock in or out.
+
+The sawn-off shotgun is an IZh-43 cut to 305 mm of barrel. To open it, turn `SawnOff_TopLever` 30 degrees
+about Z, to the right, and `SawnOff_Barrels` 36 degrees about X; the fore-end, extractor and both shells
+are its children and follow. The extractor and shells then lift 6 mm along the bores, and
+`SawnOff_ShellLeft` and `SawnOff_ShellRight` draw straight out. `SawnOff_TriggerFront` (right barrel) and
+`SawnOff_TriggerRear` (left) each turn 11 degrees about X. `SawnOff_Safety` slides 5 mm forward along the
+tang.
 
 The M1911A1's moving parts sit on their own pivots and move along or about X, Y and Z. To lock the
 slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring plug follow), turn
