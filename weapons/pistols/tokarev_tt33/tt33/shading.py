@@ -36,7 +36,10 @@ def _worn(g, co, m, wear):
     nose = g.math("SUBTRACT", 1.0, g.ramp(w["Y"], Y(60), Y(620)))
     guard = g.math("MULTIPLY", kit.band(g, w["Y"], Y(850), Y(1290), mm(3)), g.math("MULTIPLY", kit.band(g, w["Z"], Z(720), Z(640), mm(3)), 0.6))
     zone = g.math("MAXIMUM", g.math("ADD", 0.28, g.math("MULTIPLY", nose, 0.4)), guard)
-    return kit.zone_wear(g, co, m, wear, zone, 0.7)
+    # the nose's walls are thin beside the barrel's passage, whose edges would show as wear outside
+    thin = g.math("MULTIPLY", kit.band(g, w["Y"], Y(285), Y(530), mm(5)), kit.band(g, w["Z"], Z(420), Z(206), mm(0.3)))
+    thin = g.math("MULTIPLY", thin, kit.band(g, w["X"], -mm(10.0), mm(10.0), mm(0.2)))
+    return g.math("MULTIPLY", kit.zone_wear(g, co, m, wear, zone, 0.7), g.math("SUBTRACT", 1.0, thin))
 
 
 def _steel(g, co, m, col, rough, wear):
