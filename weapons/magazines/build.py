@@ -18,6 +18,7 @@ from magazines import m14_20
 from magazines import vz58_30
 from magazines import ak762_rpk
 from magazines import vss_9x39
+from magazines import ak762_plastic
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -94,6 +95,7 @@ MAGAZINES["Vss939Mag20"] = ("VSSMAG20", vss_9x39.MAG20.collection,
                             lambda m: vss_9x39.MAG20.place(vss_9x39.MAG20.collection, m.to_translation(), mat))
 MAGAZINES["Vss939Mag10"] = ("VSSMAG10", vss_9x39.MAG10.collection,
                             lambda m: vss_9x39.MAG10.place(vss_9x39.MAG10.collection, m.to_translation(), mat))
+MAGAZINES[ak762_plastic.SET] = (ak762_plastic.PREFIX, ak762_plastic.COLLECTION, lambda m: ak762_plastic.place(m, mat))
 SPACING = 0.30
 CEILING = 3277
 

@@ -36,6 +36,7 @@ imi_galil|weapons/rifles/imi_galil|--bake --out MASTERS/imi_galil_master.blend|i
 vz_58|weapons/rifles/vz_58|--bake --out MASTERS/vz_58_master.blend|vz_58_master.blend|weapon
 l85a1|weapons/rifles/l85a1|--bake --out MASTERS/l85a1_master.blend|l85a1_master.blend|weapon
 zastava_m70|weapons/rifles/zastava_m70|--bake --out MASTERS/zastava_m70_master.blend|zastava_m70_master.blend|weapon
+ak_103|weapons/rifles/ak_103|--bake --out MASTERS/ak_103_master.blend|ak_103_master.blend|weapon
 as_val|weapons/rifles/as_val|--bake --out MASTERS/as_val_master.blend|as_val_master.blend|weapon
 beretta_ar70|weapons/rifles/beretta_ar70|--bake --out MASTERS/beretta_ar70_master.blend|beretta_ar70_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon

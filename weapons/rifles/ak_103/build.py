@@ -1,0 +1,65 @@
+import os
+import sys
+
+import bpy
+from mathutils import Matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+sys.path[1:1] = [os.path.join(REPO, "lib"), os.path.join(REPO, "weapons", "magazines"),
+                 os.path.join(REPO, "weapons", "attachments")]
+
+import outdir
+from weapon_kit import build as kit
+from weapon_kit import live, scene
+from weapon_kit.gun import Gun, mm
+
+from ak103 import barrel, controls, frame, furniture, markings, receiver, review, shading, sights, stock, texsets
+from magazines import ak762_plastic, ak_marks
+from magazines import shading as magazine_shading
+
+PARTS = (receiver, controls, barrel, sights, furniture, stock)
+
+
+def build():
+    scene.reset(frame.ROOT, frame.COLLECTIONS, lambda: (shading.sources(), magazine_shading.sources()))
+    for module in PARTS:
+        module.build()
+    ak762_plastic.place(Matrix.Translation(frame.MAG_AT), magazine_shading.material)
+    shading.set_properties()
+    magazine_shading.set_properties()
+    bpy.context.view_layer.update()
+
+
+def texture():
+    deep = {"Receiver": frame.mm(17.0), "TopCover": frame.mm(17.0), "BoltCarrier": frame.mm(13.0)}
+    boosts = {frame.PREFIX + "_" + part: (markings.on_stamps(part, x), markings.BOOST) for part, x in deep.items()}
+    return kit.texture(texsets.TEXSETS, boosts, True, None, shading.names() + magazine_shading.names(),
+                       markings.names() + ak_marks.images())
+
+
+def measure(gun):
+    lo, hi = gun.bounds()
+
+    def span(name):
+        return kit.bounds_of([bpy.data.objects[frame.PREFIX + "_" + name]])
+    blo, bhi = span("Barrel")
+    notch = span("RearSightLeaf")[1].y
+    return {
+        "overall_mm": mm(hi.y - lo.y), "folded_mm": mm(span("StockHinge")[1].y - lo.y), "height_mm": mm(hi.z - lo.z),
+        "width_mm": mm(hi.x - lo.x), "barrel_mm": mm(bhi.y - blo.y), "sight_radius_mm": mm(notch - frame.FRONT_SIGHT_Y),
+        "published": {"overall_mm": 943, "folded_mm": 705, "barrel_mm": 415},
+        **gun.tris(),
+    }
+
+
+STUDIO = {
+    "studio_three_quarter": (review.THREEQ[0], (-1.2, -1.0, 0.55), 50),
+    "studio_receiver": ((0.0, frame.Y(720), frame.Z(120)), (-0.42, -0.14, 0.16), 50),
+}
+GUN = Gun(build, texture, measure, review.REVIEW, frame.COLLECTIONS, (), STUDIO,
+          live.out(frame.WEAPON, "blockout", "ak_103_blockout.blend"), outdir.master("ak_103_master.blend"))
+
+if __name__ == "__main__":
+    GUN.main()

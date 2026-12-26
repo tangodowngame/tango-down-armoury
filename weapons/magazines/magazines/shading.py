@@ -2,6 +2,7 @@ from weapon_kit import shading as kit
 
 from . import ak545, ak762, ak_marks, ak_options
 from . import ak762_rpk
+from . import ak762_plastic
 
 PREFIX = "MAG"
 
@@ -93,6 +94,8 @@ FINISHES["DrumEnamel"] = dict(FINISHES["RPKEnamel"])
 FINISHES["VssPlastic"] = dict(base=(0.0185, 0.0132, 0.0113), rough=(0.42, 0.56), metal=0.0,
                               wear_col=(0.056, 0.043, 0.037), wear_rough=0.44, wear=0.55, grime=0.6, peel=0.15, micro="fine")
 FINISHES["VssBlack"] = dict(FINISHES["VssPlastic"], base=(0.0155, 0.0157, 0.0165), wear_col=(0.052, 0.052, 0.053))
+FINISHES["AKBlackPlastic"] = dict(base=(0.0230, 0.0231, 0.0242), rough=(0.50, 0.62), metal=0.0,
+                                  wear_col=(0.060, 0.060, 0.062), wear_rough=0.44, wear=0.5, grime=0.5, peel=0.15, micro="stipple")
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -211,12 +214,14 @@ EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
 EXTRAS["RPKEnamel"] = _pressed(ak762_rpk.MAGAZINE, crown=0.4)
 EXTRAS["DrumEnamel"] = _drum
+EXTRAS["AKBlackPlastic"] = ak762_plastic.paint
 EXTRAS["M14Steel"] = _rubbed(M14_LIPS, M14_FLOOR, M14_IN_WELL)
 EXTRAS["VZ58Alloy"] = _rubbed(VZ58_LIPS, VZ58_FLOOR, VZ58_IN_WELL)
 HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
            "AKPlum": lambda g, co: ak_marks.stamped_height(g, co, ak545.MAGAZINE),
            "AKBlued": lambda g, co: ak_marks.stamped_height(g, co, ak762.SLAB_MAGAZINE),
            "AKWaffle": lambda g, co: ak_marks.stamped_height(g, co, ak762.WAFFLE_MAGAZINE)}
+HEIGHTS["AKBlackPlastic"] = ak762_plastic.height
 
 PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "CMAG_Mag100": {"rub": 0.7}, "G3_Mag20": {"rub": 0.6}, "HK33_Mag25": {"rub": 0.6},
@@ -238,6 +243,7 @@ PROPERTIES["M14MAG_Mag20"] = {"rub": 0.7}
 PROPERTIES["VZ58MAG_Mag30"] = {"rub": 0.35}
 PROPERTIES["VSSMAG20_Mag20"] = {"rub": 0.7}
 PROPERTIES["VSSMAG10_Mag10"] = {"rub": 0.6}
+PROPERTIES[ak762_plastic.PREFIX + "_Mag30"] = {"rub": 0.6}
 PROPERTIES.update({"AK762RPK_Mag40": {"rub": 0.45}, "AK762DRUM_Mag75": {"rub": 0.35}})
 
 

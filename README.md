@@ -52,6 +52,7 @@ weapons/
                        the M14's 20-round steel magazine (m14_20)
                        the vz. 58's 30-round light alloy magazine (vz58_30)
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
+                       the AK-103's 30-round black plastic magazine (ak762_plastic)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
@@ -68,6 +69,7 @@ weapons/
                        vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
                        l85a1 (L85A1 as first issued; the SUSAT sight as an option)
                        zastava_m70 (M70AB2 with its underfolding stock and grenade sight)
+                       ak_103 (AK-103 with its side-folding plastic stock)
                        as_val (AS Val with its fixed suppressor; the PSO-1 scope as an option)
                        beretta_ar70 (AR70/90; the SC70/90's folding skeleton stock as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
@@ -224,6 +226,12 @@ plate passes through the magazine on the way, so an animation has to take the ma
 the selector up while the stock is folded, as it meets the right arm when it is down. To raise the grenade
 sight, turn `M70_GrenadeSight` 87 degrees about X. To work the bolt, turn `M70_Selector` 20.7 degrees about
 X, then move `M70_BoltCarrier` 86 mm to the rear.
+
+The AK-103 has its stock extended. To fold it to the left, turn `AK103_Stock` -180 degrees about its hinge
+pin, which leans back at the top: the axis is (0, 0.0819, 0.9966). It clears the rest of the gun all the
+way round, and the trigger and magazine can be used with it folded. To work the bolt, turn `AK103_Selector`
+20.7 degrees about X, then move `AK103_BoltCarrier` 86 mm to the rear. Its magazine hangs from the same
+point as the steel one, and fits the RPK too.
 
 The AR70/90 has its fixed stock and carry handle; `--options Stock_Skeleton` shows it with the SC70/90's
 skeleton stock instead. To fold that, turn `AR70_SkeletonStock` 180 degrees about Z, round to the gun's
