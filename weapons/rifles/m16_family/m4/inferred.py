@@ -52,6 +52,16 @@ INFERRED = [
      "low"),
     ("M16A4: serial number and the layout of the receiver markings", "made up, on the M4's "
      "layout", "low"),
+    ("Model 733: 749 mm long with the stock out, 667 mm with it in", "a right side photograph, "
+     "scaled by the receiver and checked with the 292 mm barrel", "medium"),
+    ("Model 733: stock slides 82 mm between two positions", "a photograph of the Model 723 with "
+     "its stock in; published lengths of the older XM177 give 69 mm", "medium"),
+    ("Model 733: stock and butt plate widths, and the butt's face", "no top or rear view", "low"),
+    ("Model 733: handguard round, 55 mm across at the rear tapering to 50 mm, 6 vents top and "
+     "bottom", "the right picture's height; no front, top or underside view", "medium"),
+    ("Model 733: rear sight's leaf and left screw, the hollow's depth and the whole left side",
+     "no left or top view; the M16A2's left side", "low"),
+    ("Model 733: serial number and receiver markings", "made up, on the M16A2's layout", "low"),
 ]
 
 

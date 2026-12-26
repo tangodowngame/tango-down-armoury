@@ -1,6 +1,7 @@
 import math
 
 from weapon_kit import shading as kit
+from weapon_kit import wear as thin
 from weapon_kit.markings import (ENGRAVE, ENGRAVED, ENGRAVED_ROUGH, LIP, LIP_OFFSET,
                                  lip as _lip, normal as _normal, project as _project,
                                  world as _world, xyz as _xyz)
@@ -23,6 +24,9 @@ FINISHES = {
     "Polymer": dict(base=(0.025, 0.025, 0.025), rough=(0.60, 0.78), metal=0.0,
                     wear_col=(0.075, 0.073, 0.070), wear_rough=0.48, wear=0.5,
                     grime=0.6, peel=0.25, micro="fine"),
+    "Coated": dict(base=(0.010, 0.0105, 0.0115), rough=(0.32, 0.43), metal=0.0,
+                   wear_col=(0.11, 0.11, 0.115), wear_rough=0.30, wear=0.5,
+                   grime=0.3, peel=0.15, micro="fine"),
     "Bore": dict(base=(0.008, 0.008, 0.008), rough=(0.85, 0.95), metal=0.0,
                  wear_col=(0.008, 0.008, 0.008), wear_rough=0.9, wear=0.0, grime=0.0,
                  peel=0.0),
@@ -55,11 +59,15 @@ def _receiver_marks(g, co, channel="Red", above=0.0):
                                         mm(-0.3), mm(0.3)), on)
     m16 = g.ramp(g.attr("m16"), 0.4, 0.6)
     m16a2 = g.ramp(g.attr("m16"), 1.4, 1.6)
+    m733 = g.ramp(g.attr("m16"), 2.4, 2.6)
 
     def side(name, y, gate):
         def mark(rifle):
             return _project(g, markings.decal(name + rifle), y, z, gate, channel)
-        return g.mixf(m16a2, g.mixf(m16, mark(""), mark("_m16")), mark("_m16a2"))
+        # the 733's right side is plain
+        own = mark("_m733") if name == "left" else 0.0
+        return g.mixf(m733, g.mixf(m16a2, g.mixf(m16, mark(""), mark("_m16")), mark("_m16a2")),
+                      own)
     left = side("left", w["Y"], g.math("MULTIPLY", g.ramp(n["X"], 0.7, 0.85), outer_l))
     right = side("right", g.math("SUBTRACT", 0.0, w["Y"]),
                  g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", 0.0, n["X"]), 0.7, 0.85),
@@ -76,6 +84,9 @@ def _anodised(g, co, m, col, rough, wear):
                    g.ramp(w["Z"], mm(78.0), mm(80.0)))
     zone = g.math("MAXIMUM", kit.handled(g, 0.45), g.math("MAXIMUM", flare, latch))
     wear = kit.zone_wear(g, co, m, wear, zone, 0.9)
+    even = g.ramp(g.attr("even_wear"), 0.4, 0.6)
+    line = thin.edges(g, co, m, level=0.4)
+    wear, m["rub"] = g.mixf(even, wear, line), g.mixf(even, m["rub"], line)
     lip = _lip(g, mark, _receiver_marks(g, co, above=LIP_OFFSET))
     kept = g.math("SUBTRACT", 1.0, g.ramp(g.noise(co, 900.0, detail=4.0), 0.45, 0.62))
     filled = g.math("MULTIPLY", _receiver_marks(g, co, "Green"), kept)
@@ -100,6 +111,12 @@ def _anodised_height(g, co):
     knurl = g.math("MULTIPLY", g.math("MULTIPLY", k, g.math("MULTIPLY", body, side)),
                    g.math("MULTIPLY", g.ramp(g.attr("knurl"), 0.4, 0.6), 0.12))
     return g.math("SUBTRACT", knurl, g.math("MULTIPLY", mark, ENGRAVE))
+
+
+def _coated(g, co, m, col, rough, wear):
+    """The early stock's black coating, worn to a thin line along its edges."""
+    wear = m["rub"] = thin.edges(g, co, m, level=0.45)
+    return col, rough, wear, None
 
 
 def _polymer(g, co, m, col, rough, wear):
@@ -185,7 +202,7 @@ def _kac_height(g, co):
     return g.math("MULTIPLY", height, on)
 
 
-EXTRAS = {"Anodised": _anodised, "Polymer": _polymer, "KACBlack": _kac}
+EXTRAS = {"Anodised": _anodised, "Coated": _coated, "Polymer": _polymer, "KACBlack": _kac}
 HEIGHTS = {"Anodised": _anodised_height, "Polymer": _polymer_height, "KACBlack": _kac_height}
 
 
@@ -223,6 +240,12 @@ PROPERTIES = {
     "M16A2_Trigger": {"rub": 0.6}, "M16A2_PortCover": {"rub": 0.5},
     "M16A2_ChargingHandle": {"rub": 1.0}, "M16A2_BarrelNut": {"rub": 0.5},
     "M16A2_HandguardCap": {"rub": 0.4},
+    "M733_Lower": {"rub": 0.8, "markings": 1, "m16": 3, "even_wear": 1},
+    "M733_Upper": {"rub": 0.6, "even_wear": 1}, "M733_PortCover": {"rub": 0.5, "even_wear": 1},
+    "M733_RearSight": {"rub": 0.9}, "M733_Barrel": {"rub": 0.3},
+    "M733_FlashHider": {"rub": 0.4}, "M733_HandguardCap": {"rub": 0.4},
+    "M733_HandguardTop": {"rub": 0.7}, "M733_HandguardBottom": {"rub": 0.8},
+    "M733_Tube": {"rub": 0.6}, "M733_StockSlide": {"rub": 0.8}, "M733_StockLatch": {"rub": 0.9},
     "M16_ButtScrews": {"rub": 0.6}, "M16_SlingSwivel": {"rub": 0.7},
 }
 

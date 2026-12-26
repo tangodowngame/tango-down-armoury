@@ -40,6 +40,24 @@ VARIANTS = {
         # the handle is part of the receiver, so there is no rail for a sight or a handle
         "without": ("Sight_CarryHandle", "Sight_M68", "Torch_Clamp"),
     },
+    "M733": {
+        "collections": ("Base_M16A2", "Base_M733", "Stock_M733"),
+        "replaces": {
+            "M4_Lower": "M733_Lower", "M4_Upper": "M733_Upper", "M4_Rail": None,
+            "M4_Trigger": "M16A2_Trigger", "M4_CarryHandle": "M733_RearSight",
+            "M4_CarryHandleKnobs": None,
+            "M4_Barrel": "M733_Barrel", "M4_FlashHider": "M733_FlashHider",
+            "M4_BarrelNut": "M16A2_BarrelNut", "M4_HandguardCap": "M733_HandguardCap",
+            "M4_HandguardTop": "M733_HandguardTop",
+            "M4_HandguardBottom": "M733_HandguardBottom",
+            "M4_PortCover": "M733_PortCover", "M4_ChargingHandle": "M16A2_ChargingHandle",
+            "M4_ReceiverExtension": "M733_Tube", "M16A2_Upper": None, "M16A2_Lower": None,
+            "M16A2_RearSight": None, "M16A2_PortCover": None, "M16A2_HandguardCap": None,
+        },
+        "muzzle_shift": 0.0762,
+        # no rail on top, and the clamp's band is cut to the M4A1's fatter handguard
+        "without": ("Sight_CarryHandle", "Sight_M68", "Torch_Clamp"),
+    },
 }
 DEFAULT = "M4A1"
 COLLECTIONS = tuple(dict.fromkeys(c for v in VARIANTS.values() for c in v["collections"]))

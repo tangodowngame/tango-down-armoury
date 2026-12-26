@@ -164,7 +164,7 @@ def _split_at(bm, edges, points):
                 break
 
 
-def _forging(bm):
+def _forging(bm, handle=_handle):
     """The shared receiver's body below, the handle above, welded where the neck is plain."""
     rail = bpy.data.objects["M4_Rail"]
     before = set(bm.verts)
@@ -180,7 +180,7 @@ def _forging(bm):
     _above(bm, False)
     rim = {v for e in _rim(bm) for v in e.verts}
     half = max(v.co.x for v in rim)
-    top = _handle(half)
+    top = handle(half)
     _above(top, True)
     me = bpy.data.meshes.new("_handle")
     top.to_mesh(me)
