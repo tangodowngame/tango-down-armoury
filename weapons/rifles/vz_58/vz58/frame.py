@@ -34,8 +34,9 @@ LEAF, FRONT_POST = P(1212, 27), P(1949, 46)
 MAG_AT = (0.0, *P(909.4, 173))
 CARRIER_TRAVEL = mm(96)
 
-# the V's hinge: a point on its axis, and how far the axis' head leans to the rear
-HINGE = (-mm(17.6), *P(542.5, 131))
+# the V's hinge: a point on its axis, and how far the axis' head leans to the rear. It stands 2 to 3 mm
+# further back than in the side picture, to make the published folded length
+HINGE = (-mm(17.6), *P(529.0, 131))
 HINGE_LEAN = 0.0706
 
 FIXED, FOLDING = "Stock_Fixed", "Stock_Folding"

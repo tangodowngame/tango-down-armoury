@@ -1,7 +1,7 @@
 """The V's stock: a grooved steel arm with a pressed shoulder piece, folding to the right on a leaning pin.
 
 It is read off a side picture of a V, whose scale and place on the rifle come from the takedown pin
-and the length; the arm is 15 mm longer than in that picture, so that both stocks make the published
+and the length. The arm is 9 mm longer than in that picture, so that both stocks make the published
 length."""
 import math
 
@@ -12,6 +12,7 @@ from . import frame, shading
 from .frame import HINGE, HINGE_LEAN, P, Y, made, mm
 
 SCALE, PIN_AT, LONGER = 1.1316, (498, 112), 36.0
+BACK_BY = 13.5  # how much of that is the hinge standing further back, in columns
 
 ARM = [(38, 197.6, 3), (100, 188.8, 0), (430, 137.4, 0), (447, 137.8, 1), (447, 158.6, 1), (430, 161.4, 0), (100, 212.6, 0), (38, 221.6, 1)]
 GROOVE = [(52, 202.4, 1.2), (420, 145.2, 1.2), (420, 155.0, 1.2), (52, 212.0, 1.2)]
@@ -26,11 +27,11 @@ WEB_HALF = mm(2.1)
 
 EAR_TOP, EAR_FOOT = (124.6, 108.0), (191.4, 167.6)  # rows
 KNUCKLE = (163.8, 128.2)
-KNUCKLE_R, EYE_R = mm(7.0), mm(7.8)
+KNUCKLE_R, EYE_R = mm(7.8), mm(9.0)
 
 
 def _at(c, r, stretch=True):
-    longer = LONGER * min(1.0, max(0.0, (430 - c) / 370)) if stretch else 0.0
+    longer = BACK_BY + (LONGER - BACK_BY) * min(1.0, max(0.0, (430 - c) / 370)) if stretch else 0.0
     return P(587 + (c - PIN_AT[0]) * SCALE - longer, 82 + (r - PIN_AT[1]) * SCALE)
 
 
@@ -66,9 +67,9 @@ def _round(bm, r, row0, row1, segs=24, edge=mm(0.6)):
 def _bracket(bm):
     """The plate on the receiver's back and the two ears that hold the pin."""
     x0 = HINGE[0]
-    front, back = Y(573) - HINGE[1], Y(562.6) - HINGE[1]
+    front, back = Y(580.4) - HINGE[1], Y(562) - HINGE[1]
     plate = mesh.fillet([(-mm(15.8) - x0, front), (mm(15.8) - x0, front), (mm(15.8) - x0, back, mm(1.5)), (-mm(15.8) - x0, back, mm(1.5))], 0.0, segs=3)
-    _upright(bm, plate, 189.0, 105.6)
+    _upright(bm, plate, 189.0, 103.7)
     out = [(EYE_R * math.cos(math.radians(a)), EYE_R * math.sin(math.radians(a))) for a in range(78, 271, 16)]
     ear = [(mm(17.0), back - mm(1.4)), (mm(17.0), back + mm(1.6)), (mm(9.0), EYE_R * 0.98)] + out + [(EYE_R * 0.2, back - mm(1.4))]
     for row0, row1 in (EAR_TOP, EAR_FOOT):

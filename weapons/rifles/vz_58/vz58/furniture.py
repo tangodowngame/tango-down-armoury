@@ -152,12 +152,12 @@ def _sling_bar(bm):
 
 
 def build():
-    wood, steel = shading.WOOD, shading.STEEL
-    crease(made("Grip", _grip, shading.GRIP, 0.1, angle=179, segments=1), 50)
+    wood, fine, steel = shading.WOOD, shading.WOOD_FINE, shading.STEEL
+    crease(made("Grip", _grip, fine, 0.1, angle=179, segments=1), 50)
     made("GripPlate", lambda bm: mesh.slab(bm, pts(GRIP_PLATE), -mm(12.4), mm(12.4), mm(1.0), steps=1), steel, 0.25, segments=1)
-    made("HandguardLower", lambda bm: ak.guard(bm, _wood(LOWER)), wood, 0.1, angle=179, sharp=46, segments=1, cut=_lower_cuts)
+    made("HandguardLower", lambda bm: ak.guard(bm, _wood(LOWER)), fine, 0.1, angle=179, sharp=46, segments=1, cut=_lower_cuts)
     crease(made("LowerCap", lambda bm: ak.guard(bm, _wood(LOWER_CAP)), steel, 0.1, angle=179, segments=1), 40)
-    made("HandguardUpper", lambda bm: ak.guard(bm, _wood(UPPER)), wood, 0.1, angle=179, sharp=46, segments=1, cut=_upper_cuts)
+    made("HandguardUpper", lambda bm: ak.guard(bm, _wood(UPPER)), fine, 0.1, angle=179, sharp=46, segments=1, cut=_upper_cuts)
     crease(made("UpperCaps", _caps, steel, 0.1, angle=179, segments=1), 40)
     crease(made("GuardLiner", _liner, shading.BARREL, 0.1, angle=179, segments=1), 40)
     fixed = made.into(frame.FIXED)

@@ -12,9 +12,9 @@ FINISHES = {
     "Barrel": dict(surfaces.BLUED, base=(0.0185, 0.0188, 0.0198), rough=(0.44, 0.57), metal=0.15, wear=0.65),
     "Carrier": dict(surfaces.BLUED, base=(0.025, 0.0253, 0.0262), rough=(0.36, 0.50), metal=0.45, wear=0.85, wear_col=(0.28, 0.275, 0.265)),
     "Wood": chips.SPEC,
-    "Grip": dict(chips.SPEC, base=(0.066, 0.0225, 0.0110)),
+    "WoodFine": chips.SPEC,
 }
-STEEL, BARREL, CARRIER, WOOD, GRIP = (PREFIX + "_" + n for n in FINISHES)
+STEEL, BARREL, CARRIER, WOOD, WOOD_FINE = (PREFIX + "_" + n for n in FINISHES)
 
 ENGRAVING = Engraving(markings.decal, mm(12.4), -1.0)
 RUB = {"Receiver": 0.9, "ReceiverPins": 1.0, "TakedownPin": 1.0, "TopCover": 1.0, "BoltCarrier": 0.7, "ChargingHandle": 1.0, "Selector": 1.0,
@@ -34,8 +34,8 @@ def _plain(g, co, m, col, rough, wear):
     return (*surfaces.worn(g, co, m, wear, col, rough, bare=0.6, keen=1.0), None)
 
 
-EXTRAS = {"Steel": _steel, "Barrel": _plain, "Wood": chips.paint, "Grip": chips.paint}
-HEIGHTS = {"Steel": ENGRAVING.height, "Wood": chips.height, "Grip": chips.height}
+EXTRAS = {"Steel": _steel, "Barrel": _plain, "Wood": chips.paint, "WoodFine": chips.fine}
+HEIGHTS = {"Steel": ENGRAVING.height, "Wood": chips.height, "WoodFine": chips.height}
 
 
 def sources():
