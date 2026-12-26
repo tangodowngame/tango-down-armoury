@@ -62,6 +62,7 @@ weapons/
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
                        cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
                        tokarev_tt33 (TT-33 as made after 1947)
+                       fn_five_seven (first model of the late 1990s)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
   rifles/              m16_family (M4A1, M16A4, M16A2), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
@@ -329,6 +330,12 @@ sights, extractor and bushing follow), turn `TT33_Hammer` -78 degrees and `TT33_
 about X, and move `TT33_Barrel` 3.5 mm back and 1.55 mm up and turn it -2 degrees about X. With the
 slide shut the hammer cocks at -55 degrees. `TT33_Trigger` slides 3.5 mm straight back. The magazine
 leaves along the handle: 24.4 mm back for every 120 mm down.
+
+The FN Five-seveN is posed in the same way. To lock its slide open, move `FN57_Slide` 52 mm back (its
+breech, sights and grip pads follow) and turn `FN57_SlideStop` 3 degrees about X. The barrel stays where
+it is and the hammer is hidden inside, so it is not built. `FN57_Trigger` turns 9 degrees about X. To
+release the magazine, press `FN57_MagazineCatch` 1.5 mm towards the right side. The magazine leaves
+along the handle: 33.3 mm back for every 120 mm down.
 
 ## Equipment
 
