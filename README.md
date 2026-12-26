@@ -61,6 +61,7 @@ weapons/
                        the TEC-9's 32-round 9 mm magazine (tec9_32)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
+                       the Barrett M82's 10-round steel magazine (m82_10) and its .50 BMG round (round50)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -90,6 +91,7 @@ weapons/
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
                        vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
+                       barrett_m82 (Barrett M82A1, 29 in barrel; its folding iron sights with the scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
                        sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
                        saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
@@ -190,6 +192,7 @@ takes one has it in an option collection, hidden on the master:
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
+| Fixed 10x scope | Barrett M82A1 (in rings on its raised rail and shown on the master; the iron sights lie folded beneath it) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
 | M203 grenade launcher | M4A1 (9 in barrel), M16A2 and M16A4 (12 in barrel); not the Model 733, whose barrel is too short for its clamp | `Launcher_M203` with `Launcher_M203_M4` or `Launcher_M203_M16` |
 | MAC-10 suppressor | MAC-10 (made for this gun; it screws over the barrel's coarse thread) | `Suppressor` |
@@ -308,6 +311,13 @@ and has no iron sights. To work the bolt, turn `M24_Bolt` 80 degrees about Y, th
 parent, 108 mm to the rear. To open the magazine, turn `M24_Floorplate` -90 degrees about X; its spring goes
 with it. The butt pad stands nearly closed: to lengthen the stock, slide `M24_ButtPad` up to 57 mm along
 (0, 0.9935, -0.1140), and its rods follow.
+
+The Barrett M82A1 wears its fixed 10x scope by default; hide `Scope_10x` for the rifle with its iron sights. To
+stand those up, turn `M82_RearSight` -90 degrees and `M82_FrontSight` 90 degrees about X; with the scope on, leave
+the rear one down. In recoil `M82_Barrel` slides 25 mm to the rear with its muzzle brake, and `M82_BoltCarrier`
+goes with it, then runs on to 175 mm; the charging handle is its child. To lift the carrying handle, turn
+`M82_CarryHandle` -160 degrees about Y. `M82_Trigger` turns -8 degrees about X and `M82_Safety` 90 degrees to safe.
+The magazine leaves downwards along (0, -0.0332, -0.9994). There is no bipod, and its place is plain.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn
