@@ -63,6 +63,7 @@ weapons/
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
                        the Barrett M82's 10-round steel magazine (m82_10) and its .50 BMG round (round50)
+                       the Walther WA 2000's six-round 7.62 mm steel magazine (wa2000_6)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -94,6 +95,7 @@ weapons/
                        m24 (M24 SWS; the plain rifle with its scope hidden)
                        vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
                        barrett_m82 (Barrett M82A1, 29 in barrel; its folding iron sights with the scope hidden)
+                       walther_wa2000 (Walther WA 2000, first series; it has no iron sights)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
                        sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
                        saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
@@ -193,6 +195,7 @@ takes one has it in an option collection, hidden on the master:
 | PSO-1 scope | VSS Vintorez (clamped to its side rail and shown on the master; the iron sights stay beneath it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
+| 3-9x hunting scope | Walther WA 2000 (on two risers clamped to its rail and shown on the master) | `Scope_3x9` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
 | Fixed 10x scope | Barrett M82A1 (in rings on its raised rail and shown on the master; the iron sights lie folded beneath it) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
@@ -320,6 +323,12 @@ the rear one down. In recoil `M82_Barrel` slides 25 mm to the rear with its muzz
 goes with it, then runs on to 175 mm; the charging handle is its child. To lift the carrying handle, turn
 `M82_CarryHandle` -160 degrees about Y. `M82_Trigger` turns -8 degrees about X and `M82_Safety` 90 degrees to safe.
 The magazine leaves downwards along (0, -0.0332, -0.9994). There is no bipod, and its place is plain.
+
+The Walther WA 2000 has no iron sights, so it wears the 3-9x hunting scope by default; hide `Scope_3x9` for the bare
+rail. `WA2000_Bolt` and `WA2000_CockingHandle` slide 77 mm to the rear together. `WA2000_Safety` stands at safe and
+slides 5.5 mm forward to fire. `WA2000_Trigger` turns 8 degrees about X. `WA2000_ButtPlate` draws back up to 20 mm
+with its rods and pad, and `WA2000_ButtPad` slides down up to 25 mm on it. The magazine drops straight down;
+`WA2000_MagCatch` turns 8 degrees about X. There is no bipod, and the top rail runs through plain.
 
 The M249 is belt-fed. Its box is a shared magazine whose belt is an object of its own in
 `Belt_M249`, so the box can stay while the belt is hidden. To open the feed cover, turn

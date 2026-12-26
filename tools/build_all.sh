@@ -68,6 +68,7 @@ m21|weapons/marksman/m21|--bake --out MASTERS/m21_sws_master.blend|m21_sws_maste
 m24|weapons/marksman/m24|--bake --out MASTERS/m24_sws_master.blend|m24_sws_master.blend|weapon
 vss_vintorez|weapons/marksman/vss_vintorez|--bake --out MASTERS/vss_vintorez_master.blend|vss_vintorez_master.blend|weapon
 barrett_m82|weapons/marksman/barrett_m82|--bake --out MASTERS/barrett_m82_master.blend|barrett_m82_master.blend|weapon
+walther_wa2000|weapons/marksman/walther_wa2000|--bake --out MASTERS/walther_wa2000_master.blend|walther_wa2000_master.blend|weapon
 remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_master.blend|remington_870_master.blend|weapon
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
 benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon
