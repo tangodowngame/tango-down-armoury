@@ -34,7 +34,7 @@ def build():
 
 
 def texture():
-    boosts = {frame.PREFIX + "_Upper": (markings.on_line, 1.6)}
+    boosts = {frame.PREFIX + "_Upper": (markings.on_line, 1.6), frame.PREFIX + "_Selector": (markings.on_dial, 2.0)}
     return kit.texture(texsets.TEXSETS, boosts, True, None, shading.names() + magazine_shading.names(), markings.names())
 
 

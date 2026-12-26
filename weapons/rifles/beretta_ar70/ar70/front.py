@@ -36,7 +36,7 @@ def _barrel(bm):
 def _sleeve(bm):
     """The collars that a rifle grenade slides over."""
     _lathe(bm, [(112.4, 7.0), (112.4, 7.6), (114.6, 8.6), (116.0, 10.2), (118.4, 10.6), (122.0, 10.5), (124.4, 9.2), (126, 8.9), (141.4, 8.9),
-                (142.4, 9.6), (147.6, 9.9), (148.6, 9.0), (148.6, 7.0)], 28)
+                (142.4, 9.6), (147.6, 9.9), (148.6, 9.0), (148.6, 7.0)], 24)
 
 
 def _hider(bm):
@@ -108,7 +108,7 @@ def _post(bm):
 
 def _valve(bm):
     """The gas valve's round nose, slotted through so that a cartridge's rim can turn it."""
-    _lathe(bm, [(117.4, 0), (117.4, 5.6), (118.0, 7.2), (119.8, 8.7), (122.4, 9.3), (147.8, 9.3), (147.8, 0)], 28, GAS_Z, closed=False)
+    _lathe(bm, [(117.4, 0), (117.4, 5.6), (118.0, 7.2), (119.8, 8.7), (122.4, 9.3), (147.8, 9.3), (147.8, 0)], 24, GAS_Z, closed=False)
 
 
 def _valve_cuts(bm):

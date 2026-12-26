@@ -13,8 +13,8 @@ NECK = [((661, 133), (732, 133), 15.4), ((662.4, 143), (727, 141.4), 15.2), ((66
 BLADE_TOP, BLADE_FOOT = ((683.6, 175.4), (727.4, 171.0)), ((711.2, 226.4), (760.6, 208.4))
 FOOT = [((712.8, 229.4), (763.2, 210.6), 16.2), ((712.8, 230.6), (767.6, 211.4), 18.4), ((714.6, 235.6), (769.0, 214.4), 18.8), ((717.4, 237.6), (767.4, 217.8), 18.0)]
 GROOVES, GROOVE_FROM, GROOVE_TO = 9, 0.0, 0.90
-GROOVE = mm(1.7)
-RING = 26
+GROOVE = mm(1.9)
+RING = 24
 
 
 def _ring(front, back, half, dent=0.0):
@@ -27,7 +27,7 @@ def _ring(front, back, half, dent=0.0):
         w = mm(half) * (0.95 + 0.10 * u)
         x = math.copysign(abs(s) ** (2 / 2.7), s) * w
         # the grooves run out before the front and back straps
-        x -= math.copysign(dent * smooth((u - 0.10) / 0.16) * smooth((0.94 - u) / 0.12), s) if abs(s) > 1e-6 else 0.0
+        x -= math.copysign(dent * smooth((u - 0.10) / 0.10) * smooth((0.95 - u) / 0.08), s) if abs(s) > 1e-6 else 0.0
         out.append((x, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u))
     return out
 

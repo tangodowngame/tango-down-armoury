@@ -76,7 +76,7 @@ def _panel(bm):
     out = Vector((-along.y, along.x)) if along.y > 0 else Vector((along.y, -along.x))
     mid, half, r = (a + b) / 2, mm(1.9), mm(1.9)
     y0, y1 = Y(615), Y(661)
-    line = mesh.fillet([(y0, -half, 0.2 * r), (y1, -half, r), (y1, half, r), (y0, half, 0.2 * r)], 0.0, 4)
+    line = mesh.fillet([(y0, -half, 0.45 * r), (y1, -half, r), (y1, half, r), (y0, half, 0.45 * r)], 0.0, 4)
     rings = []
     for lift, inset in ((-mm(0.8), 0.0), (mm(1.0), 0.0), (mm(1.4), mm(0.5))):
         ring = []
@@ -84,7 +84,12 @@ def _panel(bm):
             q = mid + along * t + out * lift
             ring.append((q.x, y, q.y))
         rings.append(ring)
-    mesh.loft(bm, rings)
+    top = mesh.loft(bm, rings)[-1]
+    # the top in strips across, as one long face bakes with specks along its triangles
+    bm.faces.remove(next(f for f in top[0].link_faces if len(f.verts) == len(top)))
+    n = len(top)
+    for i in range(n // 2 - 1):
+        bm.faces.new((top[i], top[i + 1], top[n - 2 - i], top[n - 1 - i]))
 
 
 def _rear(bm):

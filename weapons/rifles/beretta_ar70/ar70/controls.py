@@ -8,7 +8,7 @@ from weapon_kit.shapes import crease, side_slab
 from . import frame, shading
 from .frame import LOWER, P, made, mm, pts
 
-TRIGGER = pts((646.5, 134), (657.5, 134), (658.6, 146, 5), (658.6, 152, 6), (655.4, 162, 8), (652.2, 168.2, 0.8), (649.8, 168.2, 0.8),
+TRIGGER = pts((646.5, 134), (657.5, 134), (658.6, 146, 5), (658.6, 152, 6), (655.4, 162, 8), (652.4, 168.2, 1.1), (649.6, 168.2, 1.1),
               (652.4, 160.5, 8), (652, 152, 14), (647.6, 142, 6))
 TRIGGER_PIN = (654.6, 137.5)
 GUARD = pts((603, 170.6), (668, 170.8, 40), (686, 175.6))
@@ -21,7 +21,7 @@ CATCH_PIN = (604.2, 112.8)
 
 
 def _trigger(bm):
-    mesh.slab(bm, TRIGGER, -mm(3.5), mm(3.5), mm(1.5), steps=2, segs=4)
+    mesh.slab(bm, TRIGGER, -mm(3.5), mm(3.5), mm(0.9), steps=2, segs=4)
 
 
 def _guard(bm):

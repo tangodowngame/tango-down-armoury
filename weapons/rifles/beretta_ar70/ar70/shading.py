@@ -24,11 +24,11 @@ MARKS = Engraving(markings.receiver, mm(21.4), -1.0)
 RED, WHITE = (0.36, 0.030, 0.020), (0.56, 0.55, 0.52)
 SETTINGS = [Engraving(lambda side, c=name: markings.settings(side, c), mm(25.2), -1.0, white=fill) for name, fill in (("red", RED), ("white", WHITE))]
 
-RUB = {"Upper": 0.7, "RearBlock": 0.7, "SlotCover": 0.8, "SlotPanel": 0.8, "Lower": 0.75, "Rivets": 0.8, "Pins": 0.8, "BoltCarrier": 0.6, "CockingHandle": 1.0,
-       "Trigger": 1.0, "TriggerGuard": 0.8, "Selector": 1.0, "CatchSeat": 0.7, "MagRelease": 1.0, "BoltCatch": 0.9, "CarryHandle": 0.9, "HandleMount": 0.5,
-       "RearSight": 0.8, "SightLeaf": 0.5, "SightKnobs": 0.9, "Barrel": 0.3, "GrenadeSleeve": 0.9, "FlashHider": 0.9, "GasTube": 0.4, "GasBlock": 0.8,
+RUB = {"Upper": 0.45, "RearBlock": 0.5, "SlotCover": 0.5, "SlotPanel": 0.5, "Lower": 0.5, "Rivets": 0.8, "Pins": 0.8, "BoltCarrier": 0.6, "CockingHandle": 1.0,
+       "Trigger": 1.0, "TriggerGuard": 0.6, "Selector": 1.0, "CatchSeat": 0.7, "MagRelease": 1.0, "BoltCatch": 0.9, "CarryHandle": 0.35, "HandleMount": 0.5,
+       "RearSight": 0.5, "SightLeaf": 0.5, "SightKnobs": 0.9, "Barrel": 0.3, "GrenadeSleeve": 0.9, "FlashHider": 0.9, "GasTube": 0.4, "GasBlock": 0.8,
        "FrontSight": 0.9, "SightPost": 0.4, "GasValve": 0.9, "TubeCollar": 0.8, "Handguard": 0.6, "GuardScrews": 0.6, "Grip": 0.7, "Stock": 0.6, "SlingBar": 0.8,
-       "ButtPad": 0.6, "SkeletonStock": 0.7, "HingeBlock": 0.7, "HingePin": 0.8, "StockLatch": 0.9}
+       "ButtPad": 0.6, "SkeletonStock": 0.7, "HingeBlock": 0.45, "HingePin": 0.8, "StockLatch": 0.9}
 MARKED = ("Upper", "Lower", "Selector")
 
 
