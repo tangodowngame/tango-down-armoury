@@ -90,6 +90,8 @@ FINISHES["M14Steel"] = dict(kit.FINISHES["MagSteel"], base=(0.041, 0.0412, 0.041
 FINISHES["VZ58Alloy"] = dict(kit.FINISHES["MagSteel"], base=(0.019, 0.0200, 0.0225), rough=(0.32, 0.45), wear_col=(0.12, 0.12, 0.125))
 FINISHES["RPKEnamel"] = dict(FINISHES["AKEnamel"], base=(0.0180, 0.0183, 0.0195), rough=(0.40, 0.54), wear=0.55)
 FINISHES["DrumEnamel"] = dict(FINISHES["RPKEnamel"])
+FINISHES["VssPlastic"] = dict(base=(0.0185, 0.0132, 0.0113), rough=(0.42, 0.56), metal=0.0,
+                              wear_col=(0.056, 0.043, 0.037), wear_rough=0.44, wear=0.55, grime=0.6, peel=0.15, micro="fine")
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -233,6 +235,7 @@ PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "P
 PROPERTIES["GALILMAG_Mag35"] = {"rub": 0.7}
 PROPERTIES["M14MAG_Mag20"] = {"rub": 0.7}
 PROPERTIES["VZ58MAG_Mag30"] = {"rub": 0.35}
+PROPERTIES["VSSMAG20_Mag20"] = {"rub": 0.7}
 PROPERTIES.update({"AK762RPK_Mag40": {"rub": 0.45}, "AK762DRUM_Mag75": {"rub": 0.35}})
 
 

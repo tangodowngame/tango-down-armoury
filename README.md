@@ -42,6 +42,7 @@ lib/
                        shapes the shotguns and the newer pistols share, belt_fed/ the linked
                        belt and the feed tray of a belt-fed gun)
   weapon_kit/ak/       AK shapes (sights, gas system, cover, controls, wood) with their sizes as arguments
+  weapon_kit/val/      what the AS Val and VSS Vintorez share: receiver, controls, handguard, suppressor and sights
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
 weapons/
@@ -51,6 +52,7 @@ weapons/
                        the M14's 20-round steel magazine (m14_20)
                        the vz. 58's 30-round light alloy magazine (vz58_30)
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
+                       the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -64,6 +66,7 @@ weapons/
                        vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
                        l85a1 (L85A1 as first issued; the SUSAT sight as an option)
                        zastava_m70 (M70AB2 with its underfolding stock and grenade sight)
+                       as_val (AS Val with its fixed suppressor; the PSO-1 scope as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
@@ -155,6 +158,7 @@ takes one has it in an option collection, hidden on the master:
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
+| PSO-1 scope | AS Val (clamped to its side rail; the iron sights stay, and the stock does not fold past it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
@@ -196,6 +200,13 @@ instead. To fold that, turn `VZ58_FoldingStock` 180 degrees about the hinge pin,
 the rear: the axis is (0, 0.0706, 0.9975). To work the bolt, move `VZ58_BoltCarrier` 96 mm to the rear.
 The selector is set to automatic, as in the picture it was built from; turn `VZ58_Selector` 90 degrees
 about X for safe. To take the magazine out, first turn `VZ58_MagCatch` -14 degrees about X.
+
+The AS Val's suppressor is part of the gun. `--options Scope_PSO1` shows it with the PSO-1. To fold the
+stock to the left, turn `ASVAL_Stock` -180 degrees about Z, and turn `ASVAL_SlingLoop` -80 degrees about
+X so that the loop hangs. With the scope on, leave the stock out: they meet. To work the bolt, turn
+`ASVAL_Safety` 14 degrees about X, so that it uncovers the handle's slot, then move `ASVAL_BoltCarrier`
+85 mm to the rear. To take the magazine out, turn `ASVAL_MagCatch` 8 degrees about X, then draw the
+magazine down along its own line, 11 degrees forward of straight down.
 
 The L85A1 has its carry handle and front sight; `--options Sight_SUSAT` shows it with the SUSAT in place
 of both. To work the bolt, turn `L85A1_DustCover` -150 degrees about Y, so that it hangs clear of the
