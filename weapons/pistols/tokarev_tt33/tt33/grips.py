@@ -24,7 +24,7 @@ CUT = ((1740, 1264.6, 1.0, 1.5), (1753, 1259, 1.4, 2.0), (1758, 1246, 2.0, 2.6),
 
 RIBS, PITCH, DEEP = 15, 25.2, 0.72  # how many grooves, columns from one to the next, depth in mm
 GROOVE_HALF = 0.85  # half its width in mm
-GROOVE_ROWS = (370, 1206, 1234)  # their top, and where their floor and their edges end
+GROOVE_ROWS = (370, 1230)
 FIELD_DEEP = 0.5
 
 
@@ -84,14 +84,13 @@ def _grooves(bm):
                     col = MIDDLE[0] + v + LEAN * (row - MIDDLE[1])
                     out.append((side * mm(crown(col, row) + x), *P(col, row)))
                 return out
-            top, low, end = GROOVE_ROWS
-            foot = ring((end, end, low))
+            top, foot = (ring([row] * 3) for row in GROOVE_ROWS)
             medal = [_medal_rows(v) for v, _ in section]
             if all(medal):
-                mesh.loft(bm, [ring([top] * 3), ring([m[0] for m in medal])])
+                mesh.loft(bm, [top, ring([m[0] for m in medal])])
                 mesh.loft(bm, [ring([m[1] for m in medal]), foot])
             else:
-                mesh.loft(bm, [ring([top] * 3), foot])
+                mesh.loft(bm, [top, foot])
 
 
 def star_field(k):

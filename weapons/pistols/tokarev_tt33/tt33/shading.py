@@ -27,23 +27,41 @@ FINISHES = {
 }
 SLIDE, FRAME, BARREL, STEEL, HAMMER, PINS, STUDS, GRIP, MAGAZINE, BRASS, COPPER = (PREFIX + "_" + n for n in FINISHES)
 
+EDGE, WEAR = mm(0.55), 0.7  # how far wear reaches in from an edge, and how strong it is
 ENGRAVING = engraving.Engraving(markings.decal, mm(10.6), -1.0)
 
 
-def _worn(g, co, m, wear):
-    """The blue goes first at the muzzle end, where a holster rubs, and round the trigger guard."""
+def _worn(g, co, m, reach=EDGE):
+    """Thin, even wear along the edges, a little heavier at the muzzle end, where a holster rubs, and
+    round the trigger guard. The kit's own mask is four times as wide and comes and goes in stretches
+    of 20 to 30 mm, which left pale smudges on sides as flat and close to one another as these."""
     w = marks.world(g, co)
-    nose = g.math("SUBTRACT", 1.0, g.ramp(w["Y"], Y(60), Y(620)))
-    guard = g.math("MULTIPLY", kit.band(g, w["Y"], Y(850), Y(1290), mm(3)), g.math("MULTIPLY", kit.band(g, w["Z"], Z(720), Z(640), mm(3)), 0.6))
-    zone = g.math("MAXIMUM", g.math("ADD", 0.28, g.math("MULTIPLY", nose, 0.4)), guard)
-    # the nose's walls are thin beside the barrel's passage, whose edges would show as wear outside
-    thin = g.math("MULTIPLY", kit.band(g, w["Y"], Y(285), Y(530), mm(5)), kit.band(g, w["Z"], Z(420), Z(206), mm(0.3)))
-    thin = g.math("MULTIPLY", thin, kit.band(g, w["X"], -mm(10.0), mm(10.0), mm(0.2)))
-    return g.math("MULTIPLY", kit.zone_wear(g, co, m, wear, zone, 0.7), g.math("SUBTRACT", 1.0, thin))
+    geo = g.node("ShaderNodeNewGeometry")
+    bevel = g.node("ShaderNodeBevel", {"Radius": reach}, samples=16).outputs["Normal"]
+    dot = g.node("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    g.put(dot.inputs[0], bevel)
+    g.put(dot.inputs[1], geo.outputs["Normal"])
+    edge = g.math("MULTIPLY", g.ramp(g.math("SUBTRACT", 1.0, dot.outputs["Value"]), 0.004, 0.09), g.ramp(m["ao"], 0.86, 0.98))
+    nose = g.math("SUBTRACT", 1.0, g.ramp(w["Y"], Y(40), Y(900)))
+    guard = g.math("MULTIPLY", kit.band(g, w["Y"], Y(900), Y(1240), mm(12)), kit.band(g, w["Z"], Z(720), Z(640), mm(8)))
+    most = g.math("ADD", 0.62, g.math("MULTIPLY", g.math("MAXIMUM", nose, guard), 0.3))
+    chips = g.math("MULTIPLY", g.noise(co, 900.0, detail=4.0, rough=0.6), 0.5)
+    most = g.math("MULTIPLY", most, g.math("ADD", 0.65, g.math("MULTIPLY", g.noise(co, 60.0, detail=2.0), 0.7)))
+    return g.math("MULTIPLY", g.math("MULTIPLY", edge, most), g.math("SUBTRACT", 1.1, chips), clamp=True)
+
+
+def _even(g, co, m, col, rough, wear, reach=EDGE):
+    worn = m["rub"] = _worn(g, co, m, reach)
+    return col, rough, g.math("MULTIPLY", worn, WEAR), None
+
+
+def _small(g, co, m, col, rough, wear):
+    """The small parts' edges are rounder, so wear has to look further for them."""
+    return _even(g, co, m, col, rough, wear, 2 * EDGE)
 
 
 def _steel(g, co, m, col, rough, wear):
-    return ENGRAVING.paint(g, co, m, col, rough, _worn(g, co, m, wear))
+    return ENGRAVING.paint(g, co, m, *_even(g, co, m, col, rough, wear)[:3])
 
 
 def _panel(g, co, channel):
@@ -71,11 +89,9 @@ def _grip_height(g, co):
     return g.math("SUBTRACT", grain, g.math("MULTIPLY", _panel(g, co, "Red"), 1.4))
 
 
-EXTRAS = {"Slide": _steel, "Frame": _steel, "GripPlastic": _grip}
+EXTRAS = {"Slide": _steel, "Frame": _steel, "GripPlastic": _grip, **{n: _small for n in ("Barrel", "Controls", "Action", "Pins", "MagSteel")}}
 HEIGHTS = {"Slide": ENGRAVING.height, "Frame": ENGRAVING.height, "GripPlastic": _grip_height}
-RUB = {"Slide": 0.7, "RearSight": 0.6, "Extractor": 0.7, "SlidePins": 0.7, "Bushing": 0.8, "SpringGuide": 0.7, "Barrel": 0.6, "Frame": 0.6, "Hammer": 0.9,
-       "Trigger": 0.9, "SlideStop": 0.9, "StopClip": 0.7, "Pins": 0.8, "MagazineCatch": 0.9, "LanyardLoop": 0.9, "GripLeft": 0.4, "GripRight": 0.4,
-       "GripStuds": 0.8, "Magazine": 0.7, "Floorplate": 0.9, "MagazineRing": 0.8}
+RUB = {"GripLeft": 0.4, "GripRight": 0.4, "GripStuds": 0.8}  # the steel has its own wear
 
 
 def sources():
