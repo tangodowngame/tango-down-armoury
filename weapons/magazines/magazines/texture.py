@@ -44,6 +44,7 @@ SETS["HK21Box100"] = ("_Box100", "_Belt", "_LooseBelt")
 SETS["TEC9Mag32"] = ("_Mag32", "_Fittings", "_Rounds")
 SETS["M82Mag10"] = ("_Mag10", "_Rounds")
 SETS["TMPMag30"] = ("_Mag30", "_Rounds")
+SETS["WA2000Mag6"] = ("_Mag6", "_Rounds")
 
 BAKE = "blender -b --factory-startup --python weapons/magazines/build.py -- %s"
 
