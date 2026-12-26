@@ -63,6 +63,7 @@ weapons/
                        cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
                        tokarev_tt33 (TT-33 as made after 1947)
                        fn_five_seven (first model of the late 1990s)
+                       desert_eagle (IMI Mark XIX in .50 AE, six inch barrel)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
   rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
@@ -350,6 +351,13 @@ breech, sights and grip pads follow) and turn `FN57_SlideStop` 3 degrees about X
 it is and the hammer is hidden inside, so it is not built. `FN57_Trigger` turns 9 degrees about X. To
 release the magazine, press `FN57_MagazineCatch` 1.5 mm towards the right side. The magazine leaves
 along the handle: 33.3 mm back for every 120 mm down.
+
+The IMI Desert Eagle is posed in the same way. To lock its slide open, move `DEagle_Slide` 75 mm back
+(its bolt, rear sight, safety and gas piston follow), turn `DEagle_Hammer` -62 degrees and
+`DEagle_SlideStop` 2.2 degrees about X. The barrel stays where it is. The gun has no ejection port: the
+bolt's head and the chamber show only in the gap that opens as the slide goes back. With the slide shut
+the hammer cocks at -50 degrees, `DEagle_Trigger` turns 8 degrees and `DEagle_Safety` 10 degrees to safe,
+both levers together. The magazine leaves along the handle: 19.4 mm back for every 120 mm down.
 
 ## Equipment
 
