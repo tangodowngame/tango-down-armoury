@@ -1,10 +1,9 @@
 """The plastic 9x39 magazine of the AS Val and the VSS Vintorez, with ribs like two combs pushed
 together on each side.
 
-`MAG20` is the Val's. A magazine of another length is a `Magazine` with other arguments, a line in
-`texture.SETS`, a finish's `rub` in `shading.PROPERTIES`, and a set of its own to bake. The VSS's
-ten-round one, read off the same picture: rounds=10, foot=61.5, radius=3000, front_ribs=(8.6, 3),
-rear_ribs=(7.0, 3).
+`MAG20` is the Val's and `MAG10` the VSS's, in blacker plastic. A magazine of another length is a
+`Magazine` with other arguments, a line in `texture.SETS`, a finish's `rub` in `shading.PROPERTIES`,
+and a set of its own to bake.
 
 Origin: the back edge where it leaves the well; the front looks along -Y.
 """
@@ -38,11 +37,13 @@ class Magazine:
     """`foot` is its length below the well and `radius` its back edge's bend, in mm; `tilt` is in
     degrees from upright. `front_ribs` and `rear_ribs` are (the first one's place, how many)."""
 
-    def __init__(self, set_name, collection, prefix, rounds, foot, front_ribs, rear_ribs, tilt=11.0, radius=780.0):
+    def __init__(self, set_name, collection, prefix, rounds, foot, front_ribs, rear_ribs, tilt=11.0, radius=780.0,
+                 plastic="VssPlastic"):
         self.set_name, self.collection, self.prefix = set_name, collection, prefix
         self.rounds, self.foot = rounds, foot
         self.front_ribs, self.rear_ribs = front_ribs, rear_ribs
         self.tilt, self.radius = math.radians(tilt), radius
+        self.plastic = plastic
 
     def at(self, s, d):
         """(y, z) of the point s mm down the back edge from the well and d mm ahead of it."""
@@ -135,13 +136,15 @@ class Magazine:
             self._rounds(bm)
             bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=20)
         name = "%s_Mag%d" % (self.prefix, self.rounds)
-        body = part(name, collection, self._body, mat("VssPlastic"))
+        body = part(name, collection, self._body, mat(self.plastic))
         finish(body, mm(0.2), segments=1, angle=179, cut=self._hollow)
         settle(body, mm(0.06), 32)
-        part(self.prefix + "_Rounds", collection, capped, [mat("SteelCase"), mat("Copper"), mat("VssPlastic")], parent=body)
+        part(self.prefix + "_Rounds", collection, capped, [mat("SteelCase"), mat("Copper"), mat(self.plastic)], parent=body)
         here = world(body)
         body.location = tuple(body.location[i] + origin[i] - here[i] for i in range(3))
         return body
 
 
 MAG20 = Magazine("Vss939Mag20", "Mag_AsVal20", "VSSMAG20", 20, 119.5, front_ribs=(4.6, 9), rear_ribs=(10.2, 8))
+MAG10 = Magazine("Vss939Mag10", "Mag_Vss10", "VSSMAG10", 10, 61.5, front_ribs=(8.6, 3), rear_ribs=(7.0, 3), radius=3000.0,
+                 plastic="VssBlack")

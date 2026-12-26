@@ -53,6 +53,7 @@ weapons/
                        the vz. 58's 30-round light alloy magazine (vz58_30)
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
+                       the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -71,6 +72,7 @@ weapons/
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
+                       vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw, pkm
                        rpk (40-round magazine; the 75-round drum as an option)
@@ -160,6 +162,7 @@ takes one has it in an option collection, hidden on the master:
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
 | PSO-1 scope | SVD (clamped to its side rail and shown on the master; the iron sights stay in view beneath it) | `Scope_PSO1` |
 | PSO-1 scope | AS Val (clamped to its side rail; the iron sights stay, and the stock does not fold past it) | `Scope_PSO1` |
+| PSO-1 scope | VSS Vintorez (clamped to its side rail and shown on the master; the iron sights stay beneath it) | `Scope_PSO1` |
 | 56 mm day scope | Arctic Warfare (in rings on its top rail and shown on the master) | `Scope_Day56` |
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
@@ -229,6 +232,12 @@ The bolt can be worked with the stock folded or out.
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
 fits it on another gun's left side.
+
+The VSS Vintorez wears its PSO-1 by default; hide `Scope_PSO1` for the rifle with its iron sights and
+side rail. Its suppressor is part of the gun and its stock is fixed. To work the bolt, turn `VSS_Safety`
+14 degrees about X, so that it uncovers the handle's slot, then move `VSS_BoltCarrier` 85 mm to the rear.
+To take the magazine out, turn `VSS_MagCatch` 8 degrees about X, then draw the magazine down along its
+own line, 11 degrees forward of straight down.
 
 The Arctic Warfare wears its day scope by default; hide `Scope_Day56` for the bare rail (the rifle has no
 iron sights). To work the bolt, turn `AW_Bolt` 60 degrees about Y, then move `AW_BoltShroud`, its

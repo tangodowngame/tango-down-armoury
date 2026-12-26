@@ -92,6 +92,8 @@ MAGAZINES["AK762Drum75"] = ("AK762DRUM", ak762_rpk.DRUM,
                             lambda m: ak762_rpk.place_drum(m, mat("DrumEnamel"), mat("SteelCase"), mat("Copper")))
 MAGAZINES["Vss939Mag20"] = ("VSSMAG20", vss_9x39.MAG20.collection,
                             lambda m: vss_9x39.MAG20.place(vss_9x39.MAG20.collection, m.to_translation(), mat))
+MAGAZINES["Vss939Mag10"] = ("VSSMAG10", vss_9x39.MAG10.collection,
+                            lambda m: vss_9x39.MAG10.place(vss_9x39.MAG10.collection, m.to_translation(), mat))
 SPACING = 0.30
 CEILING = 3277
 
