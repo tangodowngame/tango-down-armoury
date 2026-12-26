@@ -59,3 +59,8 @@ def names():
 def on_serial(face):
     c, n = face.calc_center_median(), face.normal
     return n.x < -0.9 and c.x < -frame.BAND_HALF and Z(400) < c.z < Z(320) and Y(642) < c.y < Y(462)
+
+
+def on_guard_line(face):
+    c, n = face.calc_center_median(), face.normal
+    return n.x < -0.9 and c.x < -mm(23) and Z(310) < c.z < Z(222) and Y(1450) < c.y < Y(1120)

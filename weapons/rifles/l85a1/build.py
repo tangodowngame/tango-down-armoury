@@ -35,7 +35,8 @@ def build():
 
 
 def texture():
-    boosts = {frame.PREFIX + "_Lower": (markings.on_serial, 1.6)}
+    boosts = {frame.PREFIX + "_Lower": (markings.on_serial, 1.6),
+              frame.PREFIX + "_Handguard": (markings.on_guard_line, 1.8)}
     return kit.texture(texsets.TEXSETS, boosts, True, None, shading.names() + magazine_shading.names(), markings.names())
 
 
