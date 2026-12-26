@@ -54,6 +54,7 @@ hk_ump|weapons/smgs/hk_ump|--bake --out MASTERS/ump45_master.blend|ump45_master.
 imi_uzi|weapons/smgs/imi_uzi|--texture --bake --out MASTERS/uzi_master.blend|uzi_master.blend|weapon
 fn_p90|weapons/smgs/fn_p90|--bake --out MASTERS/p90_master.blend|p90_master.blend|weapon
 skorpion_vz61|weapons/smgs/skorpion_vz61|--bake --out MASTERS/vz61_master.blend|vz61_master.blend|weapon
+mac_10|weapons/smgs/mac_10|--bake --out MASTERS/mac_10_master.blend|mac_10_master.blend|weapon
 hk_psg1|weapons/marksman/hk_psg1|--bake --out MASTERS/psg1_master.blend|psg1_master.blend|weapon
 dragunov_svd|weapons/marksman/dragunov_svd|--bake --out MASTERS/dragunov_svd_master.blend|dragunov_svd_master.blend|weapon
 ai_aw|weapons/marksman/ai_aw|--bake --out MASTERS/ai_awp_master.blend|ai_awp_master.blend|weapon

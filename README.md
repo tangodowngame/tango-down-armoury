@@ -53,6 +53,7 @@ weapons/
                        the vz. 58's 30-round light alloy magazine (vz58_30)
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
                        the AK-103's 30-round black plastic magazine (ak762_plastic)
+                       the MAC-10's 30-round .45 magazine (mac10_30)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
@@ -62,6 +63,7 @@ weapons/
                        cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
                        tokarev_tt33 (TT-33 as made after 1947)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
+                       mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
   rifles/              m16_family (M4A1, M16A4, M16A2), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
@@ -170,6 +172,7 @@ takes one has it in an option collection, hidden on the master:
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
+| MAC-10 suppressor | MAC-10 (made for this gun; it screws over the barrel's coarse thread) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -290,6 +293,13 @@ drum instead. Both are shared magazines with the 30-round magazine's top end and
 `ak762_rpk.place` and `place_drum` take the same matrix as `ak762.place` on another 7.62x39 gun. To work
 the bolt, turn `RPK_Selector` 20.7 degrees about X, then move `RPK_BoltCarrier` 86 mm to the rear. It has
 no bipod; the barrel is left plain behind the front sight, where one would clamp.
+
+The MAC-10 has its wire stock pushed in and folded over the receiver. To open it, turn `MAC10_StockButt`
+-14 degrees about X so that it passes the rear sight, move `MAC10_StockSlide` 148.8 mm to the rear (the
+butt and its pin follow), then turn the butt on to -115.6 degrees. To draw the bolt, move `MAC10_Bolt`
+54 mm to the rear; the cocking knob follows, and the top round shows through the port. `MAC10_Trigger` turns 12 degrees about X, `MAC10_Selector` 180 degrees about X from full to
+semi-automatic, and `MAC10_MagCatch` 5 degrees about X. `MAC10_Safety` moves 6.2 mm to the rear for safe.
+The magazine leaves straight down. `--options Suppressor` fits the suppressor, with the stock in or out.
 
 The M1911A1's moving parts sit on their own pivots and move along or about X, Y and Z. To lock the
 slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring plug follow), turn

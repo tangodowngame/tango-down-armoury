@@ -35,6 +35,7 @@ SETS.update({o.set_name: ("_Mag30", "_Rounds") for o in ak_options.OPTIONS})
 SETS["VZ58Mag30"] = ("_Mag30", "_Rounds")
 SETS["Vss939Mag20"] = ("_Mag20", "_Rounds")
 SETS["AK762PlasticMag30"] = ("_Mag30", "_Rounds")
+SETS["MAC10Mag30"] = ("_Mag30", "_Floorplate", "_Rounds")
 SETS["Vss939Mag10"] = ("_Mag10", "_Rounds")
 
 BAKE = "blender -b --factory-startup --python weapons/magazines/build.py -- %s"
