@@ -98,6 +98,7 @@ smoke_colours|weapons/grenades/smoke_nato|smoke_nato.glb,smoke_nato_red.glb,smok
 breaching_charge|equipment/devices/breaching_charge|breaching_charge.glb|build.py
 door_camera|equipment/devices/door_camera|camera.glb|build.py
 objective_bomb|equipment/devices/objective_bomb|objective_bomb.glb|build.py
+ballistic_shield|equipment/devices/ballistic_shield|ballistic_shield.glb|build.py
 EOF
 )
 ARMOUR=$(cat <<'EOF'

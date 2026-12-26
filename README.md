@@ -113,6 +113,7 @@ equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
                        objective_bomb (a film-prop time bomb in an open carry case, for the team to defuse)
+                       ballistic_shield (police entry shield with a laminated window; a white POLICE panel as an option)
   pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 armour/
   helmets/             pasgt
@@ -500,6 +501,16 @@ second file small.
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
+
+The ballistic shield is carried on the left arm, which leaves the right hand for a pistol. It is 510 mm wide, 910 mm tall
+and 25 mm thick at the edge, and its window's middle is 275 mm above the hand and 195 mm below the top. The glass
+(`ballistic_shield.glass`), strap and handle are children of the shield, each with its origin in its middle; the strap's is
+midway between the bars it hangs from. The glb's origin is the middle of the grip. `socket.hand` is there and
+`socket.forearm` is inside the strap, both with X along the grip, Y up the forearm towards the hand and Z out of the back
+towards the bearer. The build bakes one 2K set and writes two glbs: `ballistic_shield.glb`, which is plain, and
+`ballistic_shield_police.glb` with the `ballistic_shield.police` panel, which stays hidden in the collection
+`Panel_Police` of the `.blend` and of the copy in `out/masters/`. `--out FILE.blend` makes the plain meshes again with the
+tracked textures.
 
 ## Armour
 
