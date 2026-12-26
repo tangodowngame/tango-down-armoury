@@ -13,6 +13,7 @@ from attachments.cans import PistolCan, RifleCan
 from attachments.day_scope import DAY56
 from attachments.scope_3x9 import SCOPE as SCOPE3X9
 from attachments.scope_10x import SCOPE as SCOPE10X
+from attachments import m203, round40x46
 from weapon_kit import bake, scene, studio, uv
 from weapon_kit import build as kit
 from weapon_kit.texsets import TextureSets
@@ -30,6 +31,17 @@ ATTACHMENTS = {
 }
 ATTACHMENTS["Scope3x9"] = lambda at: SCOPE3X9.place("Scope3x9", "ATT", (at[0], at[1] + 0.20, at[2] - 0.20))
 ATTACHMENTS["Scope10x"] = lambda at: SCOPE10X.place("Scope10x", "ATT", (at[0], at[1] + 0.20, at[2] - 0.20))
+
+
+def _m203(at):
+    m203.place("M203", "ATT", (at[0], at[1] + 0.20, at[2] - 0.32))
+    m203.place_sight("M203", "ATT", (at[0], at[1] + 0.18, at[2] - 0.21))
+    # the long barrel lies below the launcher, which wears the short one
+    bpy.data.objects["ATT_M203Barrel12"].location.z -= 0.07
+
+
+ATTACHMENTS["M203"] = _m203
+ATTACHMENTS["Round40x46"] = lambda at: round40x46.place("Round40x46", "ATT", (at[0], at[1] + 0.40, at[2] - 0.20))
 SPACING = 0.12
 CEILING = 3277
 
@@ -92,6 +104,10 @@ SHOTS["scope_3x9"] = ((0.0, 0.19, -7 * SPACING - 0.19), (-0.46, -0.40, 0.20))
 SHOTS["scope_3x9_rear"] = ((0.0, 0.21, -7 * SPACING - 0.19), (0.32, 0.46, 0.20))
 SHOTS["scope_10x"] = ((0.0, 0.19, -8 * SPACING - 0.18), (-0.46, -0.40, 0.20))
 SHOTS["scope_10x_rear"] = ((0.0, 0.21, -8 * SPACING - 0.18), (0.32, 0.46, 0.20))
+
+SHOTS["m203"] = ((0.0, 0.12, -9 * SPACING - 0.32), (0.44, -0.40, 0.20))
+SHOTS["m203_right"] = ((0.0, 0.12, -9 * SPACING - 0.32), (-0.44, 0.40, 0.16))
+SHOTS["round_40x46"] = ((0.0, 0.35, -10 * SPACING - 0.20), (0.16, -0.14, 0.07))
 
 
 def shots(out):

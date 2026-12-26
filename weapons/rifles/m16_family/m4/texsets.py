@@ -38,6 +38,8 @@ VARIANTS = {
              "M733_FlashHider", "M733_HandguardCap"),
     "M733Furniture": ("M733_HandguardTop", "M733_HandguardBottom", "M733_Tube",
                       "M733_StockSlide", "M733_StockLatch"),
+    "M203Fit": ("M4_M203Shield", "M4_M203Saddle", "M4_M203Cap", "M16_M203Cover",
+                "M16_M203Shield", "M16_M203Cap"),
 }
 MAGAZINES = {"STANAG30": "STANAG", "STANAG30Window": "STANAGW", "CMag100": "CMAG"}
 
@@ -49,10 +51,11 @@ def texsets():
     sets.update({name: magazines.objects(name, prefix) for name, prefix in MAGAZINES.items()})
     homes = {name: magazines.home() for name in MAGAZINES}
     shipped = {name: magazines.loader(name) for name in MAGAZINES}
-    cco = attachments.fit("CCO", "M4")
-    sets.update(cco["sets"])
-    homes.update(cco["homes"])
-    shipped.update(cco["shipped"])
+    for shared in ("CCO", "M203", "Round40x46"):
+        fit = attachments.fit(shared, "M4")
+        sets.update(fit["sets"])
+        homes.update(fit["homes"])
+        shipped.update(fit["shipped"])
     return TextureSets("M4A1", TEXTURES, sets, tuple(OPTIONS) + tuple(VARIANTS), homes=homes,
                        shipped=shipped)
 

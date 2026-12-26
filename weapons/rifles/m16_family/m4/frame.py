@@ -62,6 +62,8 @@ SEAMS = {
 
 VARIANT_COLLECTIONS = tuple(c for c in variants.COLLECTIONS if c != "Stock_Slide")
 OPTIONS = ("Sight_M68", "Muzzle_KAC_QD", "Torch_Clamp", "Mag_CMag", "Mag_STANAG_Window")
+# the launcher, then what it needs on the carbine and on the rifles
+LAUNCHER = ("Launcher_M203", "Launcher_M203_M4", "Launcher_M203_M16")
 COLLECTIONS = ("Base", "Stock_Slide", "Mag_STANAG", "Sight_CarryHandle") + OPTIONS \
-    + VARIANT_COLLECTIONS + ("Cutters",)
+    + VARIANT_COLLECTIONS + LAUNCHER + ("Cutters",)
 ROOT = "m4_master"

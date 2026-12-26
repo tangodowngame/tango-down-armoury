@@ -62,6 +62,8 @@ weapons/
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
+                       the M203 grenade launcher with its leaf sight and two barrels (m203)
+                       the 40x46 mm grenade it fires (round40x46)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
                        cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
                        tokarev_tt33 (TT-33 as made after 1947)
@@ -184,6 +186,7 @@ takes one has it in an option collection, hidden on the master:
 | 3-9x hunting scope | M21 (on the rifle's own side mount and shown on the master; the iron sights stay in view beneath it) | `Scope_M21` |
 | Fixed 10x scope | M24 (in rings on its two bases and shown on the master) | `Scope_10x` |
 | Sionics silencer | M21 (made for this rifle; it takes the place of the flash hider and front sight, so hide `M21_FlashHider`, `M21_HiderNut` and `M21_FrontSight`) | `Suppressor` |
+| M203 grenade launcher | M4A1 (9 in barrel), M16A2 and M16A4 (12 in barrel); not the Model 733, whose barrel is too short for its clamp | `Launcher_M203` with `Launcher_M203_M4` or `Launcher_M203_M16` |
 | MAC-10 suppressor | MAC-10 (made for this gun; it screws over the barrel's coarse thread) | `Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
@@ -203,6 +206,15 @@ The Colt Model 733 is the family's short carbine: `--variant M733 --out out/mast
 the same suppressor (in place of `M733_FlashHider`) and magazines as the M16A2, and leaves out the same parts. To push
 the stock in, move `M733_StockSlide` 82 mm towards the muzzle. To open the port cover, turn `M733_PortCover` -155
 degrees about its Y axis.
+
+The M203 is hidden on the master. On the M4A1, show `Launcher_M203` and `Launcher_M203_M4` and hide
+`M4_HandguardBottom` and `M4_HandguardCap`. On the M16A2 and M16A4, show `Launcher_M203` and `Launcher_M203_M16` and
+hide `M16_HandguardTop`, `M16_HandguardBottom` and the rifle's handguard cap. The torch clamp does not fit with it. To
+reload, slide `M4_M203Grip` 120 mm towards the muzzle; the barrel and the round (`M4_Round40x46`) go with it. The
+guard (`M4_M203Guard`) swings open -100 degrees about X, though not with the C-Mag fitted, which is in its way; the
+trigger pulls 14 degrees, and the leaf of the sight (`M4_M203Leaf`) stands up at -95.
+
+`attachments/round40x46.py` places the grenade alone, for any launcher that takes it.
 
 The G3A4 is the G3 with its sliding stock: `--options Stock_Slide,Scope_4x24` shows it with the
 scope. To collapse the stock, move `G3A3_SlideStock` 185 mm towards the muzzle.

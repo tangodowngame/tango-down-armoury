@@ -18,6 +18,9 @@ SETS = {
     "Scope3x9": ("_Scope3x9", "_Scope3x9Rings", "_Scope3x9Dials"),
     "Scope10x": ("_Scope10x", "_Scope10xRings", "_Scope10xDials"),
 }
+SETS["M203"] = ("_M203Receiver", "_M203Grip", "_M203Barrel9", "_M203Barrel12", "_M203Trigger", "_M203Guard", "_M203Catch",
+                "_M203Sight", "_M203Leaf")
+SETS["Round40x46"] = ("_Round40x46",)
 BAKE = "blender -b --factory-startup --python weapons/attachments/build.py -- %s"
 
 SHIPPED = ShippedSets(PREFIX, FOLDER, SETS, "attachment", BAKE)

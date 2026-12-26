@@ -9,6 +9,11 @@ OPTIONS = {
     "Torch_Clamp": {"hides": []},
     "Sight_M68": {"hides": []},
 }
+LAUNCHER = {
+    "Launcher_M203": {"hides": ["M4_HandguardBottom"],
+                      "brings": {"M4A1": ("Launcher_M203_M4",), "M16A2": ("Launcher_M203_M16",)},
+                      "hides_on": {"M16A2": ("M4_HandguardTop",)}},
+}
 
 
 class M16VariantsTest(unittest.TestCase):
@@ -42,6 +47,21 @@ class M16VariantsTest(unittest.TestCase):
     def test_only_the_m4_offers_the_torch_clamp(self):
         self.assertIn("Torch_Clamp", self.v["offered"](OPTIONS, "M4A1"))
         self.assertEqual(self.v["offered"](OPTIONS, "M16A4"), ("Muzzle_KAC_QD", "Sight_M68"))
+
+    def test_the_launcher_brings_the_fitting_of_the_rifle_it_is_on(self):
+        brought = self.v["brought"]
+        self.assertEqual(brought(LAUNCHER, {"Launcher_M203"}, "M4A1"), ("Launcher_M203_M4",))
+        self.assertEqual(brought(LAUNCHER, {"Launcher_M203"}, "M16A2"), ("Launcher_M203_M16",))
+        self.assertEqual(brought(LAUNCHER, set(), "M4A1"), ())
+
+    def test_the_launcher_hides_the_top_handguard_on_the_m16_only(self):
+        hidden = self.v["hidden"]
+        self.assertEqual(hidden(LAUNCHER, {"Launcher_M203"}, "M4A1"), {"M4_HandguardBottom"})
+        self.assertIn("M16_HandguardTop", hidden(LAUNCHER, {"Launcher_M203"}, "M16A2"))
+
+    def test_the_model_733_does_not_offer_the_launcher(self):
+        self.assertEqual(self.v["offered"](LAUNCHER, "M733"), ())
+        self.assertEqual(self.v["offered"](LAUNCHER, "M4A1"), ("Launcher_M203",))
 
 
 if __name__ == "__main__":

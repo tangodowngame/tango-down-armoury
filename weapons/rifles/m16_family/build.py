@@ -19,7 +19,7 @@ from weapon_kit import build as kit
 from weapon_kit import live, scene, uv
 
 from m4 import (barrel, carry_handle, clearance, fitted, frame, grip, handguard,
-                inferred, kac_qd, lower, m16_barrel, m16_handguard, m16_lower, m16_stock,
+                inferred, kac_qd, launcher, lower, m16_barrel, m16_handguard, m16_lower, m16_stock,
                 m16a2_copies, m16a2_receivers, m68, m733_front, m733_receivers, m733_stock,
                 markings, shading, stock, studio, texsets, torch, trigger_group, upper, variants)
 from m4.review import REVIEW, WINDOW_SHOTS, closeups, variant_review
@@ -45,6 +45,11 @@ MODULES = {
     "torch": ("M4_TorchClamp", "M4_TorchRing", "M4_Torch"),
     "C-Mag": ("CMAG_Mag100", "CMAG_Rounds"),
     "STANAG window": ("STANAGW_Mag30", "STANAGW_Follower", "STANAGW_Rounds"),
+    "M203": ("M4_M203Receiver", "M4_M203Grip", "M4_M203Trigger", "M4_M203Guard", "M4_M203Catch",
+             "M4_M203Sight", "M4_M203Leaf"),
+    "M203 round": ("M4_Round40x46",),
+    "M203 on the carbine": ("M4_M203Barrel9", "M4_M203Shield", "M4_M203Saddle", "M4_M203Cap"),
+    "M203 on the rifles": ("M4_M203Barrel12", "M16_M203Cover", "M16_M203Shield", "M16_M203Cap"),
 }
 VARIANT_MODULES = {
     "M16 lower": ("M16_Lower",),
@@ -63,7 +68,11 @@ VARIANT_MODULES = {
 }
 OPTION_MODULES = {"Sight_CarryHandle": "carry handle", "Sight_M68": "M68",
                   "Muzzle_KAC_QD": "KAC QD", "Torch_Clamp": "torch",
-                  "Mag_CMag": "C-Mag", "Mag_STANAG_Window": "STANAG window"}
+                  "Mag_CMag": "C-Mag", "Mag_STANAG_Window": "STANAG window",
+                  "Launcher_M203": "M203"}
+LAUNCHER_MODULES = {"M4A1": ("M203", "M203 round", "M203 on the carbine"),
+                    "M16A4": ("M203", "M203 round", "M203 on the rifles"),
+                    "M16A2": ("M203", "M203 round", "M203 on the rifles")}
 
 OPTIONS = {
     "Sight_CarryHandle": {"needs": (), "hides": (), "replaces": (), "excludes": ()},
@@ -77,13 +86,20 @@ OPTIONS = {
                  "excludes": ("Mag_STANAG_Window",)},
     "Mag_STANAG_Window": {"needs": (), "hides": (), "replaces": ("Mag_STANAG",),
                           "excludes": ("Mag_CMag",)},
+    # "brings" and "hides_on" hold for one rifle; the torch's band goes round the lower handguard
+    "Launcher_M203": {"needs": (), "hides": ("M4_HandguardBottom", "M4_HandguardCap"),
+                      "replaces": (), "excludes": ("Torch_Clamp",),
+                      "brings": {"M4A1": ("Launcher_M203_M4",), "M16A4": ("Launcher_M203_M16",),
+                                 "M16A2": ("Launcher_M203_M16",)},
+                      "hides_on": {"M16A4": ("M4_HandguardTop",), "M16A2": ("M4_HandguardTop",)}},
 }
-FITTED = tuple(n for n in OPTIONS if n != "Mag_STANAG_Window")
+FITTED = tuple(n for n in OPTIONS if n not in ("Mag_STANAG_Window", "Launcher_M203"))
 
 STUDIO_FITTED = tuple(n for n in FITTED if not OPTIONS[n]["replaces"])
 
 SPARE_DROP = -0.30
-SPARES = {"Mag_STANAG_Window": (0.0, 0.12, SPARE_DROP), "Mag_CMag": (0.0, -0.16, SPARE_DROP)}
+SPARES = {"Mag_STANAG_Window": (0.0, 0.12, SPARE_DROP), "Mag_CMag": (0.0, -0.16, SPARE_DROP),
+          "Launcher_M203": (0.0, 0.0, 2 * SPARE_DROP)}
 
 
 def preview_layout():
@@ -94,13 +110,16 @@ def preview_layout():
     show_options(*(n for n in variants.offered(OPTIONS, _shown) if n not in SPARES))
     moved = []
     for col, offset in SPARES.items():
-        kit.show([col], True)
-        c = bpy.data.collections[col]
-        for ob in c.objects:
-            if ob.parent is None or ob.parent.name not in c.objects:
+        if col not in variants.offered(OPTIONS, _shown):
+            continue
+        cols = (col,) + variants.brought(OPTIONS, (col,), _shown)
+        kit.show(cols, True)
+        members = {ob.name: ob for c in cols for ob in bpy.data.collections[c].objects}
+        for ob in members.values():
+            if ob.parent is None or ob.parent.name not in members:
                 moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
                 ob.location += Vector(offset)
-    for name in {o for spec in OPTIONS.values() for o in variants.swap(spec["hides"], _shown)}:
+    for name in {o for n in FITTED for o in variants.swap(OPTIONS[n]["hides"], _shown)}:
         ob = bpy.data.objects[name]
         moved.append((ob, ob.location.copy(), ob.hide_viewport, ob.hide_render))
         ob.hide_viewport = ob.hide_render = False
@@ -125,6 +144,7 @@ def show_variant(name, *options):
     for col in variants.COLLECTIONS:
         kit.show([col], col in spec["collections"])
     bpy.data.objects[variants.MUZZLE_ROOT].location.y = kac_qd.HIDER_REAR_Y + spec["muzzle_shift"]
+    launcher.set_rifle(name)
     show_options(*options)
     bpy.context.view_layer.update()
 
@@ -144,8 +164,9 @@ def show_options(*names):
         assert not clash, "%s cannot be shown with %s" % (n, sorted(clash))
     for n in list(names):
         names |= set(OPTIONS[n]["needs"])
-    for col in frame.OPTIONS:
-        kit.show([col], col in names)
+    shown = names | set(variants.brought(OPTIONS, names, _shown))
+    for col in frame.OPTIONS + frame.LAUNCHER:
+        kit.show([col], col in shown)
     if "Sight_CarryHandle" in names:
         kit.show(["Sight_CarryHandle"], True)
     hidden = variants.hidden(OPTIONS, names, _shown)
@@ -204,6 +225,7 @@ def build(variant=variants.DEFAULT, passes=len(PASSES), rebake=False, textured=T
     m733_receivers.build()
     m733_front.build()
     m733_stock.build()
+    launcher.build()
     shading.set_properties()
     bpy.context.view_layer.update()
     texel = texture(rebake) if textured else untextured()
@@ -280,15 +302,17 @@ def measure():
     m["tris_per_object"] = counts
     m["tris_per_module"] = {k: sum(counts.get(n, 0) for n in names)
                             for k, names in MODULES.items()}
-    options = set(OPTION_MODULES.values())
+    options = set(OPTION_MODULES.values()) | {k for ks in LAUNCHER_MODULES.values() for k in ks}
     base = sum(v for k, v in m["tris_per_module"].items() if k not in options)
     m["tris_gun_with_magazine"] = base
     m["tris_with_carry_handle"] = base + m["tris_per_module"]["carry handle"]
     m["tris_per_option"] = {k: m["tris_per_module"][k] for k in OPTION_MODULES.values()}
-    stood_in = sum(counts[n] for spec in OPTIONS.values() for n in spec["hides"])
+    stood_in = sum(counts[n] for o in FITTED for n in OPTIONS[o]["hides"])
     m["tris_all_options_cmag"] = (base - m["tris_per_module"]["magazine"] - stood_in
                                   + sum(v for k, v in m["tris_per_option"].items()
-                                        if k != "STANAG window"))
+                                        if k not in ("STANAG window", "M203")))
+    m["tris_m203"] = {name: sum(m["tris_per_module"][k] for k in names)
+                      for name, names in LAUNCHER_MODULES.items()}
     m["m68_line_of_sight_above_bore_mm"] = round(m68.line_of_sight_above_bore() * 1000, 1)
     m["cmag_face_area_by_normal_axis_mm2"] = cmag556.faces_by_axis(
         bpy.data.objects["CMAG_Mag100"])
@@ -371,6 +395,13 @@ def run_clearance(variant, out=None):
     pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]
              if (a, b) not in NEVER_TOGETHER]
     pairs += [(a, b) for a in names for b in NEAR if b not in STANDS_IN.get(a, ())]
+    if "Launcher_M203" in variants.offered(OPTIONS, variant):
+        groups["M203"] = tuple(n for k in LAUNCHER_MODULES[variant] for n in MODULES[k])
+        gone = variants.hidden(OPTIONS, ("Launcher_M203",), variant)
+        left = {k + ", with the M203": tuple(n for n in v if n not in gone) for k, v in near.items()}
+        groups.update({k: v for k, v in left.items() if v})
+        pairs += [("M203", k) for k, v in left.items() if v]
+        pairs += [("M203", n) for n in names if n not in ("M203", "torch")]
     rows = clearance.measure(groups, pairs)
     rows.sort(key=lambda r: r["nearest_mm"])
     for r in rows:

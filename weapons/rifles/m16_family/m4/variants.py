@@ -55,8 +55,9 @@ VARIANTS = {
             "M16A2_RearSight": None, "M16A2_PortCover": None, "M16A2_HandguardCap": None,
         },
         "muzzle_shift": 0.0762,
-        # no rail on top, and the clamp's band is cut to the M4A1's fatter handguard
-        "without": ("Sight_CarryHandle", "Sight_M68", "Torch_Clamp"),
+        # no rail on top, and the clamp's band is cut to the M4A1's fatter handguard; the launcher's
+        # clamp would close on the flash hider, as the barrel ends too soon ahead of the front sight
+        "without": ("Sight_CarryHandle", "Sight_M68", "Torch_Clamp", "Launcher_M203"),
     },
 }
 DEFAULT = "M4A1"
@@ -81,9 +82,15 @@ def offered(options, variant):
     return tuple(o for o in options if o not in VARIANTS[variant]["without"])
 
 
+def brought(options, shown, variant):
+    """The collections an option adds on one rifle only."""
+    return tuple(c for n in shown for c in options[n].get("brings", {}).get(variant, ()))
+
+
 def hidden(options, shown, variant):
     """The objects an option hides, as the variant fits them, plus what the variant drops."""
     stood_in = {o for n in shown for o in swap(options[n]["hides"], variant)}
+    stood_in |= {o for n in shown for o in swap(options[n].get("hides_on", {}).get(variant, ()), variant)}
     return stood_in | set(dropped(variant))
 
 
@@ -91,5 +98,5 @@ def switched(options):
     """Every object whose visibility depends on the options or the variant."""
     out = set()
     for variant in VARIANTS:
-        out |= hidden(options, options, variant)
+        out |= hidden(options, offered(options, variant), variant)
     return out

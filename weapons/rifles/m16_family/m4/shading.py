@@ -226,7 +226,7 @@ PROPERTIES = {
     "M4_CarryHandle": {"rub": 0.8}, "M4_CarryHandleKnobs": {"rub": 0.9},
     "M4_M68Mount": {"rub": 0.6},
     "M4_KACCan": {"rub": 0.4, "kac": 1}, "M4_KACCap": {"rub": 0.4, "kac": 1, "cap": 1},
-    "M4_KACHider": {"rub": 0.3}, "M4_Torch": {"rub": 0.8, "knurl": 1},
+    "M16_M203Cover": {"rub": 0.7}, "M4_KACHider": {"rub": 0.3}, "M4_Torch": {"rub": 0.8, "knurl": 1},
     "M4_TorchClamp": {"rub": 0.6},
     "M16_Lower": {"rub": 0.8, "markings": 1, "m16": 1}, "M16_Barrel": {"rub": 0.3},
     "M16_FlashHider": {"rub": 0.4}, "M16_FrontSightBase": {"rub": 0.6},
