@@ -37,6 +37,7 @@ vz_58|weapons/rifles/vz_58|--bake --out MASTERS/vz_58_master.blend|vz_58_master.
 l85a1|weapons/rifles/l85a1|--bake --out MASTERS/l85a1_master.blend|l85a1_master.blend|weapon
 zastava_m70|weapons/rifles/zastava_m70|--bake --out MASTERS/zastava_m70_master.blend|zastava_m70_master.blend|weapon
 as_val|weapons/rifles/as_val|--bake --out MASTERS/as_val_master.blend|as_val_master.blend|weapon
+beretta_ar70|weapons/rifles/beretta_ar70|--bake --out MASTERS/beretta_ar70_master.blend|beretta_ar70_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon

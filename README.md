@@ -67,6 +67,7 @@ weapons/
                        l85a1 (L85A1 as first issued; the SUSAT sight as an option)
                        zastava_m70 (M70AB2 with its underfolding stock and grenade sight)
                        as_val (AS Val with its fixed suppressor; the PSO-1 scope as an option)
+                       beretta_ar70 (AR70/90; the SC70/90's folding skeleton stock as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
@@ -219,6 +220,11 @@ plate passes through the magazine on the way, so an animation has to take the ma
 the selector up while the stock is folded, as it meets the right arm when it is down. To raise the grenade
 sight, turn `M70_GrenadeSight` 87 degrees about X. To work the bolt, turn `M70_Selector` 20.7 degrees about
 X, then move `M70_BoltCarrier` 86 mm to the rear.
+
+The AR70/90 has its fixed stock and carry handle; `--options Stock_Skeleton` shows it with the SC70/90's
+skeleton stock instead. To fold that, turn `AR70_SkeletonStock` 180 degrees about Z, round to the gun's
+right side. To work the bolt, move `AR70_BoltCarrier` 72 mm to the rear; the cocking handle goes with it.
+The bolt can be worked with the stock folded or out.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
