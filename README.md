@@ -50,6 +50,7 @@ weapons/
                        the Galil's 35-round steel magazine (galil_35)
                        the M14's 20-round steel magazine (m14_20)
                        the vz. 58's 30-round light alloy magazine (vz58_30)
+                       the RPK's 40-round magazine and 75-round drum (ak762_rpk)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
@@ -64,6 +65,7 @@ weapons/
                        m21 (M21; the plain M14 with its scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
   lmgs/                m249_saw, pkm
+                       rpk (40-round magazine; the 75-round drum as an option)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
 equipment/
@@ -224,6 +226,12 @@ Its box is a shared magazine and its belt is in `Belt_PKM`. To open the feed cov
 `PKM_CarryHandle` 70 degrees about Y, out of the way, then `PKM_FeedCover` 75 degrees about X. The
 flash hider, front sight, gas block and carry handle are children of `PKM_Barrel` and come away with
 it. `weapon_kit.laminate` is the glued veneer of its stock and grip, for other guns to use.
+
+The RPK wears its 40-round magazine by default; `--options Mag_AK762_Drum` shows it with the 75-round
+drum instead. Both are shared magazines with the 30-round magazine's top end and origin, so
+`ak762_rpk.place` and `place_drum` take the same matrix as `ak762.place` on another 7.62x39 gun. To work
+the bolt, turn `RPK_Selector` 20.7 degrees about X, then move `RPK_BoltCarrier` 86 mm to the rear. It has
+no bipod; the barrel is left plain behind the front sight, where one would clamp.
 
 The M1911A1's moving parts sit on their own pivots and move along or about X, Y and Z. To lock the
 slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring plug follow), turn

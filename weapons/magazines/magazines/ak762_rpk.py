@@ -90,7 +90,8 @@ class Drum(ak.Magazine):
         """The sloping neck between the box magazine's end and the drum."""
         rings = []
         for z, half, y0, y1 in ((mm(3.4), 14.0, -58.6, 0.6), (mm(2.0), 15.6, -60.4, 1.8), (-mm(4.0), 18.5, -60.6, 1.8),
-                                (-mm(13.0), 25.0, -60.2, 0.2), (-mm(26.0), 34.0, -60.0, -9.0)):
+                                (-mm(13.0), 25.0, -60.2, 0.2), (-mm(26.0), 34.0, -60.0, -9.0),
+                                (-mm(40.0), 38.0, -58.0, -14.0)):
             r = 3.0
             ring = []
             for cx, cy, a0 in ((half - r, y1 - r, 0), (r - half, y1 - r, 90), (r - half, y0 + r, 180),

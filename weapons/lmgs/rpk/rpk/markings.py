@@ -6,9 +6,9 @@ from .frame import PREFIX, Y, Z, mm
 SIGN = {"left": 1, "right": -1}
 BOOST = 1.5
 # column and row windows: the number stands on the trunnion's swell, the letters behind the selector's tab
-WINDOW = {"left": (935.0, 1016.0, 79.0, 100.0), "right": (1034.0, 1062.0, 92.0, 134.0)}
+WINDOW = {"left": (935.0, 1016.0, 79.0, 100.0), "right": (1055.0, 1078.0, 95.0, 131.0)}
 TEXT = {"left": (("НК 3172", 975, 83.6, 2.5), ("1965 г.", 978, 94.6, 2.3)),
-        "right": (("АВ", 1048, 103.0, 2.9), ("ОД", 1048, 120.5, 2.9))}
+        "right": (("АВ", 1066, 104.0, 3.3), ("ОД", 1066, 121.0, 3.3))}
 
 _made = {}
 

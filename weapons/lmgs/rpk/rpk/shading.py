@@ -8,7 +8,7 @@ from weapon_kit.laminate import Laminate, spec
 from . import markings
 from .frame import PREFIX, RECEIVER, SELECTOR, Y, Z, mm
 
-TINT, PALER = (0.92, 0.72, 0.66), (1.10, 0.92, 0.80)
+TINT, PALER = (0.80, 0.70, 0.66), (0.98, 0.88, 0.80)
 FINISHES = {
     "Steel": dict(surfaces.BLUED, base=(0.0160, 0.0164, 0.0174), rough=(0.42, 0.56)),
     "Blued": dict(surfaces.BLUED, base=(0.0155, 0.0158, 0.0168), rough=(0.44, 0.58), wear=0.7),
@@ -26,7 +26,7 @@ RUB = {"Receiver": 0.8, "TopCover": 0.9, "Selector": 1.0, "SelectorAxle": 1.0, "
        "BarrelBand": 0.8, "FrontSight": 0.9, "RearSightLeaf": 0.7, "RearSightSlider": 0.9, "RearSightWindage": 0.9,
        "RearSightBlock": 0.7, "GasTubeLever": 0.9, "ButtPlate": 1.0, "HandguardCap": 0.9, "HandguardRing": 0.8,
        "UpperFerrules": 0.8, "Rivets": 1.0, "Stock": 0.8, "Grip": 0.8, "HandguardLower": 0.8, "HandguardUpper": 0.7,
-       "Tang": 0.8, "SlingLoop": 0.8}
+       "Tang": 0.35, "SlingLoop": 0.8}
 
 SWEEP = mm(90.2)  # from the selector's pivot to the dents its tab drops into
 
@@ -71,7 +71,7 @@ def _plain(g, co, m, col, rough, wear):
     return (*surfaces.worn(g, co, m, wear, col, rough, bare=0.6, keen=1.0), None)
 
 
-_wood, _upper, _grip = Laminate(tint=TINT), Laminate(tint=PALER), Laminate(tint=PALER, turn=-76.0)
+_wood, _upper, _grip = Laminate(tint=TINT), Laminate(ply=mm(1.9), tint=PALER), Laminate(tint=PALER, turn=-76.0)
 EXTRAS = {"Steel": _steel, "Blued": _plain, "Wood": _wood.paint, "Upper": _upper.paint, "Grip": _grip.paint}
 HEIGHTS = {"Steel": ENGRAVING.height, "Wood": _wood.height, "Upper": _upper.height, "Grip": _grip.height}
 

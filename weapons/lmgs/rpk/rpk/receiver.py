@@ -23,7 +23,7 @@ PINS = ((1094, 127.5), (1119, 122), (1186, 134))
 
 COVER = ak_cover.Cover(Z(27.5), Y(932.5), P(1302, 52.5), Y(1323.5), (*ak_cover.SMOOTH[:-1], (34.0, 16.0)), 0.9)
 # the port and the slot behind it that the handle runs back in, which the selector closes; mm from the selector
-PORT = ((15.0, 4.8), (15.0, 7.9), (28.6, 20.9), (97.1, 20.9))
+PORT = ((15.0, 4.8), (15.0, 7.9), (33.0, 25.2), (97.1, 25.2))
 
 CARRIER = (942.0, 1140.0)
 HANDLE = (P(939.5, 0)[0], BORE_Z + mm(14.5))
@@ -76,7 +76,7 @@ def _port():
     y, z = SELECTOR
     at = [(y + mm(-b), z + mm(up)) for b, up in PORT]
     front = Y(925)
-    curve = [(1066, 58, 2), (1050, 42, 9), (1030, 37.4, 6)]
+    curve = [(1063, 54.6, 2), (1050, 42, 9), (1030, 37.4, 6)]
     return [(at[0][0] + mm(30), at[0][1], 0.0), (at[1][0] + mm(30), at[1][1], 0.0), (at[2][0] + mm(57.2), at[2][1], mm(2)),
             (Y(1066), at[2][1], 0.0), *pts(curve), (front, Z(37.4), 0.0), (front, at[0][1], 0.0)]
 
