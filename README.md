@@ -65,6 +65,7 @@ weapons/
                        the Barrett M82's 10-round steel magazine (m82_10) and its .50 BMG round (round50)
                        the Walther WA 2000's six-round 7.62 mm steel magazine (wa2000_6)
                        the SR-25's 20-round 7.62 steel magazine (sr25_20)
+                       the OTs-14 Groza's 20-round 9x39 steel magazine (groza_20)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
@@ -91,6 +92,7 @@ weapons/
                        ak_103 (AK-103 with its side-folding plastic stock)
                        as_val (AS Val with its fixed suppressor; the PSO-1 scope as an option)
                        beretta_ar70 (AR70/90; the SC70/90's folding skeleton stock as an option)
+                       ots_14_groza (OTs-14-4A-01 Groza in 9x39 with its foregrip; a suppressor as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
@@ -205,6 +207,7 @@ takes one has it in an option collection, hidden on the master:
 | M203 grenade launcher | M4A1 (9 in barrel), M16A2 and M16A4 (12 in barrel); not the Model 733, whose barrel is too short for its clamp | `Launcher_M203` with `Launcher_M203_M4` or `Launcher_M203_M16` |
 | MAC-10 suppressor | MAC-10 (made for this gun; it screws over the barrel's coarse thread) | `Suppressor` |
 | Mk 11 suppressor | SR-25 (made for this rifle; it slides over the front of the barrel and locks behind the muzzle) | `Suppressor` |
+| Groza suppressor | OTs-14 Groza (made for this gun; it takes the place of the sleeve and foregrip, so hide `Front_Foregrip`) | `Muzzle_Suppressor` |
 
 To fit the rifle suppressor to another gun: `RifleCan.place(collection, prefix, muzzle, seat)`,
 where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it slips over a
@@ -286,6 +289,13 @@ The AR70/90 has its fixed stock and carry handle; `--options Stock_Skeleton` sho
 skeleton stock instead. To fold that, turn `AR70_SkeletonStock` 180 degrees about Z, round to the gun's
 right side. To work the bolt, move `AR70_BoltCarrier` 72 mm to the rear; the cocking handle goes with it.
 The bolt can be worked with the stock folded or out.
+
+The OTs-14 Groza wears its sleeve and upright foregrip by default. `--options Muzzle_Suppressor` shows it with the
+suppressor instead; to swap them by hand, hide `Front_Foregrip` and show `Muzzle_Suppressor`. `GROZA_Selector` stands
+at safe, where it closes the handle's slot, and turns 11 degrees about X for automatic and 18 for single shots. With it
+down, `GROZA_BoltCarrier` slides 82 mm to the rear. `GROZA_Trigger` turns 9 degrees about X, and `GROZA_RearSight`
+turns 90 degrees about Y from one hole to the next. To take the magazine out, turn `GROZA_MagCatch` -7 degrees about X
+and draw the magazine along (0, -0.087, -0.996).
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that

@@ -39,6 +39,7 @@ zastava_m70|weapons/rifles/zastava_m70|--bake --out MASTERS/zastava_m70_master.b
 ak_103|weapons/rifles/ak_103|--bake --out MASTERS/ak_103_master.blend|ak_103_master.blend|weapon
 as_val|weapons/rifles/as_val|--bake --out MASTERS/as_val_master.blend|as_val_master.blend|weapon
 beretta_ar70|weapons/rifles/beretta_ar70|--bake --out MASTERS/beretta_ar70_master.blend|beretta_ar70_master.blend|weapon
+ots_14_groza|weapons/rifles/ots_14_groza|--bake --out MASTERS/ots_14_groza_master.blend|ots_14_groza_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon
