@@ -15,6 +15,7 @@ from magazines import ak_options, shading, texture
 from magazines import pkm_100
 from magazines import galil_35
 from magazines import m14_20
+from magazines import vz58_30
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -80,6 +81,9 @@ MAGAZINES["GalilMag35"] = ("GALILMAG", galil_35.COLLECTION,
 MAGAZINES["M14Mag20"] = ("M14MAG", m14_20.COLLECTION,
                          lambda m: m14_20.place(m14_20.COLLECTION, m.to_translation(),
                                                 mat("M14Steel"), mat("Brass"), mat("Copper")))
+MAGAZINES["VZ58Mag30"] = ("VZ58MAG", vz58_30.COLLECTION,
+                          lambda m: vz58_30.place(vz58_30.COLLECTION, m.to_translation(),
+                                                  mat("VZ58Alloy"), mat("SteelCase"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 

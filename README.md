@@ -49,6 +49,7 @@ weapons/
                        the SG 550's clear 30-round magazine (sg550_30)
                        the Galil's 35-round steel magazine (galil_35)
                        the M14's 20-round steel magazine (m14_20)
+                       the vz. 58's 30-round light alloy magazine (vz58_30)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
                        the 3-9x hunting scope with a one inch tube (scope_3x9)
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
@@ -58,6 +59,7 @@ weapons/
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
                        imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
+                       vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
@@ -142,6 +144,7 @@ takes one has it in an option collection, hidden on the master:
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS, G36K, G36C (`Suppressor_C`) | `Suppressor` |
 | Rifle suppressor | SG 552, SG 551 (`Suppressor_551`) | `Suppressor` |
 | Rifle suppressor | Galil SAR, its ARM front end (`Suppressor_ARM`) | `Suppressor` |
+| Rifle suppressor | vz. 58 (it slips over the muzzle nut) | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), SIG P226, HK Mark 23 (parented to the barrel), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
@@ -180,6 +183,12 @@ in place of its own front end, and `--options Front_ARM,Suppressor_ARM` adds the
 stock, turn `GALIL_Stock` 180 degrees about Z; its origin is on the hinge. To work the bolt, turn
 `GALIL_Selector` 18 degrees about X, so that it uncovers the handle's slot, then move
 `GALIL_BoltCarrier` 86 mm to the rear.
+
+The vz. 58 is the P with its fixed stock. `--options Stock_Folding` shows it with the V's metal one
+instead. To fold that, turn `VZ58_FoldingStock` 180 degrees about the hinge pin, which leans a little to
+the rear: the axis is (0, 0.0706, 0.9975). To work the bolt, move `VZ58_BoltCarrier` 96 mm to the rear.
+The selector is set to automatic, as in the picture it was built from; turn `VZ58_Selector` 90 degrees
+about X for safe. To take the magazine out, first turn `VZ58_MagCatch` -14 degrees about X.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
