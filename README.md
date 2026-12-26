@@ -53,6 +53,7 @@ weapons/
                        the vz. 58's 30-round light alloy magazine (vz58_30)
                        the RPK's 40-round magazine and 75-round drum (ak762_rpk)
                        the AK-103's 30-round black plastic magazine (ak762_plastic)
+                       the Saiga-12's 8-round black plastic box magazine (saiga12_8)
                        the MAC-10's 30-round .45 magazine (mac10_30)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
@@ -82,6 +83,7 @@ weapons/
                        vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
                        sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
+                       saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
   lmgs/                m249_saw, pkm
                        rpk (40-round magazine; the 75-round drum as an option)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
@@ -316,6 +318,13 @@ are its children and follow. The extractor and shells then lift 6 mm along the b
 `SawnOff_ShellLeft` and `SawnOff_ShellRight` draw straight out. `SawnOff_TriggerFront` (right barrel) and
 `SawnOff_TriggerRear` (left) each turn 11 degrees about X. `SawnOff_Safety` slides 5 mm forward along the
 tang.
+
+The Saiga-12K's stock folds to the gun's left: turn `SAIGA12_Stock` -180 degrees about
+(0, 0.0541, 0.9985), through its own origin; its lid, butt plate and sling loop follow. To work the bolt,
+turn `SAIGA12_Selector` 20.7 degrees about X, then move `SAIGA12_BoltCarrier` 86 mm to the rear; the flap
+that closes the port is its child. With the selector up, its thumb piece stops the handle. `SAIGA12_Trigger`
+turns up to -14 degrees about X and `SAIGA12_MagCatch` 12 degrees. The magazine leaves straight down. The
+stock and grip are shared with the AK-103, in `weapon_kit.ak.folding_stock` and `weapon_kit.ak.black_grip`.
 
 The M1911A1's moving parts sit on their own pivots and move along or about X, Y and Z. To lock the
 slide open, move `M1911A1_Slide` 48.2 mm back (its sights, bushing and spring plug follow), turn

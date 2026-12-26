@@ -20,6 +20,7 @@ from magazines import ak762_rpk
 from magazines import vss_9x39
 from magazines import ak762_plastic
 from magazines import mac10_30
+from magazines import saiga12_8
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -98,6 +99,7 @@ MAGAZINES["Vss939Mag10"] = ("VSSMAG10", vss_9x39.MAG10.collection,
                             lambda m: vss_9x39.MAG10.place(vss_9x39.MAG10.collection, m.to_translation(), mat))
 MAGAZINES[ak762_plastic.SET] = (ak762_plastic.PREFIX, ak762_plastic.COLLECTION, lambda m: ak762_plastic.place(m, mat))
 MAGAZINES[mac10_30.SET] = (mac10_30.PREFIX, mac10_30.COLLECTION, lambda m: mac10_30.place(m, mat))
+MAGAZINES[saiga12_8.SET] = (saiga12_8.PREFIX, saiga12_8.COLLECTION, lambda m: saiga12_8.place(m, mat))
 SPACING = 0.30
 CEILING = 3277
 

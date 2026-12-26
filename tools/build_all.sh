@@ -67,6 +67,7 @@ remington_870|weapons/shotguns/remington_870|--bake --out MASTERS/remington_870_
 franchi_spas12|weapons/shotguns/franchi_spas12|--bake --out MASTERS/spas12_master.blend|spas12_master.blend|weapon
 benelli_m4|weapons/shotguns/benelli_m4|--bake --out MASTERS/xm1014_master.blend|xm1014_master.blend|weapon
 sawn_off|weapons/shotguns/sawn_off|--bake --out MASTERS/sawn_off_master.blend|sawn_off_master.blend|weapon
+saiga_12|weapons/shotguns/saiga_12|--bake --out MASTERS/saiga_12_master.blend|saiga_12_master.blend|weapon
 m249_saw|weapons/lmgs/m249_saw|--bake --out MASTERS/m249_saw_master.blend|m249_saw_master.blend|weapon
 pkm|weapons/lmgs/pkm|--bake --out MASTERS/pkm_master.blend|pkm_master.blend|weapon
 rpk|weapons/lmgs/rpk|--bake --out MASTERS/rpk_master.blend|rpk_master.blend|weapon

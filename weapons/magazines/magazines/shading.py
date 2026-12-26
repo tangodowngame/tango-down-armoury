@@ -4,6 +4,7 @@ from . import ak545, ak762, ak_marks, ak_options
 from . import ak762_rpk
 from . import ak762_plastic
 from . import mac10_30
+from . import saiga12_8
 
 PREFIX = "MAG"
 
@@ -99,6 +100,9 @@ FINISHES["AKBlackPlastic"] = dict(base=(0.0230, 0.0231, 0.0242), rough=(0.50, 0.
                                   wear_col=(0.060, 0.060, 0.062), wear_rough=0.44, wear=0.5, grime=0.5, peel=0.15, micro="stipple")
 FINISHES[mac10_30.FINISH] = dict(kit.FINISHES["Blued"], base=(0.0270, 0.0272, 0.0305), rough=(0.38, 0.50), metal=0.45, wear_col=(0.26, 0.26, 0.265),
                                  wear_rough=0.32, wear=0.75, peel=0.1, micro="fine")
+FINISHES[saiga12_8.FINISH] = dict(kit.FINISHES["Polymer"], base=(0.0255, 0.0255, 0.0268), rough=(0.52, 0.64), wear_col=(0.066, 0.066, 0.068), wear=0.5,
+                                  peel=0.1, micro="fine")
+FINISHES[saiga12_8.HULL] = dict(kit.FINISHES["Polymer"], base=(0.165, 0.0125, 0.0100), rough=(0.38, 0.52), wear_col=(0.28, 0.05, 0.04), wear=0.3, grime=0.3)
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -219,6 +223,7 @@ EXTRAS["RPKEnamel"] = _pressed(ak762_rpk.MAGAZINE, crown=0.4)
 EXTRAS["DrumEnamel"] = _drum
 EXTRAS["AKBlackPlastic"] = ak762_plastic.paint
 EXTRAS[mac10_30.FINISH] = mac10_30.paint
+EXTRAS[saiga12_8.FINISH] = saiga12_8.paint
 EXTRAS["M14Steel"] = _rubbed(M14_LIPS, M14_FLOOR, M14_IN_WELL)
 EXTRAS["VZ58Alloy"] = _rubbed(VZ58_LIPS, VZ58_FLOOR, VZ58_IN_WELL)
 HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
@@ -226,6 +231,7 @@ HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZI
            "AKBlued": lambda g, co: ak_marks.stamped_height(g, co, ak762.SLAB_MAGAZINE),
            "AKWaffle": lambda g, co: ak_marks.stamped_height(g, co, ak762.WAFFLE_MAGAZINE)}
 HEIGHTS["AKBlackPlastic"] = ak762_plastic.height
+HEIGHTS[saiga12_8.FINISH] = saiga12_8.height
 
 PROPERTIES = {"STANAG_Mag30": {"rub": 0.5}, "STANAGW_Mag30": {"rub": 0.5},
               "CMAG_Mag100": {"rub": 0.7}, "G3_Mag20": {"rub": 0.6}, "HK33_Mag25": {"rub": 0.6},
@@ -260,7 +266,7 @@ def names():
 
 
 def images():
-    return ak_marks.images()
+    return ak_marks.images() + [saiga12_8.decal().name]
 
 
 def material(finish):
