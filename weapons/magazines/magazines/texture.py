@@ -40,6 +40,7 @@ SETS["Vss939Mag10"] = ("_Mag10", "_Rounds")
 SETS["Saiga12Mag8"] = ("_Mag8", "_Lips", "_Shells")
 SETS["MP7Mag40"] = ("_Mag40", "_Fittings", "_Rounds")
 SETS["MP7Mag20"] = ("_Mag20", "_Fittings", "_Rounds")
+SETS["HK21Box100"] = ("_Box100", "_Belt", "_LooseBelt")
 
 BAKE = "blender -b --factory-startup --python weapons/magazines/build.py -- %s"
 

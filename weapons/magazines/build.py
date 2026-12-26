@@ -22,6 +22,7 @@ from magazines import ak762_plastic
 from magazines import mac10_30
 from magazines import saiga12_8
 from magazines import mp7_46x30
+from magazines import hk21_100
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -102,6 +103,7 @@ MAGAZINES[ak762_plastic.SET] = (ak762_plastic.PREFIX, ak762_plastic.COLLECTION, 
 MAGAZINES[mac10_30.SET] = (mac10_30.PREFIX, mac10_30.COLLECTION, lambda m: mac10_30.place(m, mat))
 MAGAZINES[saiga12_8.SET] = (saiga12_8.PREFIX, saiga12_8.COLLECTION, lambda m: saiga12_8.place(m, mat))
 MAGAZINES.update({o.set: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat)) for o in mp7_46x30.MAGAZINES})
+MAGAZINES[hk21_100.SET] = (hk21_100.PREFIX, hk21_100.COLLECTION, lambda m: hk21_100.place(m, mat))
 SPACING = 0.30
 CEILING = 3277
 

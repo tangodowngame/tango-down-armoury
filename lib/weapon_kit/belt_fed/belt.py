@@ -12,6 +12,8 @@ Station = namedtuple("Station", "x z along out")
 Link = namedtuple("Link", "pitch radius thick own next strap")
 M27 = Link(pitch=mm(11.7), radius=mm(4.9), thick=mm(0.94), own=((8.0, 14.6), (31.0, 36.0)),
            next=((16.4, 29.4),), strap=(9.7, 34.3))
+M13 = Link(pitch=mm(14.9), radius=mm(5.92), thick=mm(0.9), own=((8.0, 14.4), (33.0, 39.0)),
+           next=((16.6, 31.0),), strap=(9.7, 37.4))
 
 
 def stations(path, pitch, count, start=0.0):
