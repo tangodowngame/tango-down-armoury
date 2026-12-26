@@ -51,6 +51,7 @@ browning_hp|weapons/pistols/browning_hp|--bake --out MASTERS/browning_hp_master.
 tokarev_tt33|weapons/pistols/tokarev_tt33|--bake --out MASTERS/tokarev_tt33_master.blend|tokarev_tt33_master.blend|weapon
 fn_five_seven|weapons/pistols/fn_five_seven|--bake --out MASTERS/fn_five_seven_master.blend|fn_five_seven_master.blend|weapon
 desert_eagle|weapons/pistols/desert_eagle|--bake --out MASTERS/desert_eagle_master.blend|desert_eagle_master.blend|weapon
+colt_python|weapons/pistols/colt_python|--bake --out MASTERS/colt_python_master.blend|colt_python_master.blend|weapon
 hk_mp5|weapons/smgs/hk_mp5|--bake --out MASTERS/mp5_master.blend|mp5_master.blend|weapon
 hk_ump|weapons/smgs/hk_ump|--bake --out MASTERS/ump45_master.blend|ump45_master.blend|weapon
 imi_uzi|weapons/smgs/imi_uzi|--texture --bake --out MASTERS/uzi_master.blend|uzi_master.blend|weapon

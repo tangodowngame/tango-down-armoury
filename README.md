@@ -42,6 +42,7 @@ lib/
                        shapes the shotguns and the newer pistols share, belt_fed/ the linked
                        belt and the feed tray of a belt-fed gun)
   weapon_kit/ak/       AK shapes (sights, gas system, cover, controls, wood) with their sizes as arguments
+  weapon_kit/revolver/ a revolver's cylinder, chambers, ejector and the crane it swings out on, with their sizes as arguments
   weapon_kit/val/      what the AS Val and VSS Vintorez share: receiver, controls, handguard, suppressor and sights
   kit_common.py        shared by the equipment: primitives, materials, high-to-low bake, glb export
   gadget_primitives.py the plain gadgets (no bake)
@@ -65,6 +66,7 @@ weapons/
                        tokarev_tt33 (TT-33 as made after 1947)
                        fn_five_seven (first model of the late 1990s)
                        desert_eagle (IMI Mark XIX in .50 AE, six inch barrel)
+                       colt_python (.357 Magnum revolver, four inch barrel, royal blue with walnut grips)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
   rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
@@ -367,6 +369,13 @@ The IMI Desert Eagle is posed in the same way. To lock its slide open, move `DEa
 bolt's head and the chamber show only in the gap that opens as the slide goes back. With the slide shut
 the hammer cocks at -50 degrees, `DEagle_Trigger` turns 8 degrees and `DEagle_Safety` 10 degrees to safe,
 both levers together. The magazine leaves along the handle: 19.4 mm back for every 120 mm down.
+
+The Colt Python is a revolver, so it has no magazine. To open it, slide `Python_ThumbLatch` 3 mm back and
+turn `Python_Crane` 88 degrees about Y, which swings the cylinder out to the left. `Python_Cylinder` is its
+child and turns on its own axis, also about Y: a chamber lies in line with the bore at every 60 degrees.
+`Python_Ejector` and `Python_Round_1` to `Python_Round_6` are the cylinder's children. With the cylinder out,
+move `Python_Ejector` 19 mm back to push the cases out; hide the rounds, or move them back with it.
+`Python_Hammer` turns -42 degrees about X to cock and `Python_Trigger` 15 degrees about X.
 
 ## Equipment
 
