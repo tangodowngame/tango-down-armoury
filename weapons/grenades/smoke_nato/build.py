@@ -13,8 +13,10 @@ sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 import kit_common as kc
 
 kc.ITEM_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, kc.ITEM_DIR)
+from colours import COLOURS, DEFAULT, asset_name
 
-NAME = "smoke_nato"
+NAME = asset_name(DEFAULT)
 
 
 R_CAN = 0.03175
@@ -59,6 +61,7 @@ PIN_PARTS = ("pin_0", "ring")
 
 SEAM_PHI = math.radians(207)
 TEXT_PHI = math.radians(90)
+WORDS = (("smoke", 0.0150, 0.0800), ("colour", 0.0110, 0.0590), ("type", 0.0110, 0.0330))
 
 
 def can_profile(bead_points, lid_rings=(), rib=False):
@@ -248,7 +251,12 @@ def _rect(x0, y0, x1, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
+def _mirror(width, polys):
+    return polys + [[(width - x, y) for x, y in poly] for poly in polys]
+
+
 _K_UPPER = [(1.95, 4.95), (3.3, 5.6), (6.0, 9.0), (4.3, 9.0)]
+_D_UPPER = [[(1.95, 7.5), (3.7, 7.5), (4.3, 9), (1.95, 9)], [(3.7, 7.5), (4.5, 6.7), (6, 7.3), (4.3, 9)]]
 STENCIL = {
     "S": (5.5, [_rect(0, 7.5, 5.5, 9), _rect(0, 5.7, 1.5, 7.05), _rect(0, 3.75, 5.5, 5.25),
                 _rect(4.0, 1.95, 5.5, 3.3), _rect(0, 0, 5.5, 1.5)]),
@@ -264,6 +272,19 @@ STENCIL = {
     "I": (1.5, [_rect(0, 0, 1.5, 9)]),
     "L": (5.0, [_rect(0, 0, 1.5, 9), _rect(1.95, 0, 5, 1.5)]),
     "T": (6.0, [_rect(0, 7.5, 6, 9), _rect(2.25, 0, 3.75, 7.05)]),
+    "R": (6.0, [_rect(0, 0, 1.5, 9), *_D_UPPER, [(4.5, 5.85), (6, 5.4), (6, 7.3), (4.5, 6.7)],
+                [(3.9, 5.25), (4.4, 3.75), (6, 5.4), (4.5, 5.85)], [(1.95, 3.75), (4.4, 3.75), (3.9, 5.25), (1.95, 5.25)],
+                [(2.8, 3.3), (4.4, 0), (6, 0), (4.4, 3.3)]]),
+    "D": (6.0, [_rect(0, 0, 1.5, 9), *_D_UPPER, [(4.5, 2.3), (6, 1.7), (6, 7.3), (4.5, 6.7)],
+                *([(x, 9 - y) for x, y in poly] for poly in _D_UPPER)]),
+    "G": (6.0, [_rect(0, 0, 1.5, 9), _rect(1.5, 7.5, 2.75, 9), _rect(3.25, 7.5, 6, 9), _rect(4.5, 6.2, 6, 7.5),
+                _rect(1.5, 0, 2.75, 1.5), _rect(3.25, 0, 4.5, 1.5), _rect(4.5, 0, 6, 4.7), _rect(3.25, 3.2, 4.5, 4.7)]),
+    "N": (6.5, [_rect(0, 0, 1.5, 9), _rect(5, 0, 6.5, 9), [(1.95, 9), (1.95, 5.6), (4.55, 0), (4.55, 3.4)]]),
+    "Y": (7.0, [*_mirror(7.0, [[(0, 9), (1.65, 9), (3.35, 4.2), (2.45, 4.2)]]), _rect(2.75, 0, 4.25, 3.75)]),
+    "W": (9.0, _mirror(9.0, [[(0, 9), (1.5, 9), (2.55, 0), (1.45, 0)], [(2.9, 0), (3.7, 0), (4.35, 7), (3.5, 7)]])),
+    "H": (6.0, [_rect(0, 0, 1.5, 9), _rect(1.95, 3.75, 4.05, 5.25), _rect(4.5, 0, 6, 9)]),
+    "C": (5.5, [_rect(0, 0, 1.5, 9), _rect(1.5, 7.5, 2.75, 9), _rect(3.25, 7.5, 5.5, 9), _rect(4, 6, 5.5, 7.5),
+                _rect(1.5, 0, 2.75, 1.5), _rect(3.25, 0, 5.5, 1.5), _rect(4, 1.5, 5.5, 3)]),
 }
 
 
@@ -293,17 +314,17 @@ def stencil_text(name, text, cap_height, phi_centre, y_centre, radius, relief, m
     return kc._link(name, bm, mat)
 
 
-def materials():
-    paint = kc.pbr("smoke_paint", kc.hex_colour("#4a5230"), 0.0, 0.6)
+def materials(look):
+    paint = kc.pbr("smoke_paint", kc.hex_colour(look["can"]), 0.0, 0.6)
     kc.variation(paint, scale=0.035, colour=0.22, roughness=0.12, seed=1.0)
     kc.bump(paint, "noise", pitch=0.0016, depth=0.00018)
     kc.edge_wear(paint, colour=kc.hex_colour("#7d7f78"), width=0.0007)
-    lid = kc.pbr("smoke_lid", kc.hex_colour("#7a3fa6"), 0.0, 0.55)
+    lid = kc.pbr("smoke_lid", kc.hex_colour(look["lid"]), 0.0, 0.55)
     kc.variation(lid, scale=0.02, colour=0.2, roughness=0.1, seed=2.0)
     kc.bump(lid, "noise", pitch=0.0014, depth=0.00015)
     kc.edge_wear(lid, colour=kc.hex_colour("#7d7f78"), width=0.0006)
     dark = kc.pbr("smoke_hole", kc.hex_colour("#0b0b0a"), 0.0, 0.8)
-    ink = kc.pbr("smoke_ink", kc.hex_colour("#8744b8"), 0.0, 0.6)
+    ink = kc.pbr("smoke_ink", kc.hex_colour(look["ink"]), 0.0, 0.6)
     kc.variation(ink, scale=0.01, colour=0.25, roughness=0.1, seed=4.0)
     fuze = kc.pbr("smoke_fuze", kc.hex_colour("#5c6157"), 0.85, 0.45)
     kc.variation(fuze, scale=0.01, colour=0.25, roughness=0.12, seed=7.0)
@@ -405,14 +426,19 @@ def lay_out_uv(low):
                 uv[li].uv = (left + x * (1 - pad - left), pad + y * strip)
 
 
-def build_high(m):
+def build_high(m, colour):
     high = []
     body = can_body("hi_body", 128, 8, 24, [m["paint"], m["lid"], m["dark"]], rib=True)
+    if colour != DEFAULT:
+        # The hole paint also catches wedges of the underside; the accepted violet textures have them, so it keeps them.
+        for poly in body.data.polygons:
+            if poly.center.z < 0.0001:
+                poly.material_index = 0
     kc.bevel(body, 0.0003, segments=2, angle=35)
     high.append(body)
     high.append(seam("hi_seam", m["paint"]))
-    high.append(stencil_text("hi_text_smoke", "SMOKE", 0.0150, TEXT_PHI, 0.0800, R_CAN, 0.0005, m["ink"]))
-    high.append(stencil_text("hi_text_colour", "VIOLET", 0.0110, TEXT_PHI, 0.0590, R_CAN, 0.0005, m["ink"]))
+    for word, (part, height, y) in zip(COLOURS[colour]["words"], WORDS):
+        high.append(stencil_text("hi_text_" + part, word, height, TEXT_PHI, y, R_CAN, 0.0005, m["ink"]))
     for part in build_fittings(m, "high"):
         kc.bevel(part, 0.0002, segments=2, angle=35)
         high.append(part)
@@ -630,20 +656,15 @@ def check_ring(ring_low):
         raise SystemExit("smoke_nato: the ring's axis is not socket.pin's Z (%.2f mm off)" % (off * 1000))
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--tag", default="v1")
-    parser.add_argument("--bake", action="store_true")
-    parser.add_argument("--low", action="store_true", help="also render the unbaked low mesh")
-    args = parser.parse_args(argv)
-
+def build(colour, args):
+    global NAME
+    NAME = asset_name(colour)
     kc.VIEWS["seam"] = ((-math.sin(SEAM_PHI), 0.0, -math.cos(SEAM_PHI)), (0, 1, 0))
     kc.VIEWS["lever"] = ((-0.45, -0.30, -0.84), (0, 1, 0))
 
     kc.reset_scene()
-    m = materials()
-    high = build_high(m)
+    m = materials(COLOURS[colour])
+    high = build_high(m, colour)
     low = build_low()
 
     sockets, expected = make_sockets()
@@ -694,5 +715,18 @@ def main():
     print("smoke_nato: low %d tris, %s mm" % (kc.tris(pieces), kc.dimensions_mm(pieces)))
     if not result["pass"]:
         raise SystemExit("smoke_nato: QA failed")
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tag", default="v1")
+    parser.add_argument("--bake", action="store_true")
+    parser.add_argument("--low", action="store_true", help="also render the unbaked low mesh")
+    parser.add_argument("--colour", default=DEFAULT, help="one or more of %s, with commas between" % ", ".join(COLOURS))
+    args = parser.parse_args(argv)
+    for colour in args.colour.split(","):
+        build(colour, args)
+
 
 main()

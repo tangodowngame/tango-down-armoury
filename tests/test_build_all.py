@@ -105,6 +105,24 @@ class BuildAllPathsTest(unittest.TestCase):
         aug = builds[0]
         self.assertTrue(aug[aug.index("--out") + 1].endswith("/masters/aug_master.blend"))
 
+    def test_smoke_colours_are_baked_together_and_shown_in_one_picture_of_their_own(self):
+        with tempfile.TemporaryDirectory() as out:
+            result, logs, commands = self.run_build("--out-dir", out, "--layout", "armoury",
+                                                    "smoke_nato", "smoke_colours")
+        self.assertEqual(result.returncode, 0, result.stdout + logs)
+        self.assertEqual(len(commands), 4)
+        violet, violet_shot, colours, row = commands
+        script = "weapons/grenades/smoke_nato/build.py"
+        self.assertEqual([c[c.index("--python") + 1] for c in (violet, colours)], [script, script])
+        self.assertNotIn("--colour", violet)
+        self.assertIn("--bake", colours)
+        self.assertEqual(colours[colours.index("--colour") + 1], "red,green,yellow,white")
+        self.assertTrue(violet_shot[violet_shot.index("--out") + 1].endswith("/smoke_nato/screenshot.png"))
+        self.assertTrue(row[row.index("--out") + 1].endswith("/smoke_nato/screenshot_colours.png"))
+        self.assertEqual(row[row.index("--glb") + 1].split(","),
+                         [f"{out}/equipment/smoke_nato{suffix}.glb"
+                          for suffix in ("", "_red", "_green", "_yellow", "_white")])
+
 
 if __name__ == "__main__":
     unittest.main()

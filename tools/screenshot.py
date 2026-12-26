@@ -4,7 +4,9 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
-VIEWS = {"weapon": (0.85, -0.38, 0.32), "row": (1.0, -0.22, 0.18), "kit": (0.62, 0.6, 0.5)}
+VIEWS = {"weapon": (0.85, -0.38, 0.32), "row": (1.0, -0.22, 0.18), "kit": (0.62, 0.6, 0.5),
+         "kit_row": (1.0, -0.12, 0.42)}
+ROW_GAP = 0.02
 
 
 def arg(argv, name, default=None):
@@ -15,6 +17,23 @@ def renders(ob):
     if ob.type != "MESH" or ob.hide_render or not ob.visible_get():
         return False
     return not any(c.hide_render for c in ob.users_collection)
+
+
+def import_row(paths):
+    """Stand several glbs side by side, first on the left in the row views."""
+    at = 0.0
+    for path in paths:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=path)
+        if len(paths) == 1:
+            return
+        bpy.context.view_layer.update()
+        new = [o for o in bpy.data.objects if o not in before]
+        ys = [(o.matrix_world @ Vector(c)).y for o in new if o.type == "MESH" for c in o.bound_box]
+        for o in new:
+            if o.parent is None:
+                o.location.y += at - min(ys)
+        at += max(ys) - min(ys) + ROW_GAP
 
 
 def world(scene):
@@ -55,7 +74,7 @@ def main():
     glb = arg(argv, "--glb")
     if glb:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        bpy.ops.import_scene.gltf(filepath=glb)
+        import_row(glb.split(","))
     scene = bpy.context.scene
     for ob in [o for o in scene.objects if o.type in ("CAMERA", "LIGHT")]:
         bpy.data.objects.remove(ob)

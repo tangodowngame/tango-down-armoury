@@ -87,6 +87,7 @@ heartbeat_sensor|equipment/devices/heartbeat_sensor|heartbeat_sensor.glb|build.p
 pouch_medkit|equipment/pouches/pouch_medkit|pouch_medkit.glb|build.py
 pouch_electronics|equipment/pouches/pouch_electronics|pouch_electronics.glb|build.py
 pouch_smoke|equipment/pouches/pouch_smoke|pouch_smoke.glb|build.py
+smoke_colours|weapons/grenades/smoke_nato|smoke_nato.glb,smoke_nato_red.glb,smoke_nato_green.glb,smoke_nato_yellow.glb,smoke_nato_white.glb|build.py|--colour red,green,yellow,white|screenshot_colours.png|kit_row
 breaching_charge|equipment/devices/breaching_charge|breaching_charge.glb|build.py
 door_camera|equipment/devices/door_camera|camera.glb|build.py
 EOF
@@ -118,18 +119,20 @@ while IFS='|' read -r name folder args master view; do
 done <<< "$WEAPONS"
 
 # build_kit DIR NAME...: the equipment and armour entries on stdin, their glbs written to DIR.
+# An entry can go on to give more build options, a picture of its own and that picture's view. The picture shows
+# every glb the entry names, so smoke_colours needs smoke_nato built first.
 build_kit() {
   local dir=$1; shift
-  while IFS='|' read -r name folder glb script; do
+  while IFS='|' read -r name folder glb script args shot view; do
     selected "$name" "$@" || continue
     log=$OUT/logs/$name.log
     echo "== $name: building"
-    extra=""
-    grep -q 'kit_common' "$folder/$script" && extra="-- --tag repo --bake"
+    extra=""; shot=${shot:-screenshot.png}
+    grep -q 'kit_common' "$folder/$script" && extra="-- --tag repo --bake $args"
     if "$BLENDER" -b --factory-startup --python "$folder/$script" $extra > "$log" 2>&1 \
        && "$BLENDER" -b --factory-startup --python tools/screenshot.py \
-            -- --glb "$dir/$glb" --out "$REPO/$folder/screenshot.png" --view kit >> "$log" 2>&1; then
-      echo "   ok: $folder/screenshot.png"
+            -- --glb "$dir/${glb//,/,$dir/}" --out "$REPO/$folder/$shot" --view "${view:-kit}" >> "$log" 2>&1; then
+      echo "   ok: $folder/$shot"
     else
       echo "   FAILED: see $log"; failed+=("$name")
     fi

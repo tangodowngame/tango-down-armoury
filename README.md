@@ -94,6 +94,7 @@ weapons/
                        rpk (40-round magazine; the 75-round drum as an option)
   launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
+                       smoke_nato_red, _green, _yellow and _white (smoke_nato's build with --colour)
 equipment/
   optics/              binoculars, goggles
   devices/             heartbeat_sensor, breaching_charge, door_camera
