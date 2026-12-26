@@ -3,7 +3,7 @@ three sunk panels down each side. The round counts are on its left and peep hole
 Origin: the middle of its back edge where it leaves the grip. Its front is towards -Y."""
 from mathutils import Matrix
 
-from weapon_kit import markings, mesh, wear
+from weapon_kit import markings, mesh, slivers, wear
 from weapon_kit.maker import Maker
 from weapon_kit.markings import Decal
 from weapon_kit.pistol import magazine as box
@@ -66,14 +66,14 @@ def _sides(bm):
                 rings.append([(s * x, mm(y0), z0), (s * x, mm(y1), z0), (s * x, mm(y1), z1), (s * x, mm(y0), z1)])
             mesh.loft(bm, rings)
     for y, z in HOLES:
-        across(bm, (mm(y), mm(z)), HOLE_R, -HALF + mm(1.8), -HALF - mm(2), 14)
+        across(bm, (mm(y), mm(z)), HOLE_R, -HALF + mm(3.0), -HALF - mm(2), 14)
 
 
 def _rounds(bm):
     for side, drop in ROUNDS:
         round9.build(bm, (side * ROUND_X, -mm(2.7), TOP_ROUND - mm(drop)), 2.0, 0, 1, segs=12)
     for y, z in HOLES:  # the cases behind the peep holes
-        across(bm, (mm(y), mm(z)), HOLE_R + mm(0.4), -HALF + mm(3.4), -HALF + mm(1.0), 8)
+        across(bm, (mm(y), mm(z)), HOLE_R + mm(0.4), -HALF + mm(4.4), -HALF + mm(1.6), 8)
 
 
 _made = []
@@ -111,6 +111,7 @@ def place(at, mat, prefix=PREFIX, collection=COLLECTION):
     """`at` is the matrix of the origin."""
     make = Maker(prefix, collection)
     body = make("Mag30", _body, mat(FINISH), 0.3, angle=40, segments=1, first=(_room,), cut=_sides)
+    slivers.clear(body)
     rounds = make("Rounds", _rounds, [mat("Brass"), mat("Copper")], 0.1, angle=179, segments=1, parent=body)
     crease(rounds, 40)
     body.location = Matrix(at).to_translation()

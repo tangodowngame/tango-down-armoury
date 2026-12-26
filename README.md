@@ -59,6 +59,7 @@ weapons/
                        the HK21E's 100-round box with its belt, and a loose 25-round belt (hk21_100)
                        the MP7's smoky 40 and 20-round magazines (mp7_46x30)
                        the TEC-9's 32-round 9 mm magazine (tec9_32)
+                       the Steyr TMP's 30-round 9 mm magazine (tmp_30)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
                        the Barrett M82's 10-round steel magazine (m82_10) and its .50 BMG round (round50)
@@ -77,6 +78,7 @@ weapons/
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
                        hk_mp7 (the first MP7 of 2001, before the A1; 20-round magazine, red dot and suppressor as options)
                        tec_9 (Intratec TEC-9 as made after 1987, full size with its pierced barrel shroud)
+                       steyr_tmp (Steyr TMP with its front grip; long barrel sleeve and suppressor as options)
   rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
@@ -364,6 +366,12 @@ collection `Mag_40` and show `Mag_20`; the red dot is `Sight_M68` and the suppre
 To work the TEC-9's action, move `TEC9_Bolt` 66 mm to the rear; the cocking handle follows along its slot, and
 the top round shows through the port. `TEC9_Trigger` turns 10 degrees about X and `TEC9_MagCatch` 6. The
 magazine leaves straight down. It has no options.
+
+To work the Steyr TMP's action, move `TMP_Bolt` and `TMP_CockingHandle` 38 mm to the rear together.
+`TMP_Trigger` turns 8 degrees about X. `TMP_Selector` slides 3 mm to either side, `TMP_MagCatch` 1.2 mm to
+the right, `TMP_BoltCatch` 3 mm up and `TMP_TakedownLatch` 3 mm down. The magazine leaves straight down. The
+collection `Barrel_Sleeve` holds the long sleeve and `Suppressor` the suppressor; both screw onto the same
+thread, so show one at a time.
 
 The sawn-off shotgun is an IZh-43 cut to 305 mm of barrel. To open it, turn `SawnOff_TopLever` 30 degrees
 about Z, to the right, and `SawnOff_Barrels` 36 degrees about X; the fore-end, extractor and both shells
