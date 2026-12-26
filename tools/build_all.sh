@@ -34,6 +34,7 @@ ak_47|weapons/rifles/ak_47|--bake --out MASTERS/ak_47_master.blend|ak_47_master.
 sig_sg552|weapons/rifles/sig_sg552|--bake --out MASTERS/sig_sg552_master.blend|sig_sg552_master.blend|weapon
 imi_galil|weapons/rifles/imi_galil|--bake --out MASTERS/imi_galil_master.blend|imi_galil_master.blend|weapon
 vz_58|weapons/rifles/vz_58|--bake --out MASTERS/vz_58_master.blend|vz_58_master.blend|weapon
+l85a1|weapons/rifles/l85a1|--bake --out MASTERS/l85a1_master.blend|l85a1_master.blend|weapon
 glock_17|weapons/pistols/glock_17|--bake --out MASTERS/glock_master.blend|glock_master.blend|weapon
 hk_usp|weapons/pistols/hk_usp|--bake --out MASTERS/usp_master.blend|usp_master.blend|weapon
 makarov_pm|weapons/pistols/makarov_pm|--bake --out MASTERS/makarov_master.blend|makarov_master.blend|weapon

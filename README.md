@@ -61,6 +61,7 @@ weapons/
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
                        imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
                        vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
+                       l85a1 (L85A1 as first issued; the SUSAT sight as an option)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
   shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
@@ -191,6 +192,11 @@ instead. To fold that, turn `VZ58_FoldingStock` 180 degrees about the hinge pin,
 the rear: the axis is (0, 0.0706, 0.9975). To work the bolt, move `VZ58_BoltCarrier` 96 mm to the rear.
 The selector is set to automatic, as in the picture it was built from; turn `VZ58_Selector` 90 degrees
 about X for safe. To take the magazine out, first turn `VZ58_MagCatch` -14 degrees about X.
+
+The L85A1 has its carry handle and front sight; `--options Sight_SUSAT` shows it with the SUSAT in place
+of both. To work the bolt, turn `L85A1_DustCover` -150 degrees about Y, so that it hangs clear of the
+cocking handle, then move `L85A1_BoltCarrier` 85 mm to the rear. To open the handguard's top cover, turn
+`L85A1_TopCover` 110 degrees about Y.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
