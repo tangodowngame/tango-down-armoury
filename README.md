@@ -203,9 +203,11 @@ cocking handle, then move `L85A1_BoltCarrier` 85 mm to the rear. To open the han
 `L85A1_TopCover` 110 degrees about Y.
 
 The M70AB2 has its stock extended. To fold it, turn `M70_StockArms` -176 degrees about X, then
-`M70_ButtPlate`, its child, 74 degrees about X. Turn the plate before the arms pass the magazine, or the two
-meet on the way. To raise the grenade sight, turn `M70_GrenadeSight` 87 degrees about X. To work the bolt,
-turn `M70_Selector` 20.7 degrees about X, then move `M70_BoltCarrier` 86 mm to the rear.
+`M70_ButtPlate`, its child, 74 degrees about X. It lies clear of the magazine once folded, but the butt
+plate passes through the magazine on the way, so an animation has to take the magazine out first. Leave
+the selector up while the stock is folded, as it meets the right arm when it is down. To raise the grenade
+sight, turn `M70_GrenadeSight` 87 degrees about X. To work the bolt, turn `M70_Selector` 20.7 degrees about
+X, then move `M70_BoltCarrier` 86 mm to the rear.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
