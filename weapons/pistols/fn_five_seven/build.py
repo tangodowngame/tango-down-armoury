@@ -27,7 +27,7 @@ def build():
 
 
 def texture():
-    return kit.texture(texsets.TEXSETS, None, True, None, shading.names(), markings.names(), apart=True)
+    return kit.texture(texsets.TEXSETS, texsets.BOOSTS, True, None, shading.names(), markings.names(), apart=True)
 
 
 def measure(gun):

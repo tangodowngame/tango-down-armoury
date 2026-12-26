@@ -18,3 +18,5 @@ SLIDE = _names("Slide", "GripPads", "SlidePins", "Breech", "RearSight", "FrontSi
 FRAME = _names("Frame", "Trigger", "MagazineCatch", "Floorplate")
 
 TEXSETS = TextureSets(PREFIX, TEXTURES, {"Slide": SLIDE, "Frame": FRAME})
+# two pins this small can fall side by side, too thin a strip for the packer to accept
+BOOSTS = {PREFIX + "_SlidePins": (lambda face: True, 1.7)}

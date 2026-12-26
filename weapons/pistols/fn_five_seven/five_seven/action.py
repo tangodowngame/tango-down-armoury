@@ -1,16 +1,19 @@
 """Trigger, slide stop, takedown lever, magazine catch and pins."""
+import bmesh
+
 from weapon_kit import mesh
 from weapon_kit.pistol import TURNED, controls, fine_cut, fuse
-from weapon_kit.pistol.relief import spline
 
 from . import frame, shading
+from .curve import curve
 from .frame import FRAME_HALF, RELIEF, P, Y, Z, made, mm, outline
-from .receiver import PIN_SINK
+from .receiver import PIN_SINK, STOP_FLOOR, TAKEDOWN_FLOOR
 
 F = FRAME_HALF
 # the blade, down its back and up its front
-TRIGGER = [(208, 118)] + spline(((211.4, 122.4), (215.4, 128.6), (218.6, 136), (222, 144), (226.6, 152.4), (232.2, 160.4), (238.6, 166.6), (244.8, 169.8)), 1) + \
-    spline(((246.6, 168.2), (245.4, 164.8), (241.4, 158.6), (236.6, 150), (232.8, 140), (230.2, 130), (229.2, 121)), 1) + [(228.8, 108), (222, 101), (212, 101)]
+TRIGGER_LINE = ((211.6, 122), (215.4, 129), (218.4, 137.4), (222, 146.8), (226.6, 155), (232.2, 162.2), (238, 167.2), (242.6, 169.7), (244.9, 170.3), (246.6, 169.6),
+                (247.1, 168), (246, 165.2), (242.2, 159.8), (237.8, 153), (234, 145.4), (231.2, 137), (229.7, 129), (229.1, 121))
+TRIGGER = [(208, 118), *curve(TRIGGER_LINE, 0.06, 0.2), (228.8, 108), (222, 101), (212, 101)]
 TRIGGER_HALF = 3.9
 
 STOP_STEM = ((127.2, 77.6, 1), (149.8, 77.6, 1), (149.8, 98.2, 1), (127.2, 98.2, 1))
@@ -51,8 +54,9 @@ def _tooth(bm):
 
 
 def stud(bm, side, at, x0, x1, r, segs):
-    """A pin's domed end, standing from x0 out to x1."""
-    mesh.lathe(bm, [(0.0, mm(r)), (mm(x1 - x0 - r * 0.38), mm(r)), (mm(x1 - x0 - r * 0.12), mm(r * 0.72)), (mm(x1 - x0), 0.0)], (side * mm(x0), *at), (side, 0, 0), segs)
+    """A pin's domed end, standing from x0 out to x1, open at the buried end."""
+    rings = mesh.lathe(bm, [(0.0, mm(r)), (mm(x1 - x0 - r * 0.38), mm(r)), (mm(x1 - x0 - r * 0.12), mm(r * 0.72)), (mm(x1 - x0), 0.0)], (side * mm(x0), *at), (side, 0, 0), segs)
+    bm.faces.remove(next(f for f in rings[0][0].link_faces if len(f.verts) == segs))
 
 
 def _pins(bm):
@@ -63,14 +67,25 @@ def _pins(bm):
         stud(bm, s, frame.MIDDLE_PIN, F - PIN_SINK - 0.4, F - 0.2, 1.4, 12)
 
 
+def _open_back(ob, x):
+    """Takes off what is buried in the frame, nearer the middle than x."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.co.x < mm(x) for v in f.verts)], context="FACES")
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def build():
     made("Trigger", _trigger, shading.FRAME, 0.2, (0.0, *frame.TRIGGER_PIN), angle=TURNED, segments=1)
     stop = made("SlideStop", fuse(_slab(STOP_STEM, 12.2, 14.8, 0.3, steps=1), _slab(STOP_BAR, 14.0, 19.0, 0.9)), shading.STEEL, 0.2, (0.0, *frame.STOP_PIN),
                 angle=TURNED, segments=1)
     fine_cut(stop, _ribs(((118, 101), (146.6, 100)), 19.0, 8, 16, 0.5, 0.45))
+    _open_back(stop, STOP_FLOOR - 0.05)
     lever = made("TakedownLever", fuse(_slab(TAKEDOWN_PLATE, 12.2, 15.0, 0.3, steps=1), _slab(TAKEDOWN_PAD, 14.4, 17.9, 0.7)), shading.STEEL, 0.2,
                  (0.0, *P(325, 85)), angle=TURNED, segments=1)
     fine_cut(lever, _ribs(((318, 93), (329.6, 93)), 17.9, 5, 18, 0.42, 0.45))
+    _open_back(lever, TAKEDOWN_FLOOR - 0.05)
     catch = made("MagazineCatch", fuse(_slab(CATCH, 10.8, 16.4, 0.6), _slab(CATCH, 10.8, 12.6, 0.4, -1, 1), _tooth), shading.FRAME, 0.2,
                  (0.0, *frame.CATCH_AT), angle=TURNED, segments=1)
     fine_cut(catch, _ribs(((158.6, 186), (180, 186)), 16.4, 8, 20, 0.5, 0.5))

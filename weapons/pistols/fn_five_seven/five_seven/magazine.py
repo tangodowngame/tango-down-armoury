@@ -85,7 +85,7 @@ def _plug(bm):
 def _rounds(bm):
     for i, side in enumerate((-1, 1)):
         z = Z(ROUND_ROW) - mm(STEP) * i
-        round57.build(bm, (side * mm(STAGGER), COLUMN.back(z) - mm(2.6), z), 0.8, segs=12 if i == 0 else 8)
+        round57.build(bm, (side * mm(STAGGER), COLUMN.back(z) - mm(2.6), z), 0.8, segs=12 if i == 0 else 8, headless=i > 0)
 
 
 def build():
