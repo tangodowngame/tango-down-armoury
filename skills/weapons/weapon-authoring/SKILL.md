@@ -57,7 +57,39 @@ lacks is added to the kit. Read `weapon-research` first for the references.
   at 50); a cutter's Boolean removes everything of its own mesh inside it (a screw in a slot
   goes on another object); a detail standing 1 mm or less off the wall it sits on counts as
   z-fighting. Asset QA takes `--no-uv` until the texturing pass makes UVs.
+- Two parts that end on the same plane fail as well: set one back 1.5 mm.
+- Keep any neck more than twice as thick as its bevel. Bevels that meet in the middle leave
+  edges of no length, which only a baking build clears away, so the master and a plain build
+  stop matching (the M24's scope base: a 0.5 mm neck under a 0.3 mm bevel). A bevel beside a
+  tiny sliver can also collapse to nothing across the whole object: remove the sliver
+  (`lib/weapon_kit/slivers.py`) or raise the part's `merge=`.
+- On a shared part, set `use_self = False` on a Boolean cut. With self-intersection on, the
+  faces can come back in a different order from run to run, and saved UVs follow face order,
+  so a gun sometimes stops with "is not the baked one".
 - Reading a picture's numbers (grids, profiles, colour edges) is `reference-measuring`.
+
+## Use what is there
+
+Look here before drawing a part, and add a part another gun could use here, in a file of its
+own, not in the gun's package.
+
+| For | Where | A gun that uses it |
+|---|---|---|
+| The command line, texturing and preview of a new gun | `lib/weapon_kit/gun.py`, `build.py` | `weapons/rifles/hk_33` |
+| Pistol magazine, sights, controls, grip panels, chequering | `lib/weapon_kit/pistol` | `weapons/pistols/beretta_92fs` |
+| Revolver cylinder and crane | `lib/weapon_kit/revolver` | `weapons/pistols/colt_python` |
+| AK receiver, controls, furniture, folding stock, black grip | `lib/weapon_kit/ak` | `weapons/rifles/ak_47`, `ak_103`, `weapons/lmgs/rpk` |
+| HK roller-delayed rifles | `lib/weapon_kit/hk_rifle` | `weapons/rifles/hk_g3`, `weapons/lmgs/hk21` |
+| Belts and feeds | `lib/weapon_kit/belt_fed` | `weapons/lmgs/m249_saw`, `pkm` |
+| Pump and semi-automatic shotguns | `lib/weapon_kit/shotgun` | `weapons/shotguns/benelli_m4` |
+| AS Val and VSS | `lib/weapon_kit/val` | `weapons/marksman/vss_vintorez` |
+| Glued laminate, and thin edge wear | `lib/weapon_kit/laminate.py`, `wear.py` | `weapons/marksman/dragunov_svd`, `weapons/smgs/mac_10` |
+| Small shape helpers | `lib/weapon_kit/shapes.py` | |
+| Magazines and their cartridges | `weapons/magazines/magazines` | |
+| Suppressors, red dot, scopes, foregrip, M203 | `weapons/attachments/attachments` | |
+
+`DayScope` and the scopes built on it (3-9x40, fixed 10x) take their sizes as arguments; a new
+size needs a texture set of its own.
 
 ## Reference models
 
@@ -149,6 +181,15 @@ ride in sits at the same height on both sides).
 - Variants differ in the details he knows: trigger group pictograms per model (PDW safe,
   semi, full), the real stock per variant (the PDW's triangular folder), and HK's naming
   (an SD6 with a fixed stock is an SD5).
+- Grips are raked and shaped, with a waist and a swelling foot: trace the grip from the side
+  photo, never leave an upright block.
+- Shapes that identify a gun (a trigger guard, a grip's outline, a trigger's tip) are fitted
+  curves with enough points. They are seen against the light, so look at `right.jpg` full size
+  for straight segments. Grooves end square: a small end slope catches the light as a dot.
+- An option shows what holds it. Look at every state for a sight, scope or launcher standing on
+  nothing, and at the well from below for a magazine hanging in an open box.
+- Widths come from a front, rear or top picture. A side picture says nothing about them, so list
+  every guessed width in the report.
 - Published figures can contradict each other (SD5 790 against SD6 805 on one tube): say
   which one wins and ask.
 - A control is a shaped part, never a straight bar: the AK's selector is a stamped plate
@@ -168,8 +209,23 @@ ride in sits at the same height on both sides).
 
 Separate finishes from the first pass, each with a roughness range and a micro-surface
 (lacquer 0.45 to 0.6 orange peel, polymer 0.65 to 0.8 stipple, semi-gloss magazine,
-parkerised barrel); `lib/weapon_kit/shading.py` holds them. Wear: curvature times breakup,
-a few mm wide, dark gunmetal, strongest where hands rub.
+parkerised barrel); `lib/weapon_kit/shading.py` holds them. Wear sits on edges and where hands
+and moving parts rub: pale clouds in the middle of a flat side look like mould. On blued and
+phosphate steel it is a thin even line, so use `lib/weapon_kit/wear.py` (0.55 mm reach); the
+older mask in `shading.py` reaches 2 to 2.5 mm and floods narrow places such as serrations.
+
+What came out wrong most often on the guns of December 2026, measured against the photos:
+
+- **Blued steel is near black, not navy.** On a proof its flats measure about 25 to 32 out of
+  255 with blue a few points above red; the blue shows only in glints. Bare phosphate steel
+  (barrels, flash hiders, bolts) is near black too, not pale grey-green.
+- **Varnished wood** turns into glossy orange if left alone: keep it brown and dull (roughness
+  0.5 to 0.6) with fine grain. Soviet laminate is a dull reddish brown.
+- **Smoked and clear magazines** are dark and about 80% opaque, with the rounds as dim shapes.
+  Bright rounds pull the eye off the gun.
+- **Brass** drawn too yellow looks like plastic: use the material the 5.56 and 7.62 rounds use.
+- Compare a small patch of the proof with the same patch of the photo before changing a
+  colour. Proofs stand on grey and photos on white, which fools the eye.
 
 What the owner corrected on the M4 (3 December 2026):
 
@@ -186,7 +242,7 @@ What the owner corrected on the M4 (3 December 2026):
   windowed body full to the lips. One shared round mesh, brass case and copper bullet; only
   what shows from outside is modelled.
 - **A magazine is its own model**: it keeps its own frame, texture set and bake. Only
-  `weapons/magazines/build.py [set]` bakes the shared magazines' sets (and writes each one's
+  `weapons/magazines/build.py -- SET` bakes the shared magazines' sets (and writes each one's
   UV layout beside it in `weapons/magazines/textures/`); a gun loads them and stops if one
   is missing, never baking them. Prove a gun's bake leaves them alone: bake the gun, then
   `git status weapons/magazines/textures` and compare checksums.
@@ -196,6 +252,13 @@ What the owner corrected on the M4 (3 December 2026):
 - Sets are 2K: `<set>_bc.png`, `_orm.png` (occlusion, roughness, metallic) and `_n.png`, in
   the gun's `textures/` (Git LFS). Texturing returns each set's texel density (`px_per_m`;
   the MP5's build prints it).
+- A shared bake writes over tracked textures, so `weapons/magazines/build.py` and
+  `weapons/attachments/build.py` want the sets by name (`--all` for every one). Run
+  `git status` straight afterwards. A gun's own `--bake` writes over its textures too.
+- UV packing follows the order of collections, so moving a part to another collection means
+  baking that gun again.
+- A mark or edge wear in the wrong place can be a texture lying over itself: `apart=True` in
+  `weapon_kit.build.texture` splits the islands (made for the M1911A1; off by default).
 - A new variant's parts get **their own texture sets**: packed into the shared sets they
   diluted every variant's texel density by 30%. Measure px/m before and after.
 - Resample textures from float, not from an 8-bit buffer converted to linear (pink and
@@ -211,9 +274,13 @@ What the owner corrected on the M4 (3 December 2026):
   clean at 4 mm, folded at 5); test the offset for self-crossings rather than raising
   `--eps`. A long concave flat n-gon under a baked bump draws a crease along the renderer's
   sliver triangle: triangulate it yourself (`BEAUTY`).
-- A change to `lib/weapon_kit` is checked on every gun built on it: rebuild them
-  (`tools/build_all.sh`) and compare. Run `git lfs pull` first, or the set materials'
-  viewport colours differ.
+- QA every option, not only what the master shows: `tools/check_states.py` with the gun's
+  `pictures_<gun>.json`.
+- A change to `lib/weapon_kit`, a shared magazine or an attachment is checked on every gun
+  built on it. A plain build (`build.py -- --out FILE`, no `--bake`, seconds a gun) writes no
+  tracked file: hash it and the master with `tools/meshhash.py` and compare the two lists. Do
+  the same after a rebase. It compares shapes only, so look at a picture if a finish changed.
+  Run `git lfs pull` first, or the set materials' viewport colours differ.
 
 ## When it is approved
 

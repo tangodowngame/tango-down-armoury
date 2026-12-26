@@ -111,6 +111,10 @@ website's armoury page (`skills/publishing/armoury-page`), and again whenever it
   helmet. Moving `socket.head` 17 mm to fit the operative's face also moved them on the helmet,
   under its brim. Give each mount its own socket (`socket.head` on the face, `socket.mount`
   mating the helmet's `socket.goggles`) and check both poses after any change to either.
+- **A glb cannot hide a part.** An item with two forms (cuffs flat or closed, a knife in or out
+  of its sheath, a set of smoke colours) needs one glb for each form, or each part as its own
+  glb with a common origin or socket. Decide this before the build, and list every glb in
+  `tools/build_all.sh`.
 - **Straps that change shape per mount are shape keys.** The goggles strap has a basis (face,
   no helmet), `on_helmet` and `face_over_helmet`, exported as glTF morph targets on the same
   topology, so the logo UVs hold. The game sets one to 1. Build them against the real helmet

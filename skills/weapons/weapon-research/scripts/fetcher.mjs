@@ -8,9 +8,9 @@ import https from 'node:https';
 import { join } from 'node:path';
 import { Robots } from './robots.mjs';
 
-export const PRODUCT = 'TangoDownWeaponResearch';
-export const USER_AGENT = `${PRODUCT}/1.0 (reference research for modelling weapons in the Tango Down game; ` +
-  'https://github.com/tomaytotomato/tango-down; one request at a time, at least 1 s apart per host)';
+// A plain client name: nothing here tells the sites who is asking or what the pictures are for.
+export const PRODUCT = 'WeaponReferenceResearch';
+export const USER_AGENT = `${PRODUCT}/1.0 (one request at a time, at least 1 s apart per host)`;
 const MIN_GAP_MS = 1100;
 const TIMEOUT_MS = 60000;
 const MAX_REDIRECTS = 5;

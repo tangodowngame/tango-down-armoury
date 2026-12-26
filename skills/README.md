@@ -17,6 +17,8 @@ to the others.
   other armour are then built as kit (`equipment/kit-authoring`).
 - `qa/blender-asset-qa/`: the mesh QA the baked equipment builds run (`scripts/qa_check.py`)
   and the review sheets.
+- `workflow/model-queue/`: working through a list of models with one worker each: the brief,
+  the checks before a model counts as done, joining branches and publishing the batch.
 - `publishing/armoury-page/`: putting an approved model on the website's armoury page, with
   its pictures (`tools/proof.py`), specs, history and options.
 

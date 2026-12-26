@@ -35,9 +35,9 @@ a refusal; do not work around it, and never fill in a value it did not find.
 
 Both sites are read as wikitext through `?action=raw`: IMFDB's API is switched off, and
 Wikipedia's robots.txt disallows `/w/` and `/api/` for unnamed agents. Requests go one at a
-time, at least 1.1 s apart per host, with a descriptive User-Agent. The scripts are the
-original `.mjs` files with one change: `REPO` in `main.mjs` resolves four folders up, to
-this repository's root.
+time, at least 1.1 s apart per host, under a plain client name (`USER_AGENT` in
+`fetcher.mjs`): keep people, accounts and project names out of it. `REPO` in `main.mjs`
+resolves four folders up, to this repository's root.
 
 ## Read the brief
 

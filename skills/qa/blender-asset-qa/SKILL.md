@@ -23,6 +23,9 @@ The baked equipment builds run it: `kc.qa(objects)` in `lib/kit_common.py` impor
    texturing pass has made UVs.
 2. **Fix every entry in `errors`** (table below), then run it again until `"pass": true`.
    Each warning is either fixed or accepted, with the reason given in the report.
+   Then every option: `blender -b MASTER.blend --factory-startup --python-exit-code 1 --python
+   tools/check_states.py -- <folder>/pictures_<id>.json` runs the same check on each state in
+   the picture list, and names objects that no state shows.
 3. **Look, always**: `scripts/review_shots.py -- --objects ... --mode random` (one colour
    per object, so detached pieces stand out), then `--mode wire` for topology. It writes
    `review_sheet.png` beside the `.blend` unless `--out` says otherwise. Open the picture.
@@ -63,7 +66,9 @@ The baked equipment builds run it: `kc.qa(objects)` in `lib/kit_common.py` impor
 
 ## Tuning
 
-- `--eps` is the z-fighting distance. Lower it to 0.0002 for very small parts.
+- `--eps` is the z-fighting distance. A finished model passes at the default 1 mm: move pin
+  heads, plates and levers further out or in, or delete the hidden faces. A lower value (0.0002)
+  helps to find a fault on very small parts, but passing there is not a pass.
 - `--tol` is the contact tolerance for detached parts.
 - `--no-modifiers` checks the base mesh. By default the evaluated mesh is checked, which is
   what gets exported.
@@ -76,3 +81,7 @@ The baked equipment builds run it: `kc.qa(objects)` in `lib/kit_common.py` impor
   meant. A build that leaves its last texture set selected gets a QA of that set only (one
   MP5 run checked 4 parts of 22 and passed). Always pass `--objects` naming every visible
   mesh, and compare the count it reports with the scene's.
+- Blender writes the `.blend` file's full path into the PNGs it renders. `tools/screenshot.py`
+  turns that off; a picture made any other way must not be committed without checking for it.
+- Two builds are compared with `tools/meshhash.py`: same names, counts and shapes means the
+  same model.
