@@ -7,21 +7,24 @@ from weapon_kit.mesh import mm_ as mm
 
 SPEC = dict(base=(0.052, 0.0150, 0.0085), rough=(0.42, 0.56), metal=0.0, wear_col=(0.200, 0.085, 0.038), wear_rough=0.6, wear=0.45, grime=0.5,
             peel=0.10)
-DARK, MID, PALE = (0.034, 0.0090, 0.0055), (0.150, 0.0420, 0.0205), (0.350, 0.1450, 0.0640)
+DARK, MID, PALE = (0.034, 0.0090, 0.0055), (0.132, 0.0365, 0.0180), (0.275, 0.1100, 0.0480)
 # from the bottom up: cell size, flake length and width in mm, share of cells that hold a flake, and
 # how far its tints lean towards the pale end
-LAYERS = ((3.4, 5.0, 1.5, 0.98, 0.30), (2.6, 3.8, 1.2, 0.98, 0.38), (3.8, 5.6, 1.5, 0.95, 0.44), (2.3, 3.2, 0.8, 0.90, 0.40), (4.4, 6.4, 1.6, 0.80, 0.55),
-          (3.1, 4.4, 0.9, 0.75, 0.58), (7.0, 8.6, 1.9, 0.30, 0.80))
+LAYERS = ((3.0, 4.6, 1.3, 0.98, 0.30), (2.3, 3.5, 1.0, 0.98, 0.38), (3.3, 5.0, 1.2, 0.95, 0.44), (2.0, 3.0, 0.7, 0.92, 0.42), (3.8, 5.8, 1.3, 0.80, 0.52),
+          (2.7, 4.0, 0.8, 0.80, 0.55), (6.6, 8.0, 1.7, 0.18, 0.74))
 
 
 def _flat(g, co):
-    """The surface laid out flat: from the side where it faces left or right, from above elsewhere. The
-    change from one to the other is broken up so that it does not show as a line."""
+    """The surface laid out flat: from the side where it faces left or right, from the end where it faces
+    along the rifle, from above elsewhere. The changes between them are broken up so that they do not show
+    as lines."""
     p, n = markings.xyz(g, co), markings.normal(g)
-    facing = g.math("ADD", g.math("ABSOLUTE", n["X"]), g.math("MULTIPLY", g.math("SUBTRACT", g.noise(co, 260.0, detail=2.0), 0.5), 0.35))
-    side = g.math("GREATER_THAN", facing, 0.66)
+    broken = g.math("MULTIPLY", g.math("SUBTRACT", g.noise(co, 260.0, detail=2.0), 0.5), 0.35)
+    side, end = (g.math("GREATER_THAN", g.math("ADD", g.math("ABSOLUTE", n[k]), broken), 0.66) for k in "XY")
+    end = g.math("MULTIPLY", end, g.math("SUBTRACT", 1.0, side))
+    along = g.mixf(end, p["Y"], g.math("ADD", p["Z"], 0.71))
     across = g.mixf(side, g.math("ADD", p["X"], 0.37), p["Z"])
-    return g.node("ShaderNodeCombineXYZ", {"X": p["Y"], "Y": across, "Z": 0.0}).outputs[0]
+    return g.node("ShaderNodeCombineXYZ", {"X": along, "Y": across, "Z": 0.0}).outputs[0]
 
 
 def _flakes(g, flat, k, size, length, width, share):

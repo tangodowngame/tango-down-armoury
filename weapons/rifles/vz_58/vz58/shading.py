@@ -8,9 +8,9 @@ from .frame import PREFIX, mm
 
 FINISHES = {
     # black enamel over phosphate, worn to the steel along its edges
-    "Steel": dict(surfaces.BLUED, base=(0.0195, 0.0200, 0.0215), rough=(0.42, 0.56), metal=0.0, wear=0.95),
+    "Steel": dict(surfaces.BLUED, base=(0.0165, 0.0170, 0.0185), rough=(0.40, 0.54), metal=0.0, wear=0.70),
     "Barrel": dict(surfaces.BLUED, base=(0.0185, 0.0188, 0.0198), rough=(0.44, 0.57), metal=0.15, wear=0.65),
-    "Carrier": dict(surfaces.BLUED, base=(0.032, 0.0322, 0.0325), rough=(0.36, 0.50), metal=0.45, wear=0.85, wear_col=(0.28, 0.275, 0.265)),
+    "Carrier": dict(surfaces.BLUED, base=(0.025, 0.0253, 0.0262), rough=(0.36, 0.50), metal=0.45, wear=0.85, wear_col=(0.28, 0.275, 0.265)),
     "Wood": chips.SPEC,
     "Grip": dict(chips.SPEC, base=(0.066, 0.0225, 0.0110)),
 }
@@ -18,7 +18,7 @@ STEEL, BARREL, CARRIER, WOOD, GRIP = (PREFIX + "_" + n for n in FINISHES)
 
 ENGRAVING = Engraving(markings.decal, mm(12.4), -1.0)
 RUB = {"Receiver": 0.9, "ReceiverPins": 1.0, "TakedownPin": 1.0, "TopCover": 1.0, "BoltCarrier": 0.7, "ChargingHandle": 1.0, "Selector": 1.0,
-       "Trigger": 1.0, "TriggerGuard": 0.9, "CatchSpring": 0.8, "MagCatch": 1.0, "MuzzleNut": 0.9, "Barrel": 0.4, "GasBlock": 0.8, "GuardLatch": 1.0,
+       "Trigger": 1.0, "TriggerGuard": 0.4, "CatchSpring": 0.4, "MagCatch": 1.0, "MuzzleNut": 0.9, "Barrel": 0.4, "GasBlock": 0.8, "GuardLatch": 1.0,
        "SlingLug": 0.8, "SlingRing": 1.0, "FrontSight": 0.9, "FrontSightPost": 0.8, "RearSight": 0.8, "RearSightPin": 0.9, "RearSightLeaf": 0.8,
        "RearSightSlider": 1.0, "GuardPin": 0.9, "Grip": 0.8, "GripPlate": 0.8, "HandguardLower": 0.8, "LowerCap": 0.9, "HandguardUpper": 0.7,
        "UpperCaps": 0.8, "Stock": 0.8, "StockCollar": 0.8, "ButtPlate": 1.0, "StockSlingBar": 1.0, "HingeBracket": 0.9, "HingePin": 1.0,
@@ -27,7 +27,7 @@ MARKED = ("Receiver", "RearSight")
 
 
 def _steel(g, co, m, col, rough, wear):
-    return ENGRAVING.paint(g, co, m, *surfaces.worn(g, co, m, wear, col, rough, satin=(0.031, 0.0317, 0.0335), bare=0.85, keen=1.2))
+    return ENGRAVING.paint(g, co, m, *surfaces.worn(g, co, m, wear, col, rough, satin=(0.028, 0.0287, 0.0305), bare=0.65, keen=1.5))
 
 
 def _plain(g, co, m, col, rough, wear):

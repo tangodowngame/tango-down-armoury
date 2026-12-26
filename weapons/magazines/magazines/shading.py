@@ -86,7 +86,7 @@ FINISHES = {
     "GalilSteel": dict(kit.FINISHES["MagSteel"], base=(0.0215, 0.0218, 0.0225), rough=(0.42, 0.56)),
 }
 FINISHES["M14Steel"] = dict(kit.FINISHES["MagSteel"], base=(0.041, 0.0412, 0.0415), rough=(0.48, 0.62), metal=0.1)
-FINISHES["VZ58Alloy"] = dict(kit.FINISHES["MagSteel"], base=(0.027, 0.0285, 0.032), rough=(0.32, 0.45), wear_col=(0.34, 0.34, 0.35))
+FINISHES["VZ58Alloy"] = dict(kit.FINISHES["MagSteel"], base=(0.019, 0.0200, 0.0225), rough=(0.32, 0.45), wear_col=(0.12, 0.12, 0.125))
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -221,7 +221,7 @@ PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "P
                    "PKMBOX_Strap": {"rub": 0.6}, "PKMBOX_Belt": {"rub": 0.4}})
 PROPERTIES["GALILMAG_Mag35"] = {"rub": 0.7}
 PROPERTIES["M14MAG_Mag20"] = {"rub": 0.7}
-PROPERTIES["VZ58MAG_Mag30"] = {"rub": 0.7}
+PROPERTIES["VZ58MAG_Mag30"] = {"rub": 0.35}
 
 
 def sources():
