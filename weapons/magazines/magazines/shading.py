@@ -1,6 +1,7 @@
 from weapon_kit import shading as kit
 
 from . import ak545, ak762, ak_marks, ak_options
+from . import ak762_rpk
 
 PREFIX = "MAG"
 
@@ -87,6 +88,8 @@ FINISHES = {
 }
 FINISHES["M14Steel"] = dict(kit.FINISHES["MagSteel"], base=(0.041, 0.0412, 0.0415), rough=(0.48, 0.62), metal=0.1)
 FINISHES["VZ58Alloy"] = dict(kit.FINISHES["MagSteel"], base=(0.019, 0.0200, 0.0225), rough=(0.32, 0.45), wear_col=(0.12, 0.12, 0.125))
+FINISHES["RPKEnamel"] = dict(FINISHES["AKEnamel"], base=(0.0180, 0.0183, 0.0195), rough=(0.40, 0.54), wear=0.9)
+FINISHES["DrumEnamel"] = dict(FINISHES["RPKEnamel"])
 
 LIPS = (0.020, 0.026)
 FLOOR = (-0.138, -0.130)
@@ -197,6 +200,8 @@ EXTRAS = {"MagAlu": _rubbed(LIPS, FLOOR, IN_WELL),
           "AKEnamel": _enamel, "AKPlum": _plum, "AKSteel": _ak_steel, "AG4": _ag4,
           "AKNylon": _nylon, "AKBlued": _pressed(ak762.SLAB_MAGAZINE),
           "AKWaffle": _pressed(ak762.WAFFLE_MAGAZINE, crown=0.3), "AG4S": _ag4s}
+EXTRAS["RPKEnamel"] = _pressed(ak762_rpk.MAGAZINE, crown=0.7)
+EXTRAS["DrumEnamel"] = _ak_steel
 EXTRAS["M14Steel"] = _rubbed(M14_LIPS, M14_FLOOR, M14_IN_WELL)
 EXTRAS["VZ58Alloy"] = _rubbed(VZ58_LIPS, VZ58_FLOOR, VZ58_IN_WELL)
 HEIGHTS = {"AKEnamel": lambda g, co: ak_marks.stamped_height(g, co, ak762.MAGAZINE),
@@ -222,6 +227,7 @@ PROPERTIES.update({"PKMBOX_Box100": {"rub": 1.0}, "PKMBOX_Lid": {"rub": 1.0}, "P
 PROPERTIES["GALILMAG_Mag35"] = {"rub": 0.7}
 PROPERTIES["M14MAG_Mag20"] = {"rub": 0.7}
 PROPERTIES["VZ58MAG_Mag30"] = {"rub": 0.35}
+PROPERTIES.update({"AK762RPK_Mag40": {"rub": 0.8}, "AK762DRUM_Mag75": {"rub": 0.8}})
 
 
 def sources():

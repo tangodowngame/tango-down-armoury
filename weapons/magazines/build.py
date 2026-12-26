@@ -16,6 +16,7 @@ from magazines import pkm_100
 from magazines import galil_35
 from magazines import m14_20
 from magazines import vz58_30
+from magazines import ak762_rpk
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -84,6 +85,10 @@ MAGAZINES["M14Mag20"] = ("M14MAG", m14_20.COLLECTION,
 MAGAZINES["VZ58Mag30"] = ("VZ58MAG", vz58_30.COLLECTION,
                           lambda m: vz58_30.place(vz58_30.COLLECTION, m.to_translation(),
                                                   mat("VZ58Alloy"), mat("SteelCase"), mat("Copper")))
+MAGAZINES["AK762Mag40"] = ("AK762RPK", ak762_rpk.BOX,
+                           lambda m: ak762_rpk.place(m, mat("RPKEnamel"), mat("SteelCase"), mat("Copper")))
+MAGAZINES["AK762Drum75"] = ("AK762DRUM", ak762_rpk.DRUM,
+                            lambda m: ak762_rpk.place_drum(m, mat("DrumEnamel"), mat("SteelCase"), mat("Copper")))
 SPACING = 0.30
 CEILING = 3277
 
