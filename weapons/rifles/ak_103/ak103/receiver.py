@@ -22,6 +22,7 @@ RIVETS = ((491, 118), (502, 168.5), (552.5, 143), (732, 141), (847, 149), (908, 
 LEFT_RIVETS = ((552.5, 143), (847, 149), (908, 116.5), (939, 116))
 TRUNNION_RIVET = (939, 91)
 PINS = ((624, 169), (699, 156), (727.5, 162.6))
+LEFT_PINS = (PINS[0], PINS[2])  # the rail's plate covers the other
 RIVET, PIN = mm(3.1), mm(2.7)
 # the opening that the stock's latch shows in
 LATCH = [(471, 137, 1), (512, 136, 4.9), (512, 156, 4.9), (472, 157.6, 1)]
@@ -81,8 +82,8 @@ def _rivets(bm):
 
 
 def _pins(bm):
-    for s in (1, -1):
-        for at in PINS:
+    for s, places in ((-1, PINS), (1, LEFT_PINS)):
+        for at in places:
             stud(bm, s, frame.RECEIVER, P(*at), PIN, mm(1.05), 10)
 
 
