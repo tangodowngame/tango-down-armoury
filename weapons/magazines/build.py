@@ -28,6 +28,7 @@ from magazines import m82_10
 from magazines import tmp_30
 from magazines import wa2000_6
 from magazines import sr25_20
+from magazines import groza_20
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -114,6 +115,7 @@ MAGAZINES[m82_10.SET] = (m82_10.PREFIX, m82_10.COLLECTION, lambda m: m82_10.plac
 MAGAZINES[tmp_30.SET] = (tmp_30.PREFIX, tmp_30.COLLECTION, lambda m: tmp_30.place(m, mat))
 MAGAZINES[wa2000_6.SET] = (wa2000_6.PREFIX, wa2000_6.COLLECTION, lambda m: wa2000_6.place(m, mat))
 MAGAZINES[sr25_20.SET] = (sr25_20.PREFIX, sr25_20.COLLECTION, lambda m: sr25_20.place(m, mat))
+MAGAZINES[groza_20.SET] = (groza_20.PREFIX, groza_20.COLLECTION, lambda m: groza_20.place(m, mat))
 SPACING = 0.30
 CEILING = 3277
 

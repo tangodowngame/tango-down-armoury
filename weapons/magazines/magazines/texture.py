@@ -46,6 +46,7 @@ SETS["M82Mag10"] = ("_Mag10", "_Rounds")
 SETS["TMPMag30"] = ("_Mag30", "_Rounds")
 SETS["WA2000Mag6"] = ("_Mag6", "_Rounds")
 SETS["SR25Mag20"] = ("_Mag20", "_Rounds")
+SETS["GrozaMag20"] = ("_Mag20", "_Rounds")
 
 BAKE = "blender -b --factory-startup --python weapons/magazines/build.py -- %s"
 
