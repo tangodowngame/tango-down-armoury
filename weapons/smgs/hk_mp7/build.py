@@ -30,6 +30,8 @@ def build():
     slim.join_flat("Rail", 0.4)
     for name in ("Receiver", "Stock", "FrontGrip", "EndCap", "BoltCatch"):
         slim.join_flat(name, 1.5)
+    slim.split("Stock", (439.6, 468.0, 496.4), (1290, 1370))
+    slim.split("Receiver", (593.6,), (905, 960))
     slim.slim(BEVELLED, never=("StockRelease", "MagCatch", "Buffer", "SlingLoops"), plain=receiver.PLAIN)
     for magazine, collection in zip(mp7_46x30.MAGAZINES, (frame.MAG, frame.MAG_20)):
         magazine.place(Matrix.Translation(frame.MAG_AT), magazine_shading.material, collection)

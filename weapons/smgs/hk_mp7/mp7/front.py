@@ -22,7 +22,7 @@ HOOK = [(167.6, 279, 0), (165, 296, 0), (162, 309, 1), (164, 319, 2.0), (172, 32
 
 HIDER = [(27.4, 5.3), (31, 6.8), (38, 7.55), (132, 7.55), (133.4, 7.1), (140.6, 6.9), (142, 7.6), (145.6, 7.6), (146.4, 5.7), (153.6, 5.7),
          (155.6, 7.5), (186, 7.5)]
-HIDER_BORE = [(131, 4.7), (36, 4.7), (31, 3.6)]
+HIDER_BORE = [(186, 4.7), (36, 4.7), (31, 3.6)]
 VENT = [(38.5, 0), (60, 1.32), (108, 1.32), (128.5, 0)]
 VENTS = 7  # one faces each side squarely and has none opposite: the picture shows no light through it
 
@@ -52,20 +52,23 @@ def _cap(bm):
         return max(ahead + 2, lerp_line(CAP_CREASE, row)) if row <= 131 else ahead + 2
     mesh.loft(bm, [_side(CAP_MOUTH, lip), _side(full, lambda r: lip(r) + CORNER), _side(CAP_BEND, crease_at), _side(CAP_SIDE, seam)])
     # a tongue across the seam, so that no light shows through it
-    rows = (103.4, 171, 286.6)
-    mesh.prism(bm, [P(seam(r) - 3, r) for r in rows] + [P(seam(r) + 1.3, r) for r in reversed(rows)], -mm(12.6), mm(12.6))
+    rows = (108, 171, 284)
+    mesh.prism(bm, [P(seam(r) - 6, r) for r in rows] + [P(seam(r) + 3.8, r) for r in reversed(rows)], -mm(12.6), mm(12.6))
     mesh.slab(bm, pts(HOOK), -mm(8.0), mm(8.0), mm(1.4), steps=1)
 
 
 def _cap_cuts(bm):
-    mesh.cylinder(bm, (0, Y(140), frame.BORE_Z), (0, Y(300), frame.BORE_Z), mm(8.6), 28)
+    bore = [(0, mm(8.6)), (px(60), mm(8.6)), (px(60), mm(7.7)), (px(160), mm(7.7))]
+    mesh.lathe(bm, bore, (0, Y(140), frame.BORE_Z), (0, 1, 0), 28)
     y, z = P(196, 173)
     mesh.cylinder(bm, (0, Y(160), z), (0, Y(214), z), mm(3.2), 16)
 
 
 def _hider(bm):
     line = [(Y(c), mm(r)) for c, r in HIDER + HIDER_BORE]
-    turned(bm, line, frame.BORE_Z, 3 * VENTS, closed=True)
+    turn = Matrix.Rotation(math.radians(4.0), 4, "Y")  # so that no vent's edge runs along a facet's
+    with mesh.transformed(bm, Matrix.Translation((0, 0, frame.BORE_Z)) @ turn):
+        turned(bm, line, 0.0, 3 * VENTS, closed=True)
 
 
 def _vents(bm):
@@ -82,7 +85,7 @@ BARREL_FRONT = Y(118.0)
 def _barrel(bm):
     y0 = BARREL_FRONT
     y1 = y0 + frame.BARREL
-    turned(bm, [(y0, mm(2.35)), (y0, mm(5.0)), (y0 + mm(24), mm(5.0)), (y0 + mm(24.6), mm(6.6)), (y1, mm(6.6)), (y1, mm(3.2)), (y1 - mm(30), mm(2.35))], frame.BORE_Z, 14, closed=True)
+    turned(bm, [(y0, mm(2.35)), (y0, mm(4.55)), (y0 + mm(24), mm(4.55)), (y0 + mm(24.6), mm(6.6)), (y1, mm(6.6)), (y1, mm(3.2)), (y1 - mm(30), mm(2.35))], frame.BORE_Z, 14, closed=True)
 
 
 def _extension(bm):
@@ -98,6 +101,8 @@ def _front_grip(bm):
     x0, x1 = CHEEKS
     for s in (1, -1):
         mesh.slab(bm, _cheek(), *sorted((s * x0, s * x1)), mm(0.9), steps=1)
+        with mesh.material(1):
+            mesh.lathe(bm, [(-mm(2), 0), (-mm(2), px(4.6)), (mm(0.35), px(4.6)), (mm(0.6), px(3.2)), (mm(0.6), 0)], (s * x1, *P(293.5, 578)), (s, 0, 0), 12)
     core = [(268, 374, 0), (357, 374, 0), (357, 590, 0), (330, 602, 0), (275, 618, 0), (270, 612, 0)]
     mesh.slab(bm, pts(core), -mm(12.6), mm(12.6), mm(0.8), steps=1)
     spine = [(340, 374, 0), (365, 374, 1), (369, 380, 1), (369, 488, 0.8), (340, 488, 0)]
@@ -116,9 +121,6 @@ def _button(bm):
     for s in (1, -1):
         prof = [(-mm(0.2), BUTTON_R), (mm(1.4), BUTTON_R), (mm(1.9), BUTTON_R - mm(0.5)), (mm(1.9), BUTTON_R - mm(1.3)), (mm(1.6), BUTTON_R - mm(1.7)), (mm(1.6), 0)]
         mesh.lathe(bm, prof, (s * mm(12.7), *frame.FRONT_GRIP), (s, 0, 0), 20)
-    for s in (1, -1):
-        y, z = P(293.5, 578)
-        mesh.lathe(bm, [(-mm(0.4), px(4.6)), (mm(0.35), px(4.6)), (mm(0.6), px(3.2)), (mm(0.6), 0)], (s * CHEEKS[1], y, z), (s, 0, 0), 10)
 
 
 def _slide(bm):
@@ -147,7 +149,7 @@ def build():
     for name in ("Barrel", "BarrelExtension"):
         crease(frame.found(name))
     pivot = (0.0, *frame.FRONT_GRIP)
-    grip = made("FrontGrip", _front_grip, polymer, 0.35, pivot, segments=1, cut=_front_grip_cuts)
+    grip = made("FrontGrip", _front_grip, [polymer, shading.PIN_BLACK], 0.35, pivot, segments=1, cut=_front_grip_cuts)
     crease(made("FrontGripSlide", _slide, polymer, 0.2, pivot, segments=1, angle=TURNED, parent=grip))
     button = made("FrontGripButton", _button, shading.PIN_BLACK, 0.2, pivot, segments=1, angle=TURNED, parent=grip)
     crease(button)

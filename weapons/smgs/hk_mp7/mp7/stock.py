@@ -27,7 +27,7 @@ HOLES = (P(1336.4, 454), P(1343, 482))
 HOLE_R = px(10.8)
 TEETH, TEETH_ROWS = px(7.7), (160.0, 497.0)
 
-NOSE_HALF = mm(15.9)
+NOSE_HALF = mm(15.85)
 HANDLE = (1240.0, 1266.0, 93.0, 148.4)
 
 
@@ -41,7 +41,7 @@ def _cap(bm):
 
     def seam(row):
         return lerp_line(REAR_SEAM, row)
-    mesh.loft(bm, [ring(lambda r: seam(r) + 0.2, 0.9), ring(lambda r: seam(r) + 1.5, 0.9), ring(lambda r: seam(r) + 1.5, 0.15), ring(lambda r: CAP_REAR, 0.15)])
+    mesh.loft(bm, [ring(lambda r: seam(r) + 0.2, 0.15), ring(lambda r: CAP_REAR, 0.15)])
 
 
 def _box(bm, c0, c1, r0, r1, x0, x1):
@@ -50,8 +50,7 @@ def _box(bm, c0, c1, r0, r1, x0, x1):
 
 def _cap_cuts(bm):
     for s in (1, -1):
-        x0, x1 = sorted((s * (BAR_X[0] - mm(0.4)), s * (BAR_X[1] + mm(0.7))))
-        _box(bm, 1195, 1250, BAR_ROWS[0] - 2, BAR_ROWS[1] + 2, x0, x1)
+        _box(bm, 1195, 1250, BAR_ROWS[0] - 5.6, BAR_ROWS[1] + 5.6, *sorted((s * (BAR_X[0] - mm(1.5)), s * (NOSE_HALF + mm(0.3)))))
     y, z = P(1190, ROD_ROW)
     mesh.cylinder(bm, (0, y, z), (0, Y(1250), z), ROD_R + mm(0.5), 16)
     c0, c1, r0, r1 = SLOT
@@ -60,7 +59,7 @@ def _cap_cuts(bm):
     # the butt's nose stands in the cap's rear face
     _box(bm, 1225.6, 1250, 158, 323, -NOSE_HALF - mm(0.3), NOSE_HALF + mm(0.3))
     # on the right the release lever lies in a deeper step
-    _box(bm, 1211, 1240, 128, 194, -mm(30), -mm(16.4))
+    _box(bm, 1211, 1240, 128, 194, -mm(30), -mm(16.95))
 
 
 def _buffer(bm):
@@ -68,19 +67,21 @@ def _buffer(bm):
     mesh.slab(bm, pts([(c0, r0, 0), (c1, r0, 1), (c1, r1, 1), (c0, r1, 0)]), -BUFFER_HALF, BUFFER_HALF, mm(0.8), steps=1)
 
 
+def _comb(bm, side, cols, rows, inner, valley, crest, tops, thick):
+    """A slide with ribs across it, drawn as one section and run along the gun."""
+    line = [(inner, rows[0]), (valley, rows[0])]
+    for r in tops:
+        line += [(valley, r), (crest, r), (crest, r + thick), (valley, r + thick)]
+    line += [(valley, rows[1]), (inner, rows[1])]
+    mesh.extrude_y(bm, [(side * mm(x), Z(r)) for x, r in line][::side], Y(cols[0]), Y(cols[1]))
+
+
 def _release(bm):
     """The stock's catch: a ribbed slide on the left and a lever with a ribbed pad on the right."""
     c0, c1, _, _ = SLOT
-    _box(bm, c0 + 1, c1 - 1, 140, 184, mm(15.0), mm(15.8))
-    for k in range(7):
-        r = 141 + 3.8 * k
-        _box(bm, c0 + 1, c1 - 1, r, r + 2.2, mm(15.3), mm(17.2 + 0.06 * k))
-    side_slab(bm, -1, pts([(1212.4, 132, 0), (1224, 132, 0), (1224, 172, 0), (1212.4, 172, 0)]), mm(16.3), mm(19.0), mm(0.5))
-    pad = [(1214, 170, 1), (1236.6, 168, 1), (1237.6, 188, 2), (1230, 191.4, 2), (1214, 191.4, 0.6)]
-    side_slab(bm, -1, pts(pad), mm(16.3), mm(20.6), mm(0.6))
-    for k in range(5):
-        r = 171.4 + 4 * k
-        _box(bm, 1215, 1236.2, r, r + 2, -mm(21.4), -mm(20))
+    _comb(bm, 1, (c0 + 1, c1 - 1), (140, 184), 15.0, 15.8, 17.3, [141 + 3.8 * k for k in range(7)], 2.2)
+    side_slab(bm, -1, pts([(1212.4, 132, 0), (1224, 132, 0), (1224, 169, 0), (1212.4, 169, 0)]), mm(17.4), mm(19.0), mm(0.5))
+    _comb(bm, -1, (1216, 1236.6), (168, 191.4), 17.75, 20.3, 21.4, [171 + 4 * k for k in range(5)], 2)
 
 
 def _butt(bm):

@@ -17,7 +17,7 @@ NOSE_FOOT = ((13.5, 0.0), (15.5, 1.2), (19.0, 14.0), (19.6, 18.0))  # (half widt
 FOOT = ((-3.8, 0.0), (-1.4, 1.0), (-0.3, 3.5), (0.0, 8.0))  # the same, from the side's half width
 SEAM = [(101.5, 263.5), (113, 261), (130.5, 258), (171, 246.5), (177, 243), (215, 233.5), (257, 219), (270, 217), (288, 216)]
 STEP = [(114.5, 808.5), (130.5, 798.5), (171, 774), (177, 770), (205, 755.5), (215.6, 748), (222, 745), (330, 745)]
-REAR_SEAM = [(113, 1204), (195, 1208), (328, 1204)]
+REAR_SEAM = [(113, 1204), (171, 1207.4), (328, 1204)]
 BOTTOM = [(556, 288), (578, 294.6), (728, 295), (736, 297), (743, 300.2), (750, 305.8), (757, 312.4), (763, 318.8), (770, 323.4), (780, 326.4), (792, 327.7),
           (805, 328)]
 
@@ -59,15 +59,16 @@ REAR_PINS = ((P(1180, 157), mm(18.9)), (P(1178, 300), mm(20.1)))
 # dark holes whose rims are left without a bevel: cols and rows
 PLAIN = tuple((a - 3, b + 3, c - 3, d + 3) for a, b, c, d in (*SEE_THROUGH, *DARK_SLOTS, (383, 409, 165, 191), (926, 936, 220, 230), (1063, 1073, 220, 230)))
 
+SMALL_PINS = ((frame.TRIGGER, mm(19.4), px(4.6)), (P(1067, 288), frame.LOWER_HALF - mm(0.2), px(4.4)), (frame.CATCH, GUARD_HALF, px(4.4)))
 CHANNEL_X = mm(11.2)
-ROOM_X, ROOM_ROWS = mm(11.6), (104.6, 135)
-ROD_ROW, ROD_R = 114.0, mm(2.7)
-BAR_X, BAR_ROWS = (mm(9.6), mm(14.8)), (178.6, 219.8)
+ROOM_X, ROOM_ROWS = mm(11.6), (105.4, 135)
+ROD_ROW, ROD_R = 114.0, mm(2.5)
+BAR_X, BAR_ROWS = (mm(9.6), mm(14.8)), (178.6, 215.2)
 BAR_WAY = (436, 1215)
 BOLT_WAY = (772, 1213)
 BOLT_ROWS, BOLT_HALF = (221.6, 258.2), mm(17.5)
 STRIP_ENDS = [(178, 243.4), (215, 233.6)]
-STRIP_SIDE = [(214.8, 17.5), (208, 18.7), (196.5, 19.15), (185, 18.7), (178, 17.5)]
+STRIP_SIDE = [(214.9, 18.5), (212, 18.85), (204.5, 19.05), (196.5, 19.12), (188.5, 19.05), (180.6, 18.85), (177.6, 18.5)]
 
 
 def _ring(cols, side, foot, bottom):
@@ -123,6 +124,9 @@ def _receiver(bm):
     mesh.slab(bm, pts(RIB), -mm(2.8), mm(2.8), mm(0.6), steps=1)
     side_slab(bm, -1, pts(DEFLECTOR), mm(19), mm(24.6), mm(1.4), steps=1)
     for s in (1, -1):
+        with mesh.material(1):
+            for (y, z), x, r in SMALL_PINS:
+                mesh.lathe(bm, [(-mm(2), 0), (-mm(2), r), (mm(0.4), r), (mm(0.6), r * 0.7), (mm(0.6), 0)], (s * x, y, z), (s, 0, 0), 12)
         (y, z), x = REAR_PINS[0]
         mesh.lathe(bm, [(-mm(3), 0), (-mm(3), px(17.6)), (mm(0.3), px(17.6)), (mm(0.9), px(15.4)), (mm(0.9), 0)], (s * x, y, z), (s, 0, 0), 18)
 
@@ -149,6 +153,7 @@ def _hollows(bm):
     # narrower behind the first slot, so that no wall is one face with two slots in it
     mesh.loft(bm, [[(-x, Y(c), r1), (x, Y(c), r1), (x, Y(c), r0), (-x, Y(c), r0)] for c, x in
                    ((290, ROOM_X), (393, ROOM_X), (397, ROOM_X - mm(0.5)), (1000, ROOM_X - mm(0.5)))])
+    _box(bm, 266, 1196.6, 90, 104, -mm(12.5), mm(12.5))  # the rail lies in it
     _box(bm, *BOLT_WAY, BOLT_ROWS[0] - 1, BOLT_ROWS[1] + 1.3, -BOLT_HALF - mm(0.4), BOLT_HALF + mm(0.4))
     mesh.prism(bm, through(OPENING) + [P(c, r) for c, r in reversed(BOTTOM[2:8])], -mm(9), mm(9))
     mesh.prism(bm, mesh.fillet(pts(FOOT_CUT), 0.0, segs=2), -mm(30), mm(30))
@@ -181,7 +186,7 @@ def _ways(bm):
     loop = mesh.fillet(line, 0.0, steps=(4, 1, 1, 4))
     mesh.loft(bm, [[(x, y + px(shift), Z(row)) for x, y in loop] for row, shift in WELL])
     for s in (1, -1):
-        _box(bm, *BAR_WAY, BAR_ROWS[0] - 2, BAR_ROWS[1] + 2, *sorted((s * (BAR_X[0] - mm(0.4)), s * (BAR_X[1] + mm(0.7)))))
+        _box(bm, *BAR_WAY, BAR_ROWS[0] - 2, BAR_ROWS[1] + 1.6, *sorted((s * (BAR_X[0] - mm(0.4)), s * (BAR_X[1] + mm(0.3)))))
         mesh.prism(bm, [P(c, r) for c, r in CATCH_NOTCH], *sorted((s * CATCH_WEB, s * mm(9))))
         across(bm, HALF_MOON, px(13), s * mm(12), s * mm(30), 20)
 
@@ -196,17 +201,17 @@ def _holes(bm):
         for at in SMALL_HOLES:
             across(bm, P(*at), px(4.6), s * mm(18.7), s * mm(30), 12)
         (y, z), x = REAR_PINS[1]
-        across(bm, (y, z), px(17.6), s * (x - mm(0.8)), s * mm(30), 18)
+        across(bm, (y, z), px(17.0), s * (x - mm(0.8)), s * mm(30), 18)
 
 
 def _strips(bm):
     for s in (1, -1):
         rings = []
-        for end, drop in ((0.0, 1.4), (13.0, 0.0), (None, 0.0)):
+        for end, drop in ((0.0, 0.7), (13.0, 0.0), (None, 0.0)):
             ring = []
-            for row, x in [(214.8, 16.0)] + STRIP_SIDE + [(178, 16.0)]:
+            for row, x in [(214.9, 16.55)] + STRIP_SIDE + [(177.6, 16.55)]:
                 col = lerp_line(STEP, row) - 0.8 if end is None else lerp_line(STRIP_ENDS, row) + end
-                ring.append((s * mm(x - (drop if x > 16 else 0.0)), Y(col), Z(row)))
+                ring.append((s * mm(x - (drop if x > 17 else 0.0)), Y(col), Z(row)))
             rings.append(ring)
         mesh.loft(bm, rings)
 
@@ -218,7 +223,7 @@ STRIP_NOTCHES = {1: ((517, 560, 174, 184), (527, 538.6, 208.6, 220)),
 def _strip_cuts(bm):
     for s, boxes in STRIP_NOTCHES.items():
         for box in boxes:
-            _box(bm, *box, *sorted((s * mm(16.7), s * mm(30))))
+            _box(bm, *box, *sorted((s * mm(16.2), s * mm(30))))
 
 
 def _loops(bm):
@@ -260,12 +265,10 @@ def _pins(bm):
         y, z = SCREW
         mesh.lathe(bm, [(-mm(0.2), mm(2.9)), (mm(1.2), mm(2.9)), (mm(1.6), mm(2.5)), (mm(1.6), mm(1.4)), (mm(0.6), 0)],
                    (s * mm(17.2), y, z), (s, 0, 0), 14)
-        for (y, z), x, r in ((frame.TRIGGER, mm(19.4), px(4.6)), (P(1067, 288), frame.LOWER_HALF - mm(0.2), px(4.4)), (frame.CATCH, GUARD_HALF, px(4.4))):
-            mesh.lathe(bm, [(-mm(0.4), r), (mm(0.4), r), (mm(0.6), r * 0.7), (mm(0.6), 0)], (s * x, y, z), (s, 0, 0), 12)
 
 
 def build():
-    made("Receiver", _receiver, shading.POLYMER, 0.35, merge=mm(0.12), segments=1, first=(_hollows, _ways), cut=_holes)
+    made("Receiver", _receiver, [shading.POLYMER, shading.PIN], 0.35, merge=mm(0.12), segments=1, first=(_hollows, _ways), cut=_holes)
     made("Strips", _strips, shading.STRIP, 0.25, segments=1, cut=_strip_cuts)
     made("SlingLoops", _loops, shading.POLYMER, 0.4, segments=1)
     made("Bolt", _bolt, shading.BOLT, 0.2, (0.0, Y(795), frame.BORE_Z), segments=1, cut=_bolt_cuts)

@@ -16,7 +16,7 @@ _STEEL = dict(kit.FINISHES["Blued"], base=(0.030, 0.030, 0.031), rough=(0.42, 0.
 FINISHES = {
     "Polymer": _PLASTIC,
     "Butt": dict(_PLASTIC, base=(0.0370, 0.0365, 0.0345), rough=(0.46, 0.58)),
-    "Strip": dict(_STEEL, base=(0.068, 0.066, 0.062), rough=(0.26, 0.36), metal=0.9, wear_col=(0.26, 0.25, 0.235), wear=0.4, peel=0.0),
+    "Strip": dict(_STEEL, base=(0.125, 0.122, 0.116), rough=(0.26, 0.36), metal=0.9, wear_col=(0.26, 0.25, 0.235), wear=0.4, peel=0.0),
     "Hider": dict(_STEEL, base=(0.075, 0.075, 0.076), rough=(0.40, 0.52), metal=0.5),
     "Steel": _STEEL,
     "Sight": dict(_STEEL, base=(0.0105, 0.0105, 0.0110), rough=(0.38, 0.50), metal=0.2, wear_col=(0.14, 0.14, 0.142)),
@@ -126,7 +126,9 @@ def _butt_height(g, co):
 
 
 def _strip(g, co, m, col, rough, w):
-    """Drawn steel: faint streaks along the gun."""
+    """Drawn steel: faint streaks along the gun, and darker along the middle of the strip."""
+    middle = kit.band(g, marks.world(g, co)["Z"], Z(199), Z(190), px(9))
+    col = g.mixc(g.math("MULTIPLY", middle, 0.85), col, (0.036, 0.035, 0.032))
     streaks = g.noise(kit._stretched(g, co, (1.0, 0.03, 1.0)), 1300.0, detail=3.0)
     col = g.mixc(g.math("MULTIPLY", g.ramp(streaks, 0.30, 0.70), 0.30), col, (0.042, 0.041, 0.038))
     rough = g.math("ADD", rough, g.math("MULTIPLY", g.math("SUBTRACT", streaks, 0.5), 0.08))

@@ -55,7 +55,7 @@ def _right_lever(bm):
     """A disc and a thin tapering pointer, on the same shaft."""
     x = frame.LOWER_HALF
     y0, z0 = frame.SELECTOR
-    mesh.lathe(bm, [(-mm(0.4), mm(4.9)), (mm(2.0), mm(4.9)), (mm(2.5), mm(4.4)), (mm(2.5), 0)], (-x, y0, z0), (-1, 0, 0), 18)
+    mesh.lathe(bm, [(-mm(1.5), mm(4.9)), (mm(2.2), mm(4.9)), (mm(2.7), mm(4.4)), (mm(2.7), 0)], (-x, y0, z0), (-1, 0, 0), 26)
     a = math.radians(-SELECTOR_TURN)
 
     def at(u, v):
@@ -77,14 +77,14 @@ def _catch(bm):
     hook = [(752, 390, 0), (769, 390, 0), (770.4, 401.6, 1), (766, 402.4, 1), (757, 394.6, 3)]
     mesh.slab(bm, pts(hook), -mm(6.6), mm(6.6), mm(0.5), steps=1)
     arm = [(766, 378.6, 0), (774, 376.8, 0), (774, 386, 0), (766, 388, 0)]
-    mesh.slab(bm, pts(arm), -mm(3), mm(3), 0.0)
+    mesh.slab(bm, pts(arm), -mm(3.4), mm(3.4), 0.0)
 
 
 def _catch_cuts(bm):
     for s in (1, -1):
-        for k in range(4):
-            r = 380.6 + 2.9 * k
-            mesh.box(bm, (min(s * mm(7.4), s * mm(20)), Y(738), Z(r + 1.3)), (max(s * mm(7.4), s * mm(20)), Y(766.6), Z(r)))
+        for k in range(3):
+            r = 380.9 + 3.4 * k
+            mesh.box(bm, (min(s * mm(7.4), s * mm(20)), Y(738), Z(r + 1.6)), (max(s * mm(7.4), s * mm(20)), Y(766.6), Z(r)))
 
 
 def _bolt_catch(bm):
@@ -94,14 +94,14 @@ def _bolt_catch(bm):
         mesh.lathe(bm, [(-mm(0.4), px(14.4)), (mm(1.6), px(14.4)), (mm(2.0), px(13.2)), (mm(2.0), px(9.6)), (mm(1.6), px(9.0)), (mm(1.6), 0)],
                    (s * x, y, z), (s, 0, 0), 20)
         arm = [(690, 268.4, 0), (690, 295, 0), (650, 293.4, 0), (629, 292.4, 1), (627, 288, 1), (632, 283, 1), (650, 277.4, 0)]
-        side_slab(bm, s, pts(arm), x + mm(0.15), x + mm(1.5), mm(0.3), steps=1, segs=2)
+        side_slab(bm, s, pts(arm), x - mm(1.2), x + mm(1.5), mm(0.3), steps=1, segs=2)
         pad = [(628.4, 291, 1), (627.4, 287.4, 1), (632, 282.6, 1), (648.4, 280.8, 1), (650.6, 283, 1), (650.4, 290.4, 1)]
-        side_slab(bm, s, pts(pad), x + mm(0.5), x + mm(3.5), mm(0.6), steps=1, segs=1)
+        side_slab(bm, s, pts(pad), x - mm(1.0), x + mm(3.5), mm(0.6), steps=1, segs=1)
 
 
 def _bolt_catch_cuts(bm):
     for s in (1, -1):
-        across(bm, P(669, 284), px(3.2), s * (CATCH_FLOOR + mm(0.6)), s * mm(30), 10)
+        across(bm, P(669, 284), px(3.2), s * (CATCH_FLOOR - mm(2.2)), s * mm(30), 10)
 
 
 def build():

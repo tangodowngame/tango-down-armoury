@@ -56,6 +56,7 @@ weapons/
                        the AK-103's 30-round black plastic magazine (ak762_plastic)
                        the Saiga-12's 8-round black plastic box magazine (saiga12_8)
                        the MAC-10's 30-round .45 magazine (mac10_30)
+                       the MP7's smoky 40 and 20-round magazines (mp7_46x30)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
@@ -69,6 +70,7 @@ weapons/
                        colt_python (.357 Magnum revolver, four inch barrel, royal blue with walnut grips)
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
+                       hk_mp7 (the first MP7 of 2001, before the A1; 20-round magazine, red dot and suppressor as options)
   rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
@@ -166,10 +168,12 @@ takes one has it in an option collection, hidden on the master:
 | Attachment | Fits | Collection |
 |---|---|---|
 | CCO (M68) | M4, MP5 (claw mount and rail; the A, K and SD receivers alike), FAMAS (saddle on the carry handle), UMP45, XM1014 (on its top rail) | `Sight_M68` |
+| CCO (M68) | MP7 (on its top rail, between the folded iron sights) | `Sight_M68` |
 | Rifle suppressor | Steyr AUG, HK G3, HK33, FAMAS, G36K, G36C (`Suppressor_C`) | `Suppressor` |
 | Rifle suppressor | SG 552, SG 551 (`Suppressor_551`) | `Suppressor` |
 | Rifle suppressor | Galil SAR, its ARM front end (`Suppressor_ARM`) | `Suppressor` |
 | Rifle suppressor | vz. 58 (it slips over the muzzle nut) | `Suppressor` |
+| Rifle suppressor | MP7 (it slips over the flash hider) | `Suppressor` |
 | Pistol suppressor | HK USP, Glock 17 (parented to the barrel, so it tilts with it), SIG P226, HK Mark 23 (parented to the barrel), UMP45 | `Suppressor` |
 | Vertical foregrip | UMP45 (under-handguard rail) | `Foregrip` |
 | 4x24 scope | HK G3 (claw mount; the iron sights stay in view beneath it) | `Scope_4x24` |
@@ -313,6 +317,14 @@ butt and its pin follow), then turn the butt on to -115.6 degrees. To draw the b
 54 mm to the rear; the cocking knob follows, and the top round shows through the port. `MAC10_Trigger` turns 12 degrees about X, `MAC10_Selector` 180 degrees about X from full to
 semi-automatic, and `MAC10_MagCatch` 5 degrees about X. `MAC10_Safety` moves 6.2 mm to the rear for safe.
 The magazine leaves straight down. `--options Suppressor` fits the suppressor, with the stock in or out.
+
+The MP7 has its stock in, its front grip down and its sights folded. To open the stock, move `MP7_Stock`
+223 mm to the rear. `MP7_FrontGrip` turns 90 degrees about X to fold under the barrel. To raise the sights,
+turn `MP7_FrontSightLeaf` 84.2 degrees and `MP7_RearSightLeaf` -86.8 degrees about X; `MP7_RearSightDrum`
+turns about X. To work the action, draw `MP7_CockingHandle` 60 mm and `MP7_Bolt` 64 mm to the rear. Both
+selectors turn -17 degrees about X for single shots and -34 for automatic, `MP7_Trigger` -8 degrees,
+`MP7_MagCatch` 3 and `MP7_BoltCatch` 4. The magazine leaves straight down. For the short magazine, hide the
+collection `Mag_40` and show `Mag_20`; the red dot is `Sight_M68` and the suppressor `Suppressor`.
 
 The sawn-off shotgun is an IZh-43 cut to 305 mm of barrel. To open it, turn `SawnOff_TopLever` 30 degrees
 about Z, to the right, and `SawnOff_Barrels` 36 degrees about X; the fore-end, extractor and both shells

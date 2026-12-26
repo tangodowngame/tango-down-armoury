@@ -15,7 +15,7 @@ RAIL_COLS = (288.0, 1183.0)
 SLOTS, MIDDLE_COL = 21, 737.5
 RAIL_FOOT = Z(100.6)
 FRONT, REAR = (287.0, 415.0), (1057.0, 1185.0)
-BLOCK_ROWS = (43.0, 99.0)
+BLOCK_ROWS = (43.0, 98.6)
 BLOCK_HALF = mm(13.6)
 CHAMFER = mm(2.3)
 SCREWS = (P(349, 72), P(1122.5, 72))
@@ -37,7 +37,12 @@ def _rail(bm):
         rail.rail(bm, y0, y1, RAIL_FOOT - frame.RAIL_TOP, plain=(first - y0, y1 - first - length))
     for ramp in ([(268, 102, 0), (268, 97, 0), (288.6, 83.4, 0), (288.6, 102, 0)], [(1195, 102, 0), (1182.4, 90, 0), (1182.4, 102, 0)]):
         mesh.prism(bm, [p[:2] for p in pts(ramp)], -rail.TOP_HALF, rail.TOP_HALF)
-    mesh.box(bm, (-mm(12.4), Y(268.4), Z(102)), (mm(12.4), Y(1194.6), RAIL_FOOT))
+    mesh.box(bm, (-mm(12.4), Y(268.4), Z(102)), (mm(12.4), Y(1194.6), Z(99.6)))
+
+
+def _nothing(bm):
+    """A cutter clear of the part: the Boolean then only joins the part's overlapping pieces into one skin."""
+    mesh.box(bm, (mm(200), 0.0, 0.0), (mm(201), mm(1), mm(1)))
 
 
 def _rail_screws(bm):
@@ -70,7 +75,7 @@ def _box(bm, c0, c1, r0, r1, x0, x1):
 
 def _screw_well(bm, at):
     y, z = at
-    mesh.cylinder(bm, (mm(12.3), y, z), (mm(20), y, z), SCREW_R + mm(0.35), 20)
+    mesh.cylinder(bm, (mm(11.4), y, z), (mm(20), y, z), SCREW_R + mm(0.35), 20)
 
 
 def _front_cuts(bm):
@@ -88,7 +93,7 @@ def _rear_cuts(bm):
     _clamp_cut(bm, REAR)
     _box(bm, 1040, 1146, 20, 64.4, -mm(5.8), mm(5.8))
     y, z = frame.REAR_SIGHT
-    mesh.cylinder(bm, (-mm(20), y, z), (-DRUM_X[0] + mm(0.2), y, z), DRUM_R + mm(0.3), 26)
+    mesh.cylinder(bm, (-mm(20), y, z), (-DRUM_X[0] + mm(0.2), y, z), DRUM_R + mm(0.3), 36)
     _screw_well(bm, SCREWS[1])
     # the right wall is cut down behind the drum
     _box(bm, 1156, 1190, 30, 60, -mm(20), -mm(5.8))
@@ -133,9 +138,8 @@ def _front_leaf(bm):
         tab = [(y0 + px(2), px(20)), (-px(25), px(22)), (-px(27.6), px(44)), (y0 + px(2), px(55))]
         mesh.slab(bm, tab, -mm(1.4), mm(1.4), mm(0.3), steps=1)
         z = px(71)
-        mesh.cylinder(bm, (0, -px(18), z), (0, 0, z), mm(0.7), 6)
+        mesh.cylinder(bm, (0, -px(18), z), (0, -px(5.6), z), mm(0.7), 6)
         mesh.cylinder(bm, (0, -px(17), px(50)), (0, px(9), px(50)), mm(0.95), 8)
-        mesh.cylinder(bm, (-h - mm(0.5), -px(2), z), (h + mm(0.5), -px(2), z), mm(1.0), 8)
 
 
 def _rear_leaf(bm):
@@ -165,9 +169,9 @@ def _drum(bm):
     y, z = frame.REAR_SIGHT
     x0, x1 = DRUM_X
     r = DRUM_R
-    prof = [(0, 0), (0, r - mm(0.3)), (mm(0.3), r), (x1 - x0 - mm(1.1), r), (x1 - x0, r - mm(1.1)), (x1 - x0, r - mm(1.7)),
+    prof = [(0, 0), (0, r), (x1 - x0 - mm(1.1), r), (x1 - x0, r - mm(1.1)), (x1 - x0, r - mm(1.7)),
             (x1 - x0 - mm(0.9), r - mm(1.8)), (x1 - x0 - mm(0.1), r - mm(2.6)), (x1 - x0 - mm(0.1), 0)]
-    mesh.lathe(bm, prof, (-x0, y, z), (-1, 0, 0), 26)
+    mesh.lathe(bm, prof, (-x0, y, z), (-1, 0, 0), 36)
 
 
 def _drum_cuts(bm):
@@ -179,11 +183,11 @@ def _drum_cuts(bm):
 
 def build():
     steel = shading.SIGHT
-    crease(made("Rail", _rail, shading.RAIL, 0.25, segments=1, angle=TURNED), 25)
+    made("Rail", _rail, shading.RAIL, 0.25, segments=1, angle=TURNED, sharp=25, cut=_nothing)
     front = made("FrontSight", _block(FRONT), steel, 0.4, segments=1, angle=35, cut=_front_cuts)
     rear = made("RearSight", _block(REAR), steel, 0.4, segments=1, angle=35, cut=_rear_cuts)
     made("Screws", _screws, [shading.PIN, shading.PIN_BLACK], 0.2, segments=1, angle=TURNED, sharp=35, cut=_crosses)
-    made("FrontSightLeaf", _front_leaf, steel, 0.15, (0.0, *frame.FRONT_SIGHT), segments=1, parent=front)
+    made("FrontSightLeaf", _front_leaf, steel, 0.15, (0.0, *frame.FRONT_SIGHT), segments=1, parent=front, cut=_nothing)
     made("RearSightLeaf", _rear_leaf, steel, 0.15, (0.0, *frame.REAR_SIGHT), segments=1, parent=rear, cut=_aperture)
     drum = made("RearSightDrum", _drum, steel, 0.2, (0.0, *frame.REAR_SIGHT), segments=1, angle=TURNED, parent=rear, cut=_drum_cuts)
     drum.data.set_sharp_from_angle(angle=math.radians(35))

@@ -82,7 +82,7 @@ class Magazine:
             rings[-1] = [(x, y, -mm(3)) for x, y, _ in rings[-1]]
         mesh.loft(bm, rings)
         for s in (1, -1):
-            for lip in ([(6.0, 97.0, 0.5), (6.0, 103.6, 2.5), (20.0, 105.4, 1.0), (40.6, 105.4, 0.8), (40.6, 97.0, 0)],):
+            for lip in ([(6.0, 98.3, 0), (6.0, 103.6, 2.5), (20.0, 105.4, 1.0), (40.6, 105.4, 0.8), (40.6, 98.3, 0)],):
                 side_slab(bm, s, [(mm(y), mm(z), mm(r)) for y, z, r in lip], mm(7.5), mm(9.2), mm(0.5))
         if self.foot > mm(5):
             mesh.slab(bm, [(mm(y), mm(z), mm(r)) for y, z, r in COLLAR], -COLLAR_HALF, COLLAR_HALF, mm(1.0), steps=1)
