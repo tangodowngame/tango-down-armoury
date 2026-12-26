@@ -21,6 +21,7 @@ from magazines import vss_9x39
 from magazines import ak762_plastic
 from magazines import mac10_30
 from magazines import saiga12_8
+from magazines import mp7_46x30
 from weapon_kit import bake, scene, uv
 from weapon_kit.texsets import TextureSets
 
@@ -100,6 +101,7 @@ MAGAZINES["Vss939Mag10"] = ("VSSMAG10", vss_9x39.MAG10.collection,
 MAGAZINES[ak762_plastic.SET] = (ak762_plastic.PREFIX, ak762_plastic.COLLECTION, lambda m: ak762_plastic.place(m, mat))
 MAGAZINES[mac10_30.SET] = (mac10_30.PREFIX, mac10_30.COLLECTION, lambda m: mac10_30.place(m, mat))
 MAGAZINES[saiga12_8.SET] = (saiga12_8.PREFIX, saiga12_8.COLLECTION, lambda m: saiga12_8.place(m, mat))
+MAGAZINES.update({o.set: (o.prefix, o.collection, lambda m, o=o: o.place(m, mat)) for o in mp7_46x30.MAGAZINES})
 SPACING = 0.30
 CEILING = 3277
 
@@ -149,6 +151,8 @@ def preview(out):
     p90_50.translucent(bpy.data.objects["P90MAG_Mag50"])
     g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
     sg550_30.translucent(bpy.data.objects["SG550MAG_Mag30"])
+    for magazine in mp7_46x30.MAGAZINES:
+        magazine.translucent()
     uv.put_back(state)
     bpy.context.view_layer.update()
     for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.parent is not None
@@ -181,6 +185,9 @@ def main():
             g36_30.translucent(bpy.data.objects["G36MAG_Mag30"])
         if "SG550Mag30" in baked:
             sg550_30.translucent(bpy.data.objects["SG550MAG_Mag30"])
+        for magazine in mp7_46x30.MAGAZINES:
+            if magazine.set in baked:
+                magazine.translucent()
         bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, copy=True)
 
 
