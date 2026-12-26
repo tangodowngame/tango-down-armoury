@@ -63,6 +63,7 @@ weapons/
                        imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
                        vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
                        l85a1 (L85A1 as first issued; the SUSAT sight as an option)
+                       zastava_m70 (M70AB2 with its underfolding stock and grenade sight)
   marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
                        m21 (M21; the plain M14 with its scope hidden)
                        m24 (M24 SWS; the plain rifle with its scope hidden)
@@ -200,6 +201,11 @@ The L85A1 has its carry handle and front sight; `--options Sight_SUSAT` shows it
 of both. To work the bolt, turn `L85A1_DustCover` -150 degrees about Y, so that it hangs clear of the
 cocking handle, then move `L85A1_BoltCarrier` 85 mm to the rear. To open the handguard's top cover, turn
 `L85A1_TopCover` 110 degrees about Y.
+
+The M70AB2 has its stock extended. To fold it, turn `M70_StockArms` -176 degrees about X, then
+`M70_ButtPlate`, its child, 74 degrees about X. Turn the plate before the arms pass the magazine, or the two
+meet on the way. To raise the grenade sight, turn `M70_GrenadeSight` 87 degrees about X. To work the bolt,
+turn `M70_Selector` 20.7 degrees about X, then move `M70_BoltCarrier` 86 mm to the rear.
 
 The SVD wears its PSO-1 by default; hide `Scope_PSO1` for the plain rifle. The scope's origin is
 the middle of the side rail's outer face, and `pso1.rail(bm, side, y0, y1, z)` builds a rail that
