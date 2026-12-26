@@ -13,17 +13,18 @@ from weapon_kit.pistol import surfaces
 from . import markings
 from .frame import PREFIX, Y, Z, mm
 
-BLUED = dict(base=(0.029, 0.033, 0.0455), rough=(0.12, 0.155), metal=1.0, wear_col=(0.36, 0.36, 0.37), wear_rough=0.24, wear=0.5, grime=0.25, peel=0.0)
+BLUED = dict(base=(0.0229, 0.0229, 0.0245), rough=(0.12, 0.155), metal=1.0, wear_col=(0.36, 0.36, 0.37), wear_rough=0.24, wear=0.5, grime=0.25, peel=0.0)
 STEEL = dict(base=(0.27, 0.262, 0.25), rough=(0.20, 0.27), metal=1.0, wear_col=(0.60, 0.59, 0.57), wear_rough=0.2, wear=0.3, grime=0.4, peel=0.05, micro="fine")
 FINISHES = {
     "Blue": BLUED,
     "Frame": BLUED,
-    "Sight": dict(BLUED, base=(0.020, 0.021, 0.024), rough=(0.40, 0.48), metal=0.5, wear=0.4),
+    "Sight": dict(BLUED, base=(0.0200, 0.0200, 0.0210), rough=(0.40, 0.48), metal=0.5, wear=0.4),
     "Rod": dict(BLUED, rough=(0.20, 0.26)),
     "Bare": dict(STEEL, base=(0.30, 0.30, 0.30)),
     "Hammer": STEEL,
-    "Screw": dict(BLUED, base=(0.020, 0.022, 0.029), rough=(0.22, 0.28)),
-    "Walnut": dict(kit.WALNUT, base=(0.090, 0.0235, 0.0060), figure=(0.050, 0.0125, 0.0036), rough=(0.36, 0.43), wear_col=(0.13, 0.042, 0.014), wear_rough=0.34, wear=0.3, peel=0.05),
+    "Screw": dict(BLUED, base=(0.0180, 0.0180, 0.0194), rough=(0.22, 0.28)),
+    # half metal, so that the sheen of the varnish is red-brown too and not grey
+    "Walnut": dict(kit.WALNUT, metal=0.5, base=(0.090, 0.0150, 0.0014), figure=(0.050, 0.0080, 0.0009), rough=(0.36, 0.43), wear_col=(0.118, 0.026, 0.004), wear_rough=0.34, wear=0.3, peel=0.05),
     "Gold": dict(base=(0.48, 0.32, 0.12), rough=(0.24, 0.32), metal=1.0, wear_col=(0.60, 0.42, 0.18), wear_rough=0.2, wear=0.1, grime=0.6, peel=0.05),
     "Brass": dict(base=(0.62, 0.44, 0.18), rough=(0.22, 0.32), metal=1.0, wear_col=(0.70, 0.52, 0.25), wear_rough=0.2, wear=0.3, grime=0.5, peel=0.05),
     "Copper": dict(base=(0.52, 0.26, 0.14), rough=(0.24, 0.36), metal=1.0, wear_col=(0.62, 0.34, 0.20), wear_rough=0.2, wear=0.3, grime=0.5, peel=0.05),
@@ -31,7 +32,7 @@ FINISHES = {
 BLUE, FRAME, SIGHT, ROD, BARE, HAMMER, SCREW, WOOD, GOLD, BRASS, COPPER = (PREFIX + "_" + n for n in FINISHES)
 
 EDGE = mm(0.4)
-CUT, LETTER = (0.010, 0.010, 0.012), (0.12, 0.12, 0.125)  # the floors of seams, and of the lettering
+CUT, LETTER, PALE = (0.010, 0.010, 0.012), (0.036, 0.036, 0.037), (0.052, 0.052, 0.053)  # the floors of seams, and of the lettering, and the horse
 NICKEL, DARK = (0.50, 0.49, 0.46), (0.012, 0.009, 0.007)
 CHEQUER, LEAN = (mm(1.25), mm(2.05)), 0.18  # how far the points lie apart, and how the rows lean with the handle
 PRIMER_R = mm(2.2)
@@ -64,17 +65,17 @@ def _top(g, co):
 
 
 def _blue(g, co, m, col, rough, _):
-    top, cut, letter = _top(g, co), _metal_marks(g, co, "Red"), _metal_marks(g, co, "Green")
+    top, cut, letter, horse = _top(g, co), *(_metal_marks(g, co, c) for c in ("Red", "Green", "Blue"))
 
     def paint(col, rough, metal):
-        col = g.mixc(letter, g.mixc(cut, g.mixc(top, col, (0.018, 0.019, 0.022)), CUT), LETTER)
-        rough = g.mixf(letter, g.mixf(cut, g.mixf(top, rough, 0.50), 0.60), 0.45)
+        col = g.mixc(horse, g.mixc(letter, g.mixc(cut, g.mixc(top, col, (0.018, 0.018, 0.019)), CUT), LETTER), PALE)
+        rough = g.mixf(g.math("MAXIMUM", letter, horse), g.mixf(cut, g.mixf(top, rough, 0.50), 0.60), 0.45)
         return col, rough, g.mixf(cut, g.mixf(top, metal, 0.4), 0.0)
     return col, rough, _edges(g, co, m, 0.22), paint
 
 
 def _blue_height(g, co):
-    return g.math("ADD", g.math("MULTIPLY", _metal_marks(g, co, "Red"), -0.5), g.math("MULTIPLY", _metal_marks(g, co, "Green"), -0.35))
+    return g.math("ADD", g.math("MULTIPLY", _metal_marks(g, co, "Red"), -0.5), g.math("MULTIPLY", _metal_marks(g, co, "Green"), -0.15))
 
 
 def _plain(strength):
@@ -123,7 +124,7 @@ def _wood(g, co, m, col, rough, _):
     field, groove = _both(g, co, markings.grip, "Green", 0.35), _both(g, co, markings.grip, "Blue", 0.35)
     points = _points(g, co)
     low = g.math("MULTIPLY", field, g.math("SUBTRACT", 1.0, g.ramp(points, 0.05, 0.45)))
-    sunk = g.math("MAXIMUM", g.math("MULTIPLY", low, 0.65), g.math("MULTIPLY", groove, 0.7))
+    sunk = g.math("MAXIMUM", g.math("MULTIPLY", low, 0.28), g.math("MULTIPLY", groove, 0.7))
     rough = g.mixf(field, rough, 0.52)
     return g.mixc(sunk, col, DARK), g.mixf(sunk, rough, 0.75), _edges(g, co, m, 0.25, mm(0.8)), None
 

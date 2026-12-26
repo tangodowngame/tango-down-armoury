@@ -70,7 +70,7 @@ LIGHT = dict(cut=False, paint="white")
 
 
 def _metal(side):
-    """Seams, screws and pins ("cut"), and lettering and the horse ("white")."""
+    """Seams, screws and pins ("cut"), lettering ("white") and the horse ("red")."""
     s = SIGN[side]
     d = Decal(PREFIX + "_Metal" + side.title(), _window(s, COLS, ROWS))
 
@@ -80,7 +80,7 @@ def _metal(side):
         d.tris["white"] += _fitted("PYTHON 357", 88.4, 192.0, 50.8, 59.6) + _fitted(".357 MAGNUM CTG.", 104.0, 177.0, 62.2, 67.8)
         for col in (91.0, 189.6):
             _star(d, P(col, 65.0), mm(1.05))
-        d.shape(_horse(P(*HORSE_FOOT), mm(HORSE_HIGH / MM)), **LIGHT)
+        d.shape(_horse(P(*HORSE_FOOT), mm(HORSE_HIGH / MM)), cut=False, paint="red")
         for seam in SEAMS:
             _strokes(d, at(seam), mm(0.16))
     for middle, r, turn in LEFT_SCREWS if s > 0 else RIGHT_SCREWS:
