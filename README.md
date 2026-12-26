@@ -54,7 +54,7 @@ weapons/
   pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
                        cz_75, hk_mk23
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
-  rifles/              m16_family (M4A1, M16A4), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
+  rifles/              m16_family (M4A1, M16A4, M16A2), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
                        imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
@@ -155,6 +155,13 @@ where `seat` is how far behind the muzzle its rear face stands (up to 84 mm; it 
 flash hider up to 23.5 mm across), and `attachments.fit("RifleCan", prefix)` in the gun's
 `texsets.py`. `--options` on a gun's build shows its options in the saved file; name some
 (`--options Suppressor,Guard_G2`) to show only those.
+
+The M16 family's build makes the M4A1 unless told otherwise. For the M16A2, run it with
+`--variant M16A2 --out out/masters/m16a2_master.blend`; without `--out` it is saved over the M4A1's master.
+It takes the suppressor (`Muzzle_KAC_QD`, in place of `M16_FlashHider`), and the C-Mag (`Mag_CMag`) or the
+windowed magazine (`Mag_STANAG_Window`) in place of `Mag_STANAG`. Its carry handle is part of the receiver, so
+the red dot and the detachable handle do not fit; nor does the torch clamp, made for the carbine's fatter
+handguard.
 
 The G3A4 is the G3 with its sliding stock: `--options Stock_Slide,Scope_4x24` shows it with the
 scope. To collapse the stock, move `G3A3_SlideStock` 185 mm towards the muzzle.
