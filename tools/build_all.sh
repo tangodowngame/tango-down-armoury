@@ -102,6 +102,7 @@ objective_bomb|equipment/devices/objective_bomb|objective_bomb.glb|build.py
 ballistic_shield|equipment/devices/ballistic_shield|ballistic_shield.glb|build.py
 battering_ram|equipment/devices/battering_ram|battering_ram.glb|build.py
 flexi_cuffs|equipment/devices/flexi_cuffs|flexi_cuffs_open.glb,flexi_cuffs_closed.glb,flexi_cuffs_folded.glb|build.py||screenshot.png|kit
+combat_knife|equipment/devices/combat_knife|combat_knife.glb,combat_knife_sheath.glb|build.py||screenshot.png|row
 EOF
 )
 ARMOUR=$(cat <<'EOF'

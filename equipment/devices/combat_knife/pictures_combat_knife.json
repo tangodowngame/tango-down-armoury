@@ -1,0 +1,23 @@
+{"states":[
+ {"name":"sheathed_front","dir":[1,0.12,0.18]},
+ {"name":"half_drawn","move":{"knife":{"slide_mm":[0,-95,0]},"sheath.strap_cap":{"turn":[[0,1,0],-105]},"sheath.strap_stud":{"turn":[[0,1,0],105]}},"dir":[0.85,0.42,0.42]},
+ {"name":"knife_alone","hide":["Sheath"],"dir":[1,0.08,0.12]},
+ {"name":"knife_from_the_hand","hide":["Sheath"],"dir":[0.45,-0.85,0.4]},
+ {"name":"knife_spine","hide":["Sheath"],"dir":[0.12,0,1]},
+ {"name":"sheath_alone","hide":["Knife"],"dir":[0.9,-0.35,0.3]},
+ {"name":"sheath_open","hide":["Knife"],"move":{"sheath.strap_cap":{"turn":[[0,1,0],-105]},"sheath.strap_stud":{"turn":[[0,1,0],105]}},"dir":[0.75,-0.6,0.35]},
+ {"name":"sheath_back","hide":["Knife"],"dir":[-0.85,-0.3,0.45]}],
+ "closeups":[
+ {"name":"grind_line","objects":["knife"],"hide":["Sheath"],"dir":[0.9,0.35,0.3],"zoom":2.0},
+ {"name":"clip","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, -188, 2]}},"dir":[0.95, 0.2, 0.3],"zoom":0.42},
+ {"name":"point","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, -207, 0]}},"dir":[0.9, 0.35, -0.25],"zoom":1.0},
+ {"name":"plunge","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, -55, 4]}},"dir":[0.95, 0.25, 0.25],"zoom":0.7},
+ {"name":"guard","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, -36, 4]}},"dir":[0.65, 0.7, 0.35],"zoom":0.55},
+ {"name":"guard_from_behind","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, -30, 4]}},"dir":[0.7, -0.65, 0.3],"zoom":0.55},
+ {"name":"grip","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, 22, 4]}},"dir":[0.95, -0.1, 0.25],"zoom":0.36},
+ {"name":"pommel","objects":["sheath.strap_cap"],"hide":["Sheath"],"move":{"knife":{"slide_mm":[0, 78, 4]}},"dir":[0.6, -0.8, 0.3],"zoom":0.75},
+ {"name":"stitching","objects":["sheath"],"dir":[0.9,0.3,-0.3],"zoom":2.4},
+ {"name":"strap","objects":["sheath.strap_cap"],"dir":[0.85,-0.35,0.3],"zoom":0.8},
+ {"name":"strap_open","objects":["sheath.strap_cap","sheath.strap_stud"],"hide":["Knife"],"move":{"sheath.strap_cap":{"turn":[[0,1,0],-105]},"sheath.strap_stud":{"turn":[[0,1,0],105]}},"dir":[0.75,-0.6,0.35],"zoom":1.0},
+ {"name":"mouth","objects":["sheath.strap_cap"],"hide":["Knife"],"dir":[0.5,-0.85,0.3],"zoom":0.7},
+ {"name":"belt_loop","objects":["sheath"],"hide":["Knife"],"dir":[-0.8,-0.45,0.5],"zoom":2.0}]}

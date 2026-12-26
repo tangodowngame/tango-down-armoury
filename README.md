@@ -117,6 +117,7 @@ equipment/
                        ballistic_shield (police entry shield with a laminated window; a white POLICE panel as an option)
                        battering_ram (a one-man steel door ram with a swinging front handle)
                        flexi_cuffs (disposable double-loop restraints: open, closed on the wrists, and folded for the vest)
+                       combat_knife (a fixed-blade fighting and utility knife with a leather grip, and its sheath)
   pouches/             pouch_medkit, pouch_electronics, pouch_smoke
 armour/
   helmets/             pasgt
@@ -528,6 +529,22 @@ locking block. A glb cannot hide a part, so each form has a file of its own; all
   +Y up.
 
 `--out FILE.blend` makes the meshes again with the tracked textures.
+
+The combat knife is 302 mm long with a 178 mm clip-point blade. The knife and its sheath have a file each, on one 1024 set,
+and both files have the middle of the grip as their origin: load them at the same place and the knife is in its sheath. For
+the knife or the sheath alone, load that file alone. The blade lies along -Z with its spine up.
+
+- `combat_knife.glb` (`knife`, 1,980 triangles) has `socket.hand` at the origin, with -Z along the blade and +Y up to the
+  spine, and `socket.tip` at the point, with +Z out of it and +Y up to the spine.
+- `combat_knife_sheath.glb` (`sheath`, 1,762 triangles with its strap) has `socket.knife` where the knife's origin goes, with
+  the axes of `socket.hand`. `socket.attach` is on the back of the belt loop, 26.6 mm along -X, with +Z out of the wearer
+  and +Y up, towards the pommel, so the knife hangs point down.
+- The strap is in two halves, `sheath.strap_cap` over `sheath.strap_stud`, each with its origin on the edge it opens about.
+  To undo it, turn the cap's half +105 degrees about the file's Z (-105 about Blender's Y) and the stud's half the other
+  way. The knife then draws along +Z without touching the sheath or the strap; the build checks this every 2 mm. With the
+  strap done up the guard does not pass.
+
+`--out FILE.blend` works here too.
 
 The baked kit builds run the asset QA in `skills/qa/blender-asset-qa/scripts`; set
 `BLENDER_ASSET_QA` to another folder holding `qa_check.py` to use that one instead.
