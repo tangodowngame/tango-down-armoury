@@ -58,6 +58,7 @@ weapons/
                        the MAC-10's 30-round .45 magazine (mac10_30)
                        the HK21E's 100-round box with its belt, and a loose 25-round belt (hk21_100)
                        the MP7's smoky 40 and 20-round magazines (mp7_46x30)
+                       the TEC-9's 32-round 9 mm magazine (tec9_32)
                        the AS Val's 20-round plastic magazine, which takes other lengths as arguments (vss_9x39)
                        the VSS Vintorez's 10-round one, in blacker plastic (vss_9x39)
   attachments/         the shared attachments (CCO red dot, rifle suppressor, pistol suppressor, vertical foregrip, 4x24 scope, PSO-1 scope, 56 mm day scope)
@@ -74,6 +75,7 @@ weapons/
   smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
                        mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
                        hk_mp7 (the first MP7 of 2001, before the A1; 20-round magazine, red dot and suppressor as options)
+                       tec_9 (Intratec TEC-9 as made after 1987, full size with its pierced barrel shroud)
   rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
                        ak_47 (Type 3, slab-sided magazine as an option)
                        sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
@@ -348,6 +350,10 @@ turns about X. To work the action, draw `MP7_CockingHandle` 60 mm and `MP7_Bolt`
 selectors turn -17 degrees about X for single shots and -34 for automatic, `MP7_Trigger` -8 degrees,
 `MP7_MagCatch` 3 and `MP7_BoltCatch` 4. The magazine leaves straight down. For the short magazine, hide the
 collection `Mag_40` and show `Mag_20`; the red dot is `Sight_M68` and the suppressor `Suppressor`.
+
+To work the TEC-9's action, move `TEC9_Bolt` 66 mm to the rear; the cocking handle follows along its slot, and
+the top round shows through the port. `TEC9_Trigger` turns 10 degrees about X and `TEC9_MagCatch` 6. The
+magazine leaves straight down. It has no options.
 
 The sawn-off shotgun is an IZh-43 cut to 305 mm of barrel. To open it, turn `SawnOff_TopLever` 30 degrees
 about Z, to the right, and `SawnOff_Barrels` 36 degrees about X; the fore-end, extractor and both shells
