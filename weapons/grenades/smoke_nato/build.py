@@ -429,11 +429,10 @@ def lay_out_uv(low):
 def build_high(m, colour):
     high = []
     body = can_body("hi_body", 128, 8, 24, [m["paint"], m["lid"], m["dark"]], rib=True)
-    if colour != DEFAULT:
-        # The hole paint also catches wedges of the underside; the accepted violet textures have them, so it keeps them.
-        for poly in body.data.polygons:
-            if poly.center.z < 0.0001:
-                poly.material_index = 0
+    # The hole paint also catches wedges of the underside, which is plain can.
+    for poly in body.data.polygons:
+        if poly.center.z < 0.0001:
+            poly.material_index = 0
     kc.bevel(body, 0.0003, segments=2, angle=35)
     high.append(body)
     high.append(seam("hi_seam", m["paint"]))

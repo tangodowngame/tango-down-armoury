@@ -659,12 +659,13 @@ def patch_paint(mat):
                         kc._math(nt, "DIVIDE", kc._math(nt, "SUBTRACT", hx, dx), soft, clamp=True),
                         kc._math(nt, "DIVIDE", kc._math(nt, "SUBTRACT", hy, dy), soft, clamp=True))
 
+    # Green, the first aid colour: a red cross on white is a protected emblem.
     arm, reach = 0.0065, 0.0215
     cross = kc._math(nt, "MAXIMUM", box(arm, reach), box(reach, arm))
     sdf = rr_sdf(nt, kc._math(nt, "SUBTRACT", x, PANEL_C[0]), kc._math(nt, "SUBTRACT", up, PANEL_C[1]),
                  PATCH_HALF[0], PATCH_HALF[1], 0.003)
     edge = kc._math(nt, "DIVIDE", kc._math(nt, "ADD", sdf, 0.0035), soft, clamp=True)
-    _, field = kc._mix(nt, "RGBA", cross, kc.hex_colour("#dedacb") + (1.0,), kc.hex_colour("#b01c1f") + (1.0,))
+    _, field = kc._mix(nt, "RGBA", cross, kc.hex_colour("#dedacb") + (1.0,), kc.hex_colour("#14733a") + (1.0,))
     _, painted = kc._mix(nt, "RGBA", edge, field, kc.hex_colour("#8a7a5c") + (1.0,))
     nt.links.new(painted, shader.inputs["Base Color"])
     dash = kc._math(nt, "GREATER_THAN",
