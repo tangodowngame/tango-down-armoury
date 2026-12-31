@@ -15,6 +15,13 @@ HOUSING = (
 )
 WINDOW = ((458, 163), (512, 164), (513, 178), (500, 179), (446, 179), (444, 175), (444, 166),
           (446, 164))
+# The way through the back of the housing for the magazine, which is tipped up at its back by
+# MAG_TIPS about the foot of its front end before it is drawn out: its roof is as much above the
+# magazine there as that lifts it, and a millimetre more. INFERRED, but the magazine must pass.
+MAG_TIPS = math.radians(5.5)
+MAG_WAY = (440, 575)
+MAG_WAY_HALF = frame.MAG_HALF + mm(0.7)
+MAG_CROWN_Z = frame.MAG_TOP_Z + mm(1.2)
 RAIL = ((181, 270), (558, 270), (558, 292), (548, 302), (492, 302), (490, 333), (181, 333))
 SIGHT = ((240, 93), (430, 93), (430, 113), (434, 121), (440, 126), (440, 132), (240, 132))
 SIDE_RAIL = ((262, 150), (438, 148), (440, 152), (440, 190), (262, 193))
@@ -42,6 +49,16 @@ def _housing(bm):
 def _housing_cuts(bm):
     w = frame.HOUSING_HALF + mm(2)
     mesh.prism(bm, _poly(WINDOW), -w, w)
+    mesh.prism(bm, magazine_way(), -MAG_WAY_HALF, MAG_WAY_HALF)
+
+
+def magazine_way():
+    """The side of the opening, as (y, z)."""
+    front, back = (Y(c) for c in MAG_WAY)
+    floor = frame.MAG_BOTTOM_Z - mm(0.3)
+    roof = [(y, MAG_CROWN_Z + (y - frame.MAG_FRONT_Y) * math.sin(MAG_TIPS) + mm(1.0))
+            for y in (back, front)]
+    return [(front, floor), (back, floor)] + roof
 
 
 def _side_rails(bm):
