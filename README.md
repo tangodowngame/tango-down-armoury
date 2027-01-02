@@ -71,42 +71,8 @@ weapons/
                        the fixed 10x scope with a 30 mm tube and its rings (scope_10x)
                        the M203 grenade launcher with its leaf sight and two barrels (m203)
                        the 40x46 mm grenade it fires (round40x46)
-  pistols/             glock_17, hk_usp, makarov_pm, beretta_92fs, sig_p226, colt_m1911a1,
-                       cz_75, hk_mk23, browning_hp (Hi-Power Mk III)
-                       tokarev_tt33 (TT-33 as made after 1947)
-                       fn_five_seven (first model of the late 1990s)
-                       desert_eagle (IMI Mark XIX in .50 AE, six inch barrel)
-                       colt_python (.357 Magnum revolver, four inch barrel, royal blue with walnut grips)
-  smgs/                hk_mp5, hk_ump, imi_uzi, fn_p90, skorpion_vz61
-                       mac_10 (Ingram MAC-10 in .45 with its sliding wire stock; its own suppressor as an option)
-                       hk_mp7 (the first MP7 of 2001, before the A1; 20-round magazine, red dot and suppressor as options)
-                       tec_9 (Intratec TEC-9 as made after 1987, full size with its pierced barrel shroud)
-                       steyr_tmp (Steyr TMP with its front grip; long barrel sleeve and suppressor as options)
-  rifles/              m16_family (M4A1, M16A4, M16A2, Colt Model 733), ak_family (AKM, AK-74, AKS-74U), fn_fal, hk_g3, hk_33, hk_g36 (G36K, G36C), famas, steyr_aug
-                       ak_47 (Type 3, slab-sided magazine as an option)
-                       sig_sg552 (SG 552 Commando; the SG 551's front end as an option)
-                       imi_galil (Galil SAR; the ARM's long barrel and wooden guard as an option)
-                       vz_58 (Sa vz. 58 P; the V's side-folding stock as an option)
-                       l85a1 (L85A1 as first issued; the SUSAT sight as an option)
-                       zastava_m70 (M70AB2 with its underfolding stock and grenade sight)
-                       ak_103 (AK-103 with its side-folding plastic stock)
-                       as_val (AS Val with its fixed suppressor; the PSO-1 scope as an option)
-                       beretta_ar70 (AR70/90; the SC70/90's folding skeleton stock as an option)
-                       ots_14_groza (OTs-14-4A-01 Groza in 9x39 with its foregrip; a suppressor as an option)
-  marksman/            hk_psg1, dragunov_svd, ai_aw (Arctic Warfare)
-                       m21 (M21; the plain M14 with its scope hidden)
-                       m24 (M24 SWS; the plain rifle with its scope hidden)
-                       vss_vintorez (VSS Vintorez; its iron sights alone with the scope hidden)
-                       barrett_m82 (Barrett M82A1, 29 in barrel; its folding iron sights with the scope hidden)
-                       walther_wa2000 (Walther WA 2000, first series; it has no iron sights)
-                       sr_25 (SR-25 as the Mk 11 Mod 0; its folding iron sights with the scope hidden, the long suppressor as an option)
-  shotguns/            remington_870, franchi_spas12, benelli_m4 (XM1014)
-                       sawn_off (Baikal IZh-43 side-by-side, barrels and stock cut short)
-                       saiga_12 (Saiga-12K with its side-folding plastic stock and 8-round box magazine)
-  lmgs/                m249_saw, pkm
-                       hk21 (the HK21E, on the G3's shared parts)
-                       rpk (40-round magazine; the 75-round drum as an option)
-  launchers/           rpg_7 (RPG-7V with its PG-7V rocket, PGO-7 sight)
+  pistols/, smgs/, rifles/, marksman/, shotguns/, lmgs/, launchers/
+                       one folder a gun or family of guns: see the list under Guns, below
   grenades/            frag_nato, frag_warsaw, flashbang, smoke_nato
                        smoke_nato_red, _green, _yellow and _white (smoke_nato's build with --colour)
 equipment/
@@ -129,6 +95,112 @@ tools/
   live_preview.py      shows a build in the Blender you have open (Blender MCP add-on)
 tests/                 checks for the build tools
 ```
+
+## Guns
+
+Every gun the builds make, with what can be fitted to it. A version made from another gun's folder has a row
+of its own, or is named with the option that makes it. Names in code are collections in the master, shown by hand
+or, on most guns, with `--options`; the gun's `pictures_<id>.json` says what each one replaces.
+[Weapons](#weapons) says how the moving parts work.
+
+### Pistols
+
+| Gun | Folder | Options |
+|---|---|---|
+| Glock 17 | [glock_17](weapons/pistols/glock_17) | `Suppressor` |
+| HK USP in .40 S&W, 13-round magazine | [hk_usp](weapons/pistols/hk_usp) | `Suppressor` |
+| Makarov PM | [makarov_pm](weapons/pistols/makarov_pm) | None |
+| Beretta 92FS | [beretta_92fs](weapons/pistols/beretta_92fs) | None |
+| SIG P226 | [sig_p226](weapons/pistols/sig_p226) | `Suppressor` |
+| Colt M1911A1 | [colt_m1911a1](weapons/pistols/colt_m1911a1) | None |
+| CZ 75B | [cz_75](weapons/pistols/cz_75) | None |
+| HK Mark 23 | [hk_mk23](weapons/pistols/hk_mk23) | `Suppressor` |
+| Browning Hi-Power Mk III | [browning_hp](weapons/pistols/browning_hp) | None |
+| Tokarev TT-33, as made after 1947 | [tokarev_tt33](weapons/pistols/tokarev_tt33) | None |
+| FN Five-seveN, first model of the late 1990s | [fn_five_seven](weapons/pistols/fn_five_seven) | None |
+| IMI Desert Eagle Mark XIX in .50 AE, six inch barrel | [desert_eagle](weapons/pistols/desert_eagle) | None |
+| Colt Python .357 Magnum revolver, four inch barrel, royal blue with walnut grips | [colt_python](weapons/pistols/colt_python) | None |
+
+### Submachine guns
+
+| Gun | Folder | Options |
+|---|---|---|
+| HK MP5A4 | [hk_mp5](weapons/smgs/hk_mp5) | MP5A5 (`Stock_Slide`), torch handguard (`Handguard_Light`), red dots (`Sight_Dot`, `Sight_M68`), `Suppressor`, windowed magazine (`Mag_Window`), C-Mag drum (`Mag_CMag`), olive drab furniture |
+| HK MP5SD5 | [hk_mp5](weapons/smgs/hk_mp5) | MP5SD6 (`Stock_Slide`), red dot (`Sight_M68`); its suppressor is part of the gun |
+| HK MP5K | [hk_mp5](weapons/smgs/hk_mp5) | MP5K-PDW (`Stock_PDW`), red dot (`Sight_M68`) |
+| HK UMP45 | [hk_ump](weapons/smgs/hk_ump) | Rails and foregrip (`Rails`, `Foregrip`), red dot (`Sight_M68`), `Suppressor` |
+| IMI Uzi, stock folded | [imi_uzi](weapons/smgs/imi_uzi) | Stock out (`Stock_Extended`) |
+| FN P90 | [fn_p90](weapons/smgs/fn_p90) | None |
+| Skorpion vz. 61 | [skorpion_vz61](weapons/smgs/skorpion_vz61) | None |
+| Ingram MAC-10 in .45 with its sliding wire stock | [mac_10](weapons/smgs/mac_10) | `Suppressor` (its own) |
+| HK MP7, the first of 2001, before the A1; 40-round magazine | [hk_mp7](weapons/smgs/hk_mp7) | 20-round magazine (`Mag_20`), red dot (`Sight_M68`), `Suppressor` |
+| Intratec TEC-9, as made after 1987, with its pierced barrel shroud | [tec_9](weapons/smgs/tec_9) | None |
+| Steyr TMP with its front grip | [steyr_tmp](weapons/smgs/steyr_tmp) | Long barrel sleeve (`Barrel_Sleeve`) or `Suppressor` |
+
+### Rifles
+
+| Gun | Folder | Options |
+|---|---|---|
+| Colt M4A1 | [m16_family](weapons/rifles/m16_family) | Red dot (`Sight_M68`), suppressor (`Muzzle_KAC_QD`), torch (`Torch_Clamp`), windowed magazine (`Mag_STANAG_Window`), C-Mag drum (`Mag_CMag`), M203 (`Launcher_M203`) |
+| Colt M16A4 (`--variant M16A4`) | [m16_family](weapons/rifles/m16_family) | As the M4A1, less the torch |
+| Colt M16A2 (`--variant M16A2`) | [m16_family](weapons/rifles/m16_family) | As the M4A1, less the torch and the red dot |
+| Colt Model 733 (`--variant M733`) | [m16_family](weapons/rifles/m16_family) | As the M16A2, less the M203 |
+| AKM | [ak_family](weapons/rifles/ak_family) | Magazines: bakelite (`Mag_AK762_AG4`), slab-sided (`Mag_AK762_Slab`), aluminium waffle (`Mag_AK762_Waffle`) |
+| AK-74 (`--variant AK74`) | [ak_family](weapons/rifles/ak_family) | Magazines: bakelite (`Mag_AK545_Bakelite`), black (`Mag_AK545_Black`) |
+| AKS-74U (`--variant AKS74U`) | [ak_family](weapons/rifles/ak_family) | None |
+| AK-47, Type 3 | [ak_47](weapons/rifles/ak_47) | Slab-sided magazine (`Mag_AK762_Slab`) |
+| AK-103 with its side-folding plastic stock | [ak_103](weapons/rifles/ak_103) | None |
+| Zastava M70AB2 with its underfolding stock and grenade sight | [zastava_m70](weapons/rifles/zastava_m70) | None |
+| FN FAL | [fn_fal](weapons/rifles/fn_fal) | Carrying handle (`Handle_Carry`), folding stock (`Stock_Folder`) |
+| HK G3A3 | [hk_g3](weapons/rifles/hk_g3) | G3A4 (`Stock_Slide`), 4x24 scope (`Scope_4x24`), `Suppressor` |
+| HK HK33A2 | [hk_33](weapons/rifles/hk_33) | `Suppressor` |
+| HK G36K | [hk_g36](weapons/rifles/hk_g36) | `Suppressor` |
+| HK G36C (`--options Front_C,Handle_C,Stock_C`) | [hk_g36](weapons/rifles/hk_g36) | `Suppressor_C` |
+| FAMAS F1 | [famas](weapons/rifles/famas) | G2 handguard (`Guard_G2`), red dot (`Sight_M68`), `Suppressor` |
+| Steyr AUG A1 | [steyr_aug](weapons/rifles/steyr_aug) | `Suppressor` |
+| SIG SG 552 Commando | [sig_sg552](weapons/rifles/sig_sg552) | `Suppressor` |
+| SIG SG 551 (`--options Front_551`) | [sig_sg552](weapons/rifles/sig_sg552) | `Suppressor_551` |
+| IMI Galil SAR | [imi_galil](weapons/rifles/imi_galil) | `Suppressor` |
+| IMI Galil ARM front end (`--options Front_ARM`) | [imi_galil](weapons/rifles/imi_galil) | `Suppressor_ARM` |
+| Sa vz. 58 P | [vz_58](weapons/rifles/vz_58) | vz. 58 V's side-folding stock (`Stock_Folding`), `Suppressor` |
+| L85A1, as first issued, with its iron sights | [l85a1](weapons/rifles/l85a1) | SUSAT sight (`Sight_SUSAT`) |
+| AS Val; its suppressor is part of the gun | [as_val](weapons/rifles/as_val) | PSO-1 scope (`Scope_PSO1`) |
+| Beretta AR70/90 | [beretta_ar70](weapons/rifles/beretta_ar70) | SC70/90's folding skeleton stock (`Stock_Skeleton`) |
+| OTs-14-4A-01 Groza in 9x39 with its foregrip | [ots_14_groza](weapons/rifles/ots_14_groza) | Suppressor in place of the foregrip (`Muzzle_Suppressor`) |
+
+### Marksman rifles
+
+| Gun | Folder | Options |
+|---|---|---|
+| HK PSG1 | [hk_psg1](weapons/marksman/hk_psg1) | None |
+| Dragunov SVD with its PSO-1 | [dragunov_svd](weapons/marksman/dragunov_svd) | Iron sights, with the scope hidden |
+| Accuracy International Arctic Warfare | [ai_aw](weapons/marksman/ai_aw) | None |
+| M21 with its 3-9x scope | [m21](weapons/marksman/m21) | Plain M14, with the scope hidden; `Suppressor`; olive drab or snow finish (`--finish od`, `--finish snow`) |
+| M24 SWS | [m24](weapons/marksman/m24) | None |
+| VSS Vintorez with its PSO-1; its suppressor is part of the gun | [vss_vintorez](weapons/marksman/vss_vintorez) | Iron sights, with the scope hidden |
+| Barrett M82A1, 29 inch barrel | [barrett_m82](weapons/marksman/barrett_m82) | Folding iron sights, with the scope hidden |
+| Walther WA 2000, first series | [walther_wa2000](weapons/marksman/walther_wa2000) | None |
+| SR-25 as the Mk 11 Mod 0 | [sr_25](weapons/marksman/sr_25) | Folding iron sights, with the scope hidden; `Suppressor` |
+
+### Shotguns
+
+| Gun | Folder | Options |
+|---|---|---|
+| Remington 870 | [remington_870](weapons/shotguns/remington_870) | None |
+| Franchi SPAS-12 with its folding stock | [franchi_spas12](weapons/shotguns/franchi_spas12) | Fixed stock (`Stock_Fixed`) |
+| Benelli M4 (XM1014) with its collapsible stock | [benelli_m4](weapons/shotguns/benelli_m4) | Fixed stock (`Stock_Fixed`), red dot (`Sight_M68`) |
+| Baikal IZh-43 side-by-side, barrels and stock cut short | [sawn_off](weapons/shotguns/sawn_off) | None |
+| Saiga-12K with its side-folding stock and 8-round box magazine | [saiga_12](weapons/shotguns/saiga_12) | None |
+
+### Machine guns and launchers
+
+| Gun | Folder | Options |
+|---|---|---|
+| M249 SAW, 200-round box | [m249_saw](weapons/lmgs/m249_saw) | None |
+| PKM, 100-round box | [pkm](weapons/lmgs/pkm) | None |
+| HK HK21E, 100-round box | [hk21](weapons/lmgs/hk21) | Loose 25-round belt (`Belt_Loose`) |
+| RPK, 40-round magazine | [rpk](weapons/lmgs/rpk) | 75-round drum (`Mag_AK762_Drum`) |
+| RPG-7V with its PG-7V rocket | [rpg_7](weapons/launchers/rpg_7) | PGO-7 sight (`Sight_PGO7`) |
 
 ## Setup
 
